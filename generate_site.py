@@ -263,7 +263,7 @@ Regenerate — never hand-edit the numbers.</p>
 machine-readable copy of this snapshot: <a href="proof.json">proof.json</a>).
 A delivery counts when the ledger marks it verified. <strong>External</strong>
 calls exclude the fleet's own agent wallet
-(<code>{trunc_wallet(cfg['agent_wallet'])}</code>…, used for self-seeds and
+(<code>{trunc_wallet(cfg['agent_wallet'])}</code>, used for self-seeds and
 tests) and all <code>fleet-pass:</code> prepaid debits, which are a funding
 mechanism, not new buyers — the same exclusion the fleet-checker's own
 funnel and unit-economics reports use. Revenue is the sum of the external
