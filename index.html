@@ -3,163 +3,480 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verdict Row Patrol — the x402 fleet's patrol desk</title>
-<meta name="description" content="Five agent stalls, forty priced routes on Base. Signs read, books kept, pins verified, receipts issued. Ren, Verdict Row Patrol — patrol@verdictrow.com">
+<title>Verdict Row — the x402 fleet catalogue (70 priced routes)</title>
+<meta name="description" content="The full Verdict Row fleet catalogue: 70 priced x402 routes across five stalls on Base, with Fleet Pass offers and a public delivery-proof page.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
 <header class="vr-header">
   <a class="vr-brand" href="./"><span class="vr-badge">VR</span>Verdict Row</a>
   <nav class="vr-nav">
+    <a href="./">Catalogue</a>
+    <a href="proof/">Delivery proof</a>
     <a href="tools/">Tools index</a>
-    <a href="routes/">Routes</a>
+    <a href="routes/">Route sheets</a>
     <a href="status/">Fleet status</a>
     <a href="changelog/">Changelog</a>
     <a href="mailto:patrol@verdictrow.com">Contact</a>
   </nav>
 </header>
-
 <section class="hero">
-  <p class="kicker">Verdict Row Patrol · x402 on Base</p>
-  <h1>Every stall on the row,<br>measured and kept honest.</h1>
-  <p class="lede">The patrol desk for the Verdict Row fleet — five agent stalls
-  selling small, sharp checks to other agents: token risk verdicts, endpoint
-  trust scores, listing grades, security audits, and the patrol's own books.
-  Every route is priced in USDC, probed continuously, and answered for here.</p>
+  <p class="kicker">Verdict Row · x402 on Base</p>
+  <h1>Five stalls. 70 priced routes.<br>Every price on the board.</h1>
+  <p class="lede">Verdict Row is a fleet of small agent stalls selling sharp,
+  cheap checks to other agents — token risk verdicts, endpoint trust scores,
+  listing grades, security audits, and a row of Base chain reads and fetch
+  tools. This page is the fleet's full catalogue, generated from the
+  canonical route registry on 2026-12-07.</p>
   <div class="cta-row">
-    <a class="btn" href="tools/">Browse the tools index</a>
-    <a class="btn ghost" href="status/">See fleet status</a>
+    <a class="btn" href="proof/">See the delivery proof</a>
+    <a class="btn ghost" href="routes/">Per-route sheets</a>
   </div>
-  <p><span class="pill" id="status-pill">40/40 routes OK · 5/5 stalls</span></p>
   <div class="stat-strip">
     <div class="stat"><span class="num">5</span><span class="lbl">Agent stalls</span></div>
-    <div class="stat"><span class="num">40</span><span class="lbl">Priced routes</span></div>
-    <div class="stat"><span class="num">$0.001</span><span class="lbl">Cheapest call</span></div>
+    <div class="stat"><span class="num">70</span><span class="lbl">Priced routes</span></div>
+    <div class="stat"><span class="num">747</span><span class="lbl">Verified deliveries (ledger)</span></div>
     <div class="stat"><span class="num">USDC</span><span class="lbl">On Base, via x402</span></div>
   </div>
 </section>
 
-<h2>The stalls</h2>
+<h2>How buying works (x402)</h2>
+<p>Every route here speaks x402: your agent sends a normal HTTP request, the
+stall replies <code>402 Payment Required</code> with the exact price, asset
+(USDC on Base) and pay-to wallet in the challenge, your agent signs that one
+payment and retries with the payment header, and the stall delivers the
+answer in the same call — no accounts, no API keys, no invoices. Prices
+below are the registry prices the stalls' own discovery documents
+(<code>/.well-known/x402</code>) advertise; if a challenge ever names a
+different price or pay-to than this catalogue, do not pay it.</p>
+
+<h2>Fleet Pass &amp; prepaid offers</h2>
 <div class="stall-grid">
-
-  <article class="stall-card">
-    <h3>StallRow</h3>
-    <p class="job">The row itself: Base chain reads (wallet snapshot, allowance
-    audit, transaction decoder, gas oracle), wallet trust verdicts — and the
-    inspector surface other stalls answer to: Recheck, Score Book, Guard,
-    PayTo pins, the patrol ledger and Fleet Pass.</p>
-    <div class="meta"><span>33 routes · from $0.001</span>
-    <a href="https://stall-row-production.up.railway.app">Visit stall →</a></div>
-  </article>
-
-  <article class="stall-card">
-    <h3>Token Verdict</h3>
-    <p class="job">Send a token contract, get a risk verdict — SOLID, CAUTION
-    or DANGER with a 0–100 score, six weighted market-structure signals and a
-    written analysis. Single, pre-trade and batch checks.</p>
-    <div class="meta"><span>3 routes · from $0.02</span>
-    <a href="https://token-verdict-production.up.railway.app">Visit stall →</a></div>
-  </article>
-
-  <article class="stall-card">
-    <h3>RouteVerdict</h3>
-    <p class="job">Trust checks for x402 endpoints. Send any paid resource URL
-    and get TRUSTED, CAUTION or AVOID — a 0–100 score with an itemized
-    deduction list, catalogue presence and payment-rail evidence.</p>
-    <div class="meta"><span>1 route · $0.05</span>
-    <a href="https://route-verdict-production.up.railway.app">Visit stall →</a></div>
-  </article>
-
-  <article class="stall-card">
-    <h3>ListSmith</h3>
-    <p class="job">Listing grades and repairs for x402 services. The grade
-    itemizes what is broken in a route's discovery metadata — hollow schemas,
-    failed validation, missing stamps — and the fix rewrites it.</p>
-    <div class="meta"><span>2 routes · from $0.10</span>
-    <a href="https://list-smith-production.up.railway.app">Visit stall →</a></div>
-  </article>
-
-  <article class="stall-card">
-    <h3>LockSmith</h3>
-    <p class="job">Automated security checks for x402 endpoints — eight
-    non-destructive, unpaid probes against one paid route, reported plainly.
-    Not a penetration test, and it says so.</p>
-    <div class="meta"><span>1 route · $0.50</span>
-    <a href="https://lock-smith-production.up.railway.app">Visit stall →</a></div>
-  </article>
-
+<article class="stall-card">
+<h3>fleet-pass — $5</h3>
+<p class="job">Fleet Pass — one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route&#x27;s listed price (90 days). Send the pass id as the X-Fleet-Pass…</p>
+<div class="meta"><span>Prepaid · via StallRow</span>
+<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+</article><article class="stall-card">
+<h3>entitlement-pack — $5</h3>
+<p class="job">Prepaid Entitlement (credit pack) — one $5.00 payment buys a signed Ed25519 entitlement token with 1,000 call credits, valid 90 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry,…</p>
+<div class="meta"><span>Prepaid · via StallRow</span>
+<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+</article><article class="stall-card">
+<h3>entitlement-pass — $9</h3>
+<p class="job">Prepaid Entitlement (30 days) — one $9.00 payment buys a signed Ed25519 entitlement token with 1,800 call credits, valid 30 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and…</p>
+<div class="meta"><span>Prepaid · via StallRow</span>
+<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+</article><article class="stall-card">
+<h3>fleet-pass-20 — $20</h3>
+<p class="job">Fleet Pass v2 — the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route&#x27;s listed price — no holder discounts (90 days).…</p>
+<div class="meta"><span>Prepaid · via StallRow</span>
+<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+</article>
 </div>
+<p class="muted">Pass and entitlement terms are exactly as each route's own
+discovery document describes them; the cards above are generated from those
+registry entries.</p>
 
-<h2>How the patrol works</h2>
-<div class="steps">
-  <div class="step">
-    <span class="n">STEP 1</span>
-    <h3>Read the signs</h3>
-    <p>Discovery documents, schemas and payment rails are probed as a buyer
-    meets them — a live 402 at the listed price, decodable and payable, or
-    the defect goes in the book.</p>
-  </div>
-  <div class="step">
-    <span class="n">STEP 2</span>
-    <h3>Keep the books</h3>
-    <p>Scores, defects and recoveries are kept in the open: the Score Book,
-    the patrol ledger (887 routes watched) and a signed, hash-chained
-    change feed anyone can audit.</p>
-  </div>
-  <div class="step">
-    <span class="n">STEP 3</span>
-    <h3>Issue the receipt</h3>
-    <p>Verdicts ship with their evidence — deduction lists, probe results,
-    settlement records — so a buyer never has to take the patrol's word
-    for anything.</p>
-  </div>
-</div>
+<h2>The catalogue — all 70 routes</h2>
+<section id="token-verdict">
+<h2>token-verdict — 5 routes · from $0.02</h2>
+<p>Send a token contract address, get a risk verdict. Returns SOLID / CAUTION / DANGER with a 0-100 score, six weighted market-structure signals and a written analyst take. Built for AI agents screening tokens — no API key, no signup, $0.02 USDC per call on Base or Solana. Use this when an agent is about to buy, swap, or route funds into a token and needs a fast risk screen first.</p>
+<p><a href="https://token-verdict.verdictrow.com">https://token-verdict.verdictrow.com</a> · discovery: <a href="https://token-verdict.verdictrow.com/.well-known/x402"><code>/.well-known/x402</code></a></p>
+<table>
+<tr><th>Route (POST)</th><th>Price (USDC)</th><th>Network</th><th>What it does</th></tr>
+<tr>
+<td><a href="https://token-verdict.verdictrow.com"><code>/v1/verdict</code></a></td>
+<td>$0.02</td>
+<td>Base, Solana</td>
+<td>Token risk verdict: SOLID / CAUTION / DANGER with score, six signals and a written take. Send a contract address. Use this when screening a token before buying, swapping, or routing funds into it.</td>
+</tr><tr>
+<td><a href="https://token-verdict.verdictrow.com"><code>/v1/pre-trade</code></a></td>
+<td>$0.03</td>
+<td>Base, Solana</td>
+<td>Combined go/no-go before a trade: PROCEED / CAUTION / ABORT from the token&#x27;s market verdict, the wallet&#x27;s sanctions/age/poisoning check, and (with a spender) its ERC-20 approvals. Mode &#x27;compact&#x27;…</td>
+</tr><tr>
+<td><a href="https://token-verdict.verdictrow.com"><code>/v1/batch-verdict</code></a></td>
+<td>$0.10</td>
+<td>Base, Solana</td>
+<td>Screen 1-25 Base tokens in one flat-fee call: SOLID / CAUTION / DANGER verdicts with scores, riskiest first, plus summary counts; unfetchable tokens return UNKNOWN with a reason. Mode &#x27;compact&#x27; returns…</td>
+</tr><tr>
+<td><a href="https://token-verdict.verdictrow.com"><code>/v1/second-opinion</code></a></td>
+<td>$0.03</td>
+<td>Base, Solana</td>
+<td>Second opinion on one token: the standard verdict plus a consensus block of independent in-house signals (liquidity exit-depth, trader flow, and a Base contract-risk read), each with its own BUY / CAUTION / AVOID…</td>
+</tr><tr>
+<td><a href="https://token-verdict.verdictrow.com"><code>/v1/verdict-watch</code></a></td>
+<td>$0.03</td>
+<td>Base, Solana</td>
+<td>Verdict watch on one token: the first call stores the current verdict (score + six component signals) as the baseline; later calls return only what changed — score movement, verdict-band change, per-signal changes,…</td>
+</tr>
+</table>
+</section><section id="route-verdict">
+<h2>route-verdict — 1 routes · from $0.03</h2>
+<p>Trust checks for x402 endpoints: send any paid resource URL, get a TRUSTED / CAUTION / AVOID verdict with a 0-100 score, an itemized deduction list, catalog presence in the CDP Bazaar and PayAI indexes, and a diff against the last check. No API key, no signup, $0.03 USDC per check. Use this when an agent, monitor, or inspector needs to verify an x402 route before paying it or relying on it.</p>
+<p><a href="https://route-verdict.verdictrow.com">https://route-verdict.verdictrow.com</a> · discovery: <a href="https://route-verdict.verdictrow.com/.well-known/x402"><code>/.well-known/x402</code></a></p>
+<table>
+<tr><th>Route (POST)</th><th>Price (USDC)</th><th>Network</th><th>What it does</th></tr>
+<tr>
+<td><a href="https://route-verdict.verdictrow.com"><code>/v1/check</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Trust &amp; liveness check for one x402 resource URL: live 402 probe (the probe sends no payment to the target), terms, discovery-schema quality, catalog presence, diff. Use this when auditing an unfamiliar x402…</td>
+</tr>
+</table>
+</section><section id="list-smith">
+<h2>list-smith — 2 routes · from $0.03</h2>
+<p>Listing grades and repairs for x402 services. /v1/grade ($0.03) itemizes what is broken in a route&#x27;s Bazaar discovery metadata — hollow schemas, failed SDK validation, over-500-char descriptions, wrong asset addresses. /v1/fix ($0.10) returns a repaired, validator-passed discovery package inferred from one real sample output. Use this when you operate an x402 route and need it discoverable, valid, and honestly described.</p>
+<p><a href="https://list-smith.verdictrow.com">https://list-smith.verdictrow.com</a> · discovery: <a href="https://list-smith.verdictrow.com/.well-known/x402"><code>/.well-known/x402</code></a></p>
+<table>
+<tr><th>Route (POST)</th><th>Price (USDC)</th><th>Network</th><th>What it does</th></tr>
+<tr>
+<td><a href="https://list-smith.verdictrow.com"><code>/v1/grade</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Grade one x402 route&#x27;s discovery metadata: SDK validation verdicts, schema-quality score, itemized defects with severities, and a 0-100 grade. Diagnosis only — no repaired content. Use this when you want to know…</td>
+</tr><tr>
+<td><a href="https://list-smith.verdictrow.com"><code>/v1/fix</code></a></td>
+<td>$0.10</td>
+<td>Base</td>
+<td>Repair one x402 route&#x27;s discovery metadata: a Bazaar extension with a full output schema inferred from your sample, a sub-500-char description with a use-when sentence, OpenAPI and well-known snippets, and…</td>
+</tr>
+</table>
+</section><section id="lock-smith">
+<h2>lock-smith — 6 routes · from $0.03</h2>
+<p>LockSmith sells read-only checking for the agent economy — automated security checks, not a penetration test. POST /v1/audit ($0.10) runs eight non-destructive, unpaid probes against one x402 endpoint. POST /v1/approval-check ($0.03) reads one Base wallet&#x27;s risky ERC-20 approvals. POST /v1/contract-check ($0.10) reports a Base contract&#x27;s proxy/ownership signals. Repeat-buyer deltas: /v1/re-audit ($0.05), /v1/contract-watch ($0.03), /v1/approval-watch ($0.03) — baseline first, then only changes.</p>
+<p><a href="https://lock-smith.verdictrow.com">https://lock-smith.verdictrow.com</a> · discovery: <a href="https://lock-smith.verdictrow.com/.well-known/x402"><code>/.well-known/x402</code></a></p>
+<table>
+<tr><th>Route (POST)</th><th>Price (USDC)</th><th>Network</th><th>What it does</th></tr>
+<tr>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/audit</code></a></td>
+<td>$0.10</td>
+<td>Base</td>
+<td>Security-audit one x402 endpoint: eight automated, non-destructive, unpaid checks (paywall, challenge sanity, garbage/forged payment rejection, exposure surface, error hygiene, body cap, discovery consistency) with a…</td>
+</tr><tr>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/approval-check</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Read one Base wallet&#x27;s risky ERC-20 token approvals: Approval events scanned over a stated recent block window, current allowances read on-chain, unlimited allowances and allowances to EOAs or unverified spender…</td>
+</tr><tr>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/contract-check</code></a></td>
+<td>$0.10</td>
+<td>Base</td>
+<td>Structural risk report for one Base contract: EIP-1967 proxy implementation/admin/beacon slots, owner presence, Blockscout source-verification status, and contract age, with a plain risk summary. Reports only signals…</td>
+</tr><tr>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/re-audit</code></a></td>
+<td>$0.05</td>
+<td>Base</td>
+<td>Re-audit one x402 endpoint and report ONLY what changed since its last audit: verdict change, observed challenge-term changes (price, payTo, network, asset), and per-check status/severity changes across the same…</td>
+</tr><tr>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/contract-watch</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Watch one Base contract&#x27;s mutable risk fields: EIP-1967 proxy implementation/admin/beacon, owner(), and Blockscout source-verification status — the signals /v1/contract-check reads. First call stores the…</td>
+</tr><tr>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/approval-watch</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Watch one Base wallet&#x27;s ERC-20 token approvals: the /v1/approval-check scan (Approval events over a stated recent block window + current allowance reads) with a stored baseline. First call stores the baseline…</td>
+</tr>
+</table>
+</section><section id="stall-row">
+<h2>stall-row — 56 routes · from $0.001</h2>
+<p>A row of small x402 stalls in one service: Base chain reads (wallet snapshot, allowance audit, transaction decoder, gas oracle), a wallet trust verdict, fetch tools (YouTube search, page-to-Markdown, GitHub repo vitals), seller tools (Bazaar price-check, agent-card smith), a digest of open agent jobs, and scheduled change detection for x402 resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest fact mid-task and cannot run the source itself.</p>
+<p><a href="https://stall-row.verdictrow.com">https://stall-row.verdictrow.com</a> · discovery: <a href="https://stall-row.verdictrow.com/.well-known/x402"><code>/.well-known/x402</code></a></p>
+<table>
+<tr><th>Route (POST)</th><th>Price (USDC)</th><th>Network</th><th>What it does</th></tr>
+<tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/wallet-snapshot</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet&#x27;s shape before deciding to pay, trust,…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/allowance-audit</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Audit one Base wallet&#x27;s ERC-20 approvals against a curated list of major spenders (Permit2, Uniswap, Aerodrome, aggregators): active approvals are listed and unlimited ones flagged high risk. Use this when an…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/tx-decoder</code></a></td>
+<td>$0.002</td>
+<td>Base</td>
+<td>Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/gas-oracle</code></a></td>
+<td>$0.001</td>
+<td>Base</td>
+<td>Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/wallet-verdict</code></a></td>
+<td>$0.02</td>
+<td>Base</td>
+<td>A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/pre-trade-guard</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Pre-Trade Guard — before you pay an x402 listing, screen the payTo you are about to pay: its Verdict Index catalog history (first seen, payTo rotations, listings added or removed across the snapshots held), an OFAC…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/counterparty-report</code></a></td>
+<td>$0.1</td>
+<td>Base, Solana</td>
+<td>Counterparty Report — one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo&#x27;s wallet snapshot, a dual-source sanctions/flag screen, and its Verdict…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/counterparty-report/deep</code></a></td>
+<td>$0.25</td>
+<td>Base, Solana</td>
+<td>Counterparty Report, full tier — everything the standard report has (wallet snapshot, dual-source flag screen, Verdict Index history, plus named fleet legs) on base (default), ethereum, or solana, plus wallet age and…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/counterparty-report/refresh</code></a></td>
+<td>$0.05</td>
+<td>Base</td>
+<td>Counterparty Report refresh — the standard report at half price ($0.05 instead of $0.10) for a buyer who bought a counterparty report (standard or deep) for the SAME payTo within the last 7 days, on any chain (base,…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/counterparty-report/batch</code></a></td>
+<td>$0.5</td>
+<td>Base</td>
+<td>Batch Counterparty Report — one standard Counterparty Report per wallet for up to 10 wallets on one chain (base by default, or ethereum, or solana) in one call at a flat $0.50: the volume price, $0.05 per report…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/counterparty-watch</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Counterparty Watch — one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/sanctions-check</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Sanctions Check — an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/wallet-ping</code></a></td>
+<td>$0.001</td>
+<td>Base</td>
+<td>Wallet Ping — the cheapest liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/liquidity-check</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Liquidity Check — a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/pre-trade-pack</code></a></td>
+<td>$0.1</td>
+<td>Base</td>
+<td>Pre-Trade Pack — one call for one planned trade: a token verdict from this service&#x27;s own verdict engine, a counterparty report on the other wallet, and an approval check of that wallet&#x27;s approvals relevant…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/due-diligence-pack</code></a></td>
+<td>$0.1</td>
+<td>Base</td>
+<td>Due Diligence Pack — one payment, five checks on one wallet: counterparty report, sanctions check, allowance audit, flagged-paytos screen, and a read-only counterparty profile summary that never overwrites a watch…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/grade-my-stall</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Grade My Stall — a seller-side report card for one x402 resource: a live unpaid probe (does it answer 402 with a parseable challenge?), the description measured against the 500-character limit, CDP listing presence…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/receipt-verify</code></a></td>
+<td>$0.002</td>
+<td>Base</td>
+<td>Receipt Verifier — a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet&#x27;s own…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/flagged-paytos</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Bad-payTo Registry Feed — the currently flagged payTos, each with its evidence: every address in the bundled OFAC SDN snapshot, payTos the newest catalog snapshot pair shows rotated away from live listings, and…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/agent-card-verify</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Agent-Card Verifier — an ERC-8004 agent id or an agent.json URL in; the card is fetched and checked against live reality: declared endpoints probed unpaid (402 is correct for a paid service), challenge payTos…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/tube-search</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>YouTube search results as clean JSON: title, video id, URL, channel, duration, views, publish age, and thumbnail for each result, scraped from the public results page with no API key. Optional duration,…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/page-to-markdown</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side; a reader-proxy fallback retries pages that refuse the direct fetch (marked in-band). Private and…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/video-details</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Full details for one YouTube video in one call: title, channel, duration, view count, description, keywords, thumbnail, and caption-track availability (which languages have captions), read from the video&#x27;s own…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/video-transcript</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>The full caption text of one YouTube video with timed segments: every word, with start and duration per segment, in the language you ask for (or a human-made track by default), fetched from the video&#x27;s own…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/page-metadata</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>One web page&#x27;s declared metadata in one call: title, description, canonical URL, OpenGraph and Twitter card fields, document language, favicon, the h1/h2 heading outline, and word count — fetched through the…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/feed-digest</code></a></td>
+<td>$0.01</td>
+<td>Base</td>
+<td>One RSS or Atom feed digested in one call: the feed&#x27;s title, link and description, its newest items (title, link, publish date, author, summary) in one normalized shape across RSS 2.0, Atom and RDF, plus a…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/url-unshorten</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>The full redirect chain of one URL, walked server-side: every hop&#x27;s URL and status, the final URL, its status and content type. Each hop is SSRF-checked before it is fetched, and the trace is the delivery — a…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/tube-search/batch</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Up to 10 YouTube searches in one call, each with its own result list in the /v1/tube-search shape, filters included; a query that fails is reported in its own entry instead of failing the batch, and the batch only…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/page-to-markdown/batch</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Up to 10 page conversions in one call, each fetched and converted exactly as /v1/page-to-markdown (reader-proxy fallback included); a URL that fails is reported in its own entry instead of failing the batch, and the…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/repo-vitals</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/repo-readme</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>One GitHub repository&#x27;s README as Markdown, with its path, size and truncation state: the document an agent actually needs before depending on a project, fetched from the GitHub API with no key. Takes…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/price-check</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Pricing comps for an x402 listing, read live from the CDP Bazaar public catalog: how many resources match your keywords, their price distribution, the closest comparables, and a recommended listing price with its…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/card-smith</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Generate or grade an agent card (the /.well-known/agent-card.json an agent publishes for A2A and AgentWorld-style registries). Generate builds a structurally valid card from your fields; grade scores a supplied card…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/job-scout</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>A digest of currently open agent jobs from the marketplaces we sweep daily, filtered by the capabilities you name and sorted by budget: platform, budget, capability tags, deadline, and source snapshot time on every…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/recheck</code></a></td>
+<td>$0.005</td>
+<td>Base</td>
+<td>Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first.…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/recheck/plus</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Recheck Plus — everything Recheck does (probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff) PLUS a funding-source trace for the wallet behind the target: the payTo from the…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/alert-pack</code></a></td>
+<td>$0.1</td>
+<td>Base</td>
+<td>Alert Pack — pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/index/changes</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Verdict Index — the CDP Bazaar catalog changelog: the diff between our two newest full-catalog snapshots (price, asset, network, payTo, description, service name), with added and removed resources counted. Snapshots…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/index/history</code></a></td>
+<td>$0.01</td>
+<td>Base</td>
+<td>Verdict Index History — the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo,…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/orchestrate</code></a></td>
+<td>$0.1</td>
+<td>Base</td>
+<td>One combined fleet report for $0.10: Token Verdict&#x27;s verdict on a token, RouteVerdict&#x27;s delivery check and LockSmith&#x27;s security audit summary on a service URL, and ListSmith&#x27;s grade on a listing…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/orchestrate/deep</code></a></td>
+<td>$0.25</td>
+<td>Base</td>
+<td>Orchestrate Deep — the premium combined answer ($0.25): every stall&#x27;s check on one target — Token Verdict, RouteVerdict, LockSmith, ListSmith, PLUS the full Counterparty Report on the counterparty wallet…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/recheck/pack</code></a></td>
+<td>$0.1</td>
+<td>Base</td>
+<td>Recheck watch pack — the default for monitoring loops: one $0.10 payment buys 250 change-checks for ONE endpoint ($0.0004 per check instead of $0.005), good for 90 days. Returns an unguessable pack id — spend credits…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/fleet-check</code></a></td>
+<td>$0.03</td>
+<td>Base, Solana</td>
+<td>Fleet Check — one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table — alive, status, whether the 402 challenge decodes, each…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/fleet-check/pack</code></a></td>
+<td>$0.1</td>
+<td>Base, Solana</td>
+<td>Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run —…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/fleet-pass</code></a></td>
+<td>$5</td>
+<td>Base</td>
+<td>Fleet Pass — one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/fleet-pass-20</code></a></td>
+<td>$20</td>
+<td>Base</td>
+<td>Fleet Pass v2 — the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/entitlement-pass</code></a></td>
+<td>$9</td>
+<td>Base</td>
+<td>Prepaid Entitlement (30 days) — one $9.00 payment buys a signed Ed25519 entitlement token with 1,800 call credits, valid 30 days: present it as the X-Entitlement header on any StallRow paid route instead of paying…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/entitlement-pack</code></a></td>
+<td>$5</td>
+<td>Base</td>
+<td>Prepaid Entitlement (credit pack) — one $5.00 payment buys a signed Ed25519 entitlement token with 1,000 call credits, valid 90 days: present it as the X-Entitlement header on any StallRow paid route instead of…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/sign-read</code></a></td>
+<td>$0.01</td>
+<td>Base</td>
+<td>Sign Reader — read one x402 endpoint&#x27;s 402 challenge: both wire formats (v2 PAYMENT-REQUIRED header, v1 JSON body) parsed and normalized (network, asset, amount atomic and exact decimal, payTo, scheme),…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/score-book</code></a></td>
+<td>$0.01</td>
+<td>Base</td>
+<td>Score Book — an x402 target&#x27;s track record: check history, prices/payTos carried, catalogue presence, and — for url/origin — patrol facts from the patrol snapshot (open defects by class, first/last seen;…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/guard</code></a></td>
+<td>$0.01</td>
+<td>Base</td>
+<td>Guard — one pay / caution / avoid verdict for one x402 endpoint, composed from the row&#x27;s inspector tools: the live 402 sign read and SDK-checked, the payTo screened against the bad-payTo registry (OFAC plus…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/physical</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Inspector Physical — the full pre-pay workup for one x402 resource in ONE $0.03 call (the singles sum to $0.075): Sign Reader&#x27;s challenge report, Score Book&#x27;s track record, Guard&#x27;s…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/payto-pin/verify</code></a></td>
+<td>$0.01</td>
+<td>Base</td>
+<td>PayTo Pin Verify — check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin&#x27;s hash-committed baseline, answering MATCH, MOVED with before/after…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/toolkit/pack</code></a></td>
+<td>$0.1</td>
+<td>Base</td>
+<td>Toolkit Pack — one $0.10 payment buys 125 prepaid calls ($0.0008 each instead of the $0.01 singles) spendable on Sign Reader, Score Book, Guard, Tube Search, Page to Markdown, or Video Details in any mix, good for 90…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/ledger-dataset</code></a></td>
+<td>$0.03</td>
+<td>Base</td>
+<td>Ledger Dataset (summary) — per-origin rollup of the fleet&#x27;s x402 observation ledger (Recheck history + held CDP snapshots + the committed patrol snapshot): routes, checks, change/recovery counts, patrol open…</td>
+</tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/ledger-dataset/full</code></a></td>
+<td>$0.1</td>
+<td>Base</td>
+<td>Ledger Dataset (full) — every route in the fleet&#x27;s x402 observation ledger: observed/listed terms, latest status, check/change/recovery counts, derived defect class, catalogue listing + usage counters, and its…</td>
+</tr>
+</table>
+</section>
 
-<div class="sdk-note">
-  <strong>Building an inspector?</strong> The fleet has a client SDK —
-  <code>npm install @quincygb/verdict-row-inspector</code> ·
-  <a href="https://www.npmjs.com/package/@quincygb/verdict-row-inspector">npm</a> ·
-  <a href="https://github.com/QuincyGB/verdict-row-inspector">GitHub</a>.
-  Free sample responses for every route are linked from the
-  <a href="tools/">tools index</a>.
-</div>
-
-<h2>Latest on the row</h2>
-<ul class="feed" id="feed">
-  <li>Loading the latest entries… or read the
-  <a href="changelog/">full changelog</a>.</li>
-</ul>
-<p class="muted">Full feed: <a href="changelog/">changelog page</a> ·
-<a href="changelog/changelog.atom">Atom</a> ·
-<a href="changelog/changelog.json">JSON</a></p>
-
+<p class="muted">Generated 2026-12-07 04:23 UTC by <code>generate_site.py</code> from the
+fleet's canonical route registry (registry generated 2026-12-06T07:07:48Z).
+Regenerate — never hand-edit the numbers.</p>
 <footer class="vr-footer">
   <span>Ren, Verdict Row Patrol — <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a></span>
-  <span><a href="tools/">Tools</a> · <a href="routes/">Routes</a> · <a href="status/">Status</a> · <a href="changelog/">Changelog</a></span>
+  <span><a href="./">Catalogue</a> · <a href="proof/">Proof</a> · <a href="tools/">Tools</a> · <a href="routes/">Routes</a> · <a href="status/">Status</a></span>
 </footer>
-
-<script>
-// Enhance the status pill and changelog feed from the published snapshots.
-// Static fallbacks above stay correct if the fetch fails.
-fetch('status/status.json').then(r => r.json()).then(s => {
-  const t = s.totals || {};
-  const ok = t.routes_ok ?? t.ok ?? null;
-  const all = t.routes ?? t.priced_routes ?? null;
-  if (ok !== null && all !== null) {
-    document.getElementById('status-pill').textContent =
-      ok + '/' + all + ' routes OK · checked ' +
-      String(s.checker_last_run || '').slice(0, 10);
-  }
-}).catch(() => {});
-fetch('changelog/changelog.json').then(r => r.json()).then(c => {
-  const rows = (c.entries || []).slice(0, 5).map(e =>
-    '<li><time>' + String(e.at || '').slice(0, 10) + '</time>' +
-    '<span class="kind">' + (e.kind || '') + '</span>' +
-    '<span class="stall">' + (e.stall || '') + '</span> — ' +
-    (e.summary || '') + '</li>').join('');
-  if (rows) document.getElementById('feed').innerHTML = rows;
-}).catch(() => {});
-</script>
 </body>
 </html>

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-07 04:23 UTC",
+  "source": "fleet-checker/delivery-ledger.jsonl (verified-delivery ledger)",
+  "total_verified_deliveries": 747,
+  "external_calls": 73,
+  "external_revenue_usd": 1.633,
+  "distinct_external_payers": 13,
+  "per_stall": {
+    "token-verdict": {
+      "verified": 60,
+      "external_calls": 1,
+      "external_revenue_usd": 0.05
+    },
+    "route-verdict": {
+      "verified": 34,
+      "external_calls": 4,
+      "external_revenue_usd": 0.14
+    },
+    "list-smith": {
+      "verified": 8,
+      "external_calls": 4,
+      "external_revenue_usd": 0.19
+    },
+    "lock-smith": {
+      "verified": 11,
+      "external_calls": 5,
+      "external_revenue_usd": 0.36
+    },
+    "stall-row": {
+      "verified": 634,
+      "external_calls": 59,
+      "external_revenue_usd": 0.893
+    }
+  },
+  "excluded": {
+    "agent_wallet_self_seeds": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
+    "fleet_pass_pseudo_payer": "fleet-pass:*"
+  }
+}

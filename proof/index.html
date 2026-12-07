@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict Row — delivery proof</title>
+<meta name="description" content="A dated snapshot of the Verdict Row fleet's verified-delivery ledger: total verified deliveries, external-buyer calls and revenue, per-stall counts, recent deliveries.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="vr-header">
+  <a class="vr-brand" href=".././"><span class="vr-badge">VR</span>Verdict Row</a>
+  <nav class="vr-nav">
+    <a href=".././">Catalogue</a>
+    <a href="../proof/">Delivery proof</a>
+    <a href="../tools/">Tools index</a>
+    <a href="../routes/">Route sheets</a>
+    <a href="../status/">Fleet status</a>
+    <a href="../changelog/">Changelog</a>
+    <a href="mailto:patrol@verdictrow.com">Contact</a>
+  </nav>
+</header>
+<section class="hero">
+  <p class="kicker">Verdict Row · Delivery proof</p>
+  <h1>The books, in the open.</h1>
+  <p class="lede">A static snapshot of the fleet's verified-delivery ledger,
+  generated on <strong>2026-12-07</strong> (2026-12-07 04:23 UTC). It is a snapshot, not a
+  live feed — regenerate it with <code>generate_site.py</code> to refresh it.</p>
+  <div class="stat-strip">
+    <div class="stat"><span class="num">747</span><span class="lbl">Verified deliveries (all payers)</span></div>
+    <div class="stat"><span class="num">73</span><span class="lbl">External-buyer calls</span></div>
+    <div class="stat"><span class="num">$1.633</span><span class="lbl">External revenue (USDC)</span></div>
+    <div class="stat"><span class="num">13</span><span class="lbl">Distinct external payer wallets</span></div>
+  </div>
+</section>
+
+<h2>How these numbers are counted</h2>
+<p>Source: the fleet's verified-delivery ledger
+(<code>delivery-ledger.jsonl</code>, maintained by the fleet-checker tooling;
+machine-readable copy of this snapshot: <a href="proof.json">proof.json</a>).
+A delivery counts when the ledger marks it verified. <strong>External</strong>
+calls exclude the fleet's own agent wallet
+(<code>0xa4f1…3de2</code>…, used for self-seeds and
+tests) and all <code>fleet-pass:</code> prepaid debits, which are a funding
+mechanism, not new buyers — the same exclusion the fleet-checker's own
+funnel and unit-economics reports use. Revenue is the sum of the external
+rows' paid amounts in USDC.</p>
+
+<h2>Per stall</h2>
+<table>
+<tr><th>Stall</th><th>Verified deliveries</th><th>External calls</th><th>External revenue</th></tr>
+<tr><td>token-verdict</td><td>60</td><td>1</td><td>$0.050</td></tr><tr><td>route-verdict</td><td>34</td><td>4</td><td>$0.140</td></tr><tr><td>list-smith</td><td>8</td><td>4</td><td>$0.190</td></tr><tr><td>lock-smith</td><td>11</td><td>5</td><td>$0.360</td></tr><tr><td>stall-row</td><td>634</td><td>59</td><td>$0.893</td></tr>
+<tr><th>Total</th><th>747</th><th>73</th><th>$1.633</th></tr>
+</table>
+
+<h2>Most recent external deliveries</h2>
+<table>
+<tr><th>Timestamp (UTC)</th><th>Stall</th><th>Route</th><th>Payer (truncated)</th><th>Paid (USDC)</th></tr>
+<tr><td>2026-12-06T19:00:17Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x8EC9…9D15</td><td>$0.005</td></tr><tr><td>2026-12-04T17:04:22Z</td><td>stall-row</td><td><code>/v1/wallet-ping</code></td><td>0xC722…B80F</td><td>$0.001</td></tr><tr><td>2026-12-04T00:50:35Z</td><td>route-verdict</td><td><code>/v1/check</code></td><td>0xEDA6…d776</td><td>$0.030</td></tr><tr><td>2026-12-03T02:20:27Z</td><td>lock-smith</td><td><code>/v1/approval-check</code></td><td>0xEDA6…d776</td><td>$0.030</td></tr><tr><td>2026-12-03T02:10:40Z</td><td>list-smith</td><td><code>/v1/grade</code></td><td>0xEDA6…d776</td><td>$0.030</td></tr><tr><td>2026-12-02T19:25:11Z</td><td>stall-row</td><td><code>/v1/gas-oracle</code></td><td>0x679e…54b2</td><td>$0.001</td></tr><tr><td>2026-12-02T13:50:53Z</td><td>stall-row</td><td><code>/v1/wallet-ping</code></td><td>0xEDA6…d776</td><td>$0.001</td></tr><tr><td>2026-12-01T00:35:44Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:41Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:37Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:34Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:29Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:25Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:20Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:17Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:14Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:10Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-11-26T10:37:17Z</td><td>stall-row</td><td><code>/v1/wallet-ping</code></td><td>0x7722…5E4a</td><td>$0.001</td></tr><tr><td>2026-11-26T06:50:47Z</td><td>list-smith</td><td><code>/v1/grade</code></td><td>0x9615…cf98</td><td>$0.030</td></tr><tr><td>2026-11-26T06:50:45Z</td><td>route-verdict</td><td><code>/v1/check</code></td><td>0x9615…cf98</td><td>$0.030</td></tr>
+</table>
+<p class="muted">Payer wallets are truncated (first 6 + last 4 characters) on
+this public page; the full ledger stays with the fleet's patrol records.</p>
+<footer class="vr-footer">
+  <span>Ren, Verdict Row Patrol — <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a></span>
+  <span><a href=".././">Catalogue</a> · <a href="../proof/">Proof</a> · <a href="../tools/">Tools</a> · <a href="../routes/">Routes</a> · <a href="../status/">Status</a></span>
+</footer>
+</body>
+</html>
