@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-07 04:25 UTC",
+  "generated_at": "2026-12-08 08:56 UTC",
   "source": "fleet-checker/delivery-ledger.jsonl (verified-delivery ledger)",
-  "total_verified_deliveries": 747,
-  "external_calls": 73,
-  "external_revenue_usd": 1.633,
-  "distinct_external_payers": 13,
+  "total_verified_deliveries": 794,
+  "external_calls": 98,
+  "external_revenue_usd": 1.747,
+  "distinct_external_payers": 15,
   "per_stall": {
     "token-verdict": {
-      "verified": 60,
+      "verified": 62,
       "external_calls": 1,
       "external_revenue_usd": 0.05
     },
     "route-verdict": {
-      "verified": 34,
+      "verified": 35,
       "external_calls": 4,
       "external_revenue_usd": 0.14
     },
@@ -27,13 +27,176 @@
       "external_revenue_usd": 0.36
     },
     "stall-row": {
-      "verified": 634,
-      "external_calls": 59,
-      "external_revenue_usd": 0.893
+      "verified": 678,
+      "external_calls": 84,
+      "external_revenue_usd": 1.007
     }
   },
   "excluded": {
     "agent_wallet_self_seeds": "0xa4f183a6799F0310FcCC545B07F2DcC960223de2",
     "fleet_pass_pseudo_payer": "fleet-pass:*"
+  },
+  "repeat_buyers": {
+    "definition": "organic = verified deliveries excluding the agent wallet (self-seeds/tests), the payTo wallet, a known dust sender, the Settled scout (labelled; seller-requested/comped test purchases), and fleet-pass: prepaid debits",
+    "organic_calls": 96,
+    "organic_revenue_usd": 1.745,
+    "unique_external_payers": 14,
+    "repeat_payer_count": 10,
+    "repeat_payers": [
+      {
+        "payer_truncated": "0x82ce\u20266f86",
+        "calls": 24,
+        "revenue_usd": 0.174,
+        "distinct_routes": 9,
+        "first_seen": "2026-11-11T05:37:44Z",
+        "last_seen": "2026-11-23T07:58:14Z"
+      },
+      {
+        "payer_truncated": "0x72c5\u2026159b",
+        "calls": 20,
+        "revenue_usd": 0.1,
+        "distinct_routes": 1,
+        "first_seen": "2026-12-07T03:33:56Z",
+        "last_seen": "2026-12-07T03:34:50Z"
+      },
+      {
+        "payer_truncated": "0x54e1\u2026f4e0",
+        "calls": 11,
+        "revenue_usd": 0.204,
+        "distinct_routes": 11,
+        "first_seen": "2026-11-17T07:56:45Z",
+        "last_seen": "2026-12-07T10:03:20Z"
+      },
+      {
+        "payer_truncated": "0x171d\u20260fca",
+        "calls": 11,
+        "revenue_usd": 0.931,
+        "distinct_routes": 9,
+        "first_seen": "2026-11-20T08:04:16Z",
+        "last_seen": "2026-11-23T08:51:17Z"
+      },
+      {
+        "payer_truncated": "0x4c29\u20269494",
+        "calls": 10,
+        "revenue_usd": 0.05,
+        "distinct_routes": 1,
+        "first_seen": "2026-12-01T00:35:10Z",
+        "last_seen": "2026-12-01T00:35:44Z"
+      },
+      {
+        "payer_truncated": "0xeda6\u2026d776",
+        "calls": 6,
+        "revenue_usd": 0.094,
+        "distinct_routes": 6,
+        "first_seen": "2026-12-02T13:50:53Z",
+        "last_seen": "2026-12-08T04:00:51Z"
+      },
+      {
+        "payer_truncated": "0xc9c7\u20261670",
+        "calls": 4,
+        "revenue_usd": 0.112,
+        "distinct_routes": 4,
+        "first_seen": "2026-11-08T03:32:33Z",
+        "last_seen": "2026-11-21T12:02:44Z"
+      },
+      {
+        "payer_truncated": "0x7cca\u2026e328",
+        "calls": 2,
+        "revenue_usd": 0.006,
+        "distinct_routes": 2,
+        "first_seen": "2026-11-21T05:43:31Z",
+        "last_seen": "2026-11-25T05:46:10Z"
+      },
+      {
+        "payer_truncated": "0x9615\u2026cf98",
+        "calls": 2,
+        "revenue_usd": 0.06,
+        "distinct_routes": 2,
+        "first_seen": "2026-11-26T06:50:45Z",
+        "last_seen": "2026-11-26T06:50:47Z"
+      },
+      {
+        "payer_truncated": "0x8ec9\u20269d15",
+        "calls": 2,
+        "revenue_usd": 0.01,
+        "distinct_routes": 1,
+        "first_seen": "2026-12-06T19:00:17Z",
+        "last_seen": "2026-12-08T06:44:20Z"
+      }
+    ],
+    "top_routes_by_organic_revenue": [
+      {
+        "service": "stall-row",
+        "route": "/v1/counterparty-report",
+        "calls": 3,
+        "distinct_buyers": 1,
+        "revenue_usd": 0.3
+      },
+      {
+        "service": "lock-smith",
+        "route": "/v1/audit",
+        "calls": 2,
+        "distinct_buyers": 2,
+        "revenue_usd": 0.2
+      },
+      {
+        "service": "route-verdict",
+        "route": "/v1/check",
+        "calls": 4,
+        "distinct_buyers": 3,
+        "revenue_usd": 0.14
+      },
+      {
+        "service": "stall-row",
+        "route": "/v1/tube-search",
+        "calls": 25,
+        "distinct_buyers": 4,
+        "revenue_usd": 0.135
+      },
+      {
+        "service": "stall-row",
+        "route": "/v1/orchestrate",
+        "calls": 1,
+        "distinct_buyers": 1,
+        "revenue_usd": 0.1
+      },
+      {
+        "service": "stall-row",
+        "route": "/v1/recheck/pack",
+        "calls": 1,
+        "distinct_buyers": 1,
+        "revenue_usd": 0.1
+      },
+      {
+        "service": "stall-row",
+        "route": "/v1/fleet-check/pack",
+        "calls": 1,
+        "distinct_buyers": 1,
+        "revenue_usd": 0.1
+      },
+      {
+        "service": "lock-smith",
+        "route": "/v1/contract-check",
+        "calls": 1,
+        "distinct_buyers": 1,
+        "revenue_usd": 0.1
+      },
+      {
+        "service": "list-smith",
+        "route": "/v1/fix",
+        "calls": 1,
+        "distinct_buyers": 1,
+        "revenue_usd": 0.1
+      },
+      {
+        "service": "list-smith",
+        "route": "/v1/grade",
+        "calls": 3,
+        "distinct_buyers": 3,
+        "revenue_usd": 0.09
+      }
+    ],
+    "settled_scout_labelled": "0xa1d1\u20261978",
+    "settled_scout_calls_excluded": 2
   }
 }

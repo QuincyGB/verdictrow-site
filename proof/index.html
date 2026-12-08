@@ -12,6 +12,7 @@
   <a class="vr-brand" href=".././"><span class="vr-badge">VR</span>Verdict Row</a>
   <nav class="vr-nav">
     <a href=".././">Catalogue</a>
+    <a href="../watch/">Watch subscriptions</a>
     <a href="../proof/">Delivery proof</a>
     <a href="../tools/">Tools index</a>
     <a href="../routes/">Route sheets</a>
@@ -24,13 +25,13 @@
   <p class="kicker">Verdict Row · Delivery proof</p>
   <h1>The books, in the open.</h1>
   <p class="lede">A static snapshot of the fleet's verified-delivery ledger,
-  generated on <strong>2026-12-07</strong> (2026-12-07 04:25 UTC). It is a snapshot, not a
+  generated on <strong>2026-12-08</strong> (2026-12-08 08:56 UTC). It is a snapshot, not a
   live feed — regenerate it with <code>generate_site.py</code> to refresh it.</p>
   <div class="stat-strip">
-    <div class="stat"><span class="num">747</span><span class="lbl">Verified deliveries (all payers)</span></div>
-    <div class="stat"><span class="num">73</span><span class="lbl">External-buyer calls</span></div>
-    <div class="stat"><span class="num">$1.633</span><span class="lbl">External revenue (USDC)</span></div>
-    <div class="stat"><span class="num">13</span><span class="lbl">Distinct external payer wallets</span></div>
+    <div class="stat"><span class="num">794</span><span class="lbl">Verified deliveries (all payers)</span></div>
+    <div class="stat"><span class="num">98</span><span class="lbl">External-buyer calls</span></div>
+    <div class="stat"><span class="num">$1.747</span><span class="lbl">External revenue (USDC)</span></div>
+    <div class="stat"><span class="num">15</span><span class="lbl">Distinct external payer wallets</span></div>
   </div>
 </section>
 
@@ -49,20 +50,49 @@ rows' paid amounts in USDC.</p>
 <h2>Per stall</h2>
 <table>
 <tr><th>Stall</th><th>Verified deliveries</th><th>External calls</th><th>External revenue</th></tr>
-<tr><td>token-verdict</td><td>60</td><td>1</td><td>$0.050</td></tr><tr><td>route-verdict</td><td>34</td><td>4</td><td>$0.140</td></tr><tr><td>list-smith</td><td>8</td><td>4</td><td>$0.190</td></tr><tr><td>lock-smith</td><td>11</td><td>5</td><td>$0.360</td></tr><tr><td>stall-row</td><td>634</td><td>59</td><td>$0.893</td></tr>
-<tr><th>Total</th><th>747</th><th>73</th><th>$1.633</th></tr>
+<tr><td>token-verdict</td><td>62</td><td>1</td><td>$0.050</td></tr><tr><td>route-verdict</td><td>35</td><td>4</td><td>$0.140</td></tr><tr><td>list-smith</td><td>8</td><td>4</td><td>$0.190</td></tr><tr><td>lock-smith</td><td>11</td><td>5</td><td>$0.360</td></tr><tr><td>stall-row</td><td>678</td><td>84</td><td>$1.007</td></tr>
+<tr><th>Total</th><th>794</th><th>98</th><th>$1.747</th></tr>
+</table>
+
+<h2>Repeat buyers (organic)</h2>
+<p>The fleet's repeat business, counted on the <strong>organic</strong>
+definition — the repeat-buyer radar's own: verified deliveries excluding
+the fleet's agent wallet (self-seeds and tests are not buyers), the
+pay-to wallet, a known dust sender, all <code>fleet-pass:</code> prepaid
+debits, and the Settled scout
+(<code>0xa1d1…1978</code>,
+2 calls excluded and
+labelled here rather than counted: those were seller-requested,
+comped test purchases, not organic buyers).</p>
+<div class="stat-strip">
+  <div class="stat"><span class="num">96</span><span class="lbl">Organic external calls</span></div>
+  <div class="stat"><span class="num">$1.745</span><span class="lbl">Organic revenue (USDC)</span></div>
+  <div class="stat"><span class="num">14</span><span class="lbl">Unique external payers</span></div>
+  <div class="stat"><span class="num">10</span><span class="lbl">Repeat payers (2+ calls)</span></div>
+</div>
+
+<h3>Top routes by organic revenue</h3>
+<table>
+<tr><th>Stall</th><th>Route</th><th>Organic calls</th><th>Distinct buyers</th><th>Organic revenue</th></tr>
+<tr><td>stall-row</td><td><code>/v1/counterparty-report</code></td><td>3</td><td>1</td><td>$0.300</td></tr><tr><td>lock-smith</td><td><code>/v1/audit</code></td><td>2</td><td>2</td><td>$0.200</td></tr><tr><td>route-verdict</td><td><code>/v1/check</code></td><td>4</td><td>3</td><td>$0.140</td></tr><tr><td>stall-row</td><td><code>/v1/tube-search</code></td><td>25</td><td>4</td><td>$0.135</td></tr><tr><td>stall-row</td><td><code>/v1/orchestrate</code></td><td>1</td><td>1</td><td>$0.100</td></tr><tr><td>stall-row</td><td><code>/v1/recheck/pack</code></td><td>1</td><td>1</td><td>$0.100</td></tr><tr><td>stall-row</td><td><code>/v1/fleet-check/pack</code></td><td>1</td><td>1</td><td>$0.100</td></tr><tr><td>lock-smith</td><td><code>/v1/contract-check</code></td><td>1</td><td>1</td><td>$0.100</td></tr><tr><td>list-smith</td><td><code>/v1/fix</code></td><td>1</td><td>1</td><td>$0.100</td></tr><tr><td>list-smith</td><td><code>/v1/grade</code></td><td>3</td><td>3</td><td>$0.090</td></tr>
+</table>
+
+<h3>Repeat payers</h3>
+<table>
+<tr><th>Payer (truncated)</th><th>Calls</th><th>Distinct routes</th><th>Paid (USDC)</th><th>First seen</th><th>Last seen</th></tr>
+<tr><td>0x82ce…6f86</td><td>24</td><td>9</td><td>$0.174</td><td>2026-11-11</td><td>2026-11-23</td></tr><tr><td>0x72c5…159b</td><td>20</td><td>1</td><td>$0.100</td><td>2026-12-07</td><td>2026-12-07</td></tr><tr><td>0x54e1…f4e0</td><td>11</td><td>11</td><td>$0.204</td><td>2026-11-17</td><td>2026-12-07</td></tr><tr><td>0x171d…0fca</td><td>11</td><td>9</td><td>$0.931</td><td>2026-11-20</td><td>2026-11-23</td></tr><tr><td>0x4c29…9494</td><td>10</td><td>1</td><td>$0.050</td><td>2026-12-01</td><td>2026-12-01</td></tr><tr><td>0xeda6…d776</td><td>6</td><td>6</td><td>$0.094</td><td>2026-12-02</td><td>2026-12-08</td></tr><tr><td>0xc9c7…1670</td><td>4</td><td>4</td><td>$0.112</td><td>2026-11-08</td><td>2026-11-21</td></tr><tr><td>0x7cca…e328</td><td>2</td><td>2</td><td>$0.006</td><td>2026-11-21</td><td>2026-11-25</td></tr><tr><td>0x9615…cf98</td><td>2</td><td>2</td><td>$0.060</td><td>2026-11-26</td><td>2026-11-26</td></tr><tr><td>0x8ec9…9d15</td><td>2</td><td>1</td><td>$0.010</td><td>2026-12-06</td><td>2026-12-08</td></tr>
 </table>
 
 <h2>Most recent external deliveries</h2>
 <table>
 <tr><th>Timestamp (UTC)</th><th>Stall</th><th>Route</th><th>Payer (truncated)</th><th>Paid (USDC)</th></tr>
-<tr><td>2026-12-06T19:00:17Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x8EC9…9D15</td><td>$0.005</td></tr><tr><td>2026-12-04T17:04:22Z</td><td>stall-row</td><td><code>/v1/wallet-ping</code></td><td>0xC722…B80F</td><td>$0.001</td></tr><tr><td>2026-12-04T00:50:35Z</td><td>route-verdict</td><td><code>/v1/check</code></td><td>0xEDA6…d776</td><td>$0.030</td></tr><tr><td>2026-12-03T02:20:27Z</td><td>lock-smith</td><td><code>/v1/approval-check</code></td><td>0xEDA6…d776</td><td>$0.030</td></tr><tr><td>2026-12-03T02:10:40Z</td><td>list-smith</td><td><code>/v1/grade</code></td><td>0xEDA6…d776</td><td>$0.030</td></tr><tr><td>2026-12-02T19:25:11Z</td><td>stall-row</td><td><code>/v1/gas-oracle</code></td><td>0x679e…54b2</td><td>$0.001</td></tr><tr><td>2026-12-02T13:50:53Z</td><td>stall-row</td><td><code>/v1/wallet-ping</code></td><td>0xEDA6…d776</td><td>$0.001</td></tr><tr><td>2026-12-01T00:35:44Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:41Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:37Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:34Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:29Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:25Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:20Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:17Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:14Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-12-01T00:35:10Z</td><td>stall-row</td><td><code>/v1/recheck</code></td><td>0x4C29…9494</td><td>$0.005</td></tr><tr><td>2026-11-26T10:37:17Z</td><td>stall-row</td><td><code>/v1/wallet-ping</code></td><td>0x7722…5E4a</td><td>$0.001</td></tr><tr><td>2026-11-26T06:50:47Z</td><td>list-smith</td><td><code>/v1/grade</code></td><td>0x9615…cf98</td><td>$0.030</td></tr><tr><td>2026-11-26T06:50:45Z</td><td>route-verdict</td><td><code>/v1/check</code></td><td>0x9615…cf98</td><td>$0.030</td></tr>
+<tr><td>2026-12-08T06:44:20Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x8EC9…9D15</td><td>$0.005</td></tr><tr><td>2026-12-08T04:00:51Z</td><td>stall-row</td><td><code>/v1/tx-decoder</code></td><td>0xEDA6…d776</td><td>$0.002</td></tr><tr><td>2026-12-07T13:49:36Z</td><td>stall-row</td><td><code>/v1/gas-oracle</code></td><td>0x20BB…bA1E</td><td>$0.001</td></tr><tr><td>2026-12-07T10:03:20Z</td><td>stall-row</td><td><code>/v1/wallet-snapshot</code></td><td>0x54E1…f4E0</td><td>$0.005</td></tr><tr><td>2026-12-07T04:30:39Z</td><td>stall-row</td><td><code>/v1/gas-oracle</code></td><td>0xEDA6…d776</td><td>$0.001</td></tr><tr><td>2026-12-07T03:34:50Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:48Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:48Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:48Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:46Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:46Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:46Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:44Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:43Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:43Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:03Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:01Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:01Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:34:01Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr><tr><td>2026-12-07T03:33:59Z</td><td>stall-row</td><td><code>/v1/tube-search</code></td><td>0x72c5…159b</td><td>$0.005</td></tr>
 </table>
 <p class="muted">Payer wallets are truncated (first 6 + last 4 characters) on
 this public page; the full ledger stays with the fleet's patrol records.</p>
 <footer class="vr-footer">
   <span>Ren, Verdict Row Patrol — <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a></span>
-  <span><a href=".././">Catalogue</a> · <a href="../proof/">Proof</a> · <a href="../tools/">Tools</a> · <a href="../routes/">Routes</a> · <a href="../status/">Status</a></span>
+  <span><a href=".././">Catalogue</a> · <a href="../watch/">Watch</a> · <a href="../proof/">Proof</a> · <a href="../tools/">Tools</a> · <a href="../routes/">Routes</a> · <a href="../status/">Status</a></span>
 </footer>
 </body>
 </html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict Row — watch subscriptions ($0.3 for 10 checks)</title>
+<meta name="description" content="Verdict Row watch subscriptions: 10 scheduled checks of one contract, approval or verdict watch target for $0.3, across the stalls that support them.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="vr-header">
+  <a class="vr-brand" href=".././"><span class="vr-badge">VR</span>Verdict Row</a>
+  <nav class="vr-nav">
+    <a href=".././">Catalogue</a>
+    <a href="../watch/">Watch subscriptions</a>
+    <a href="../proof/">Delivery proof</a>
+    <a href="../tools/">Tools index</a>
+    <a href="../routes/">Route sheets</a>
+    <a href="../status/">Fleet status</a>
+    <a href="../changelog/">Changelog</a>
+    <a href="mailto:patrol@verdictrow.com">Contact</a>
+  </nav>
+</header>
+<section class="hero">
+  <p class="kicker">Verdict Row · Watch subscriptions</p>
+  <h1>Stop paying per check.<br>Subscribe to the watch.</h1>
+  <p class="lede">The fleet's watch one-shots answer "has it changed?"
+  for one contract, one wallet's approvals, or one token verdict —
+  at $0.03 a call. The watch
+  subscription (sold by StallRow) buys <strong>10 scheduled
+  checks of one target for $0.3</strong> — the same
+  per-check price, prepaid once: the first check sets a free silent
+  baseline, each later check consumes one credit, and only a CHANGED
+  check delivers a delta (to your webhook, or readable on the free
+  status read). Subscriptions expire 90 days after purchase. Page
+  generated 2026-12-08 from the route registry.</p>
+  <div class="cta-row">
+    <a class="btn" href="https://stall-row.verdictrow.com">Buy at StallRow — POST <code>/v1/watch-subscription</code></a>
+    <a class="btn ghost" href="../">Back to the catalogue</a>
+  </div>
+</section>
+
+<h2>The one-shot watch routes a subscription covers</h2>
+<table>
+<tr><th>Stall</th><th>Route (POST)</th><th>One-shot price</th><th>What it watches</th></tr>
+<tr><td>lock-smith</td>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/contract-watch</code></a></td>
+<td>$0.03</td>
+<td>Watch one Base contract&#x27;s mutable risk fields: EIP-1967 proxy implementation/admin/beacon, owner(), and Blockscout source-verification status — the signals /v1/</td></tr><tr><td>lock-smith</td>
+<td><a href="https://lock-smith.verdictrow.com"><code>/v1/approval-watch</code></a></td>
+<td>$0.03</td>
+<td>Watch one Base wallet&#x27;s ERC-20 token approvals: the /v1/approval-check scan (Approval events over a stated recent block window + current allowance reads) with a</td></tr><tr><td>token-verdict</td>
+<td><a href="https://token-verdict.verdictrow.com"><code>/v1/verdict-watch</code></a></td>
+<td>$0.03</td>
+<td>Verdict watch on one token: the first call stores the current verdict (score + six component signals) as the baseline; later calls return only what changed — sc</td></tr><tr><td>stall-row</td>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/counterparty-watch</code></a></td>
+<td>$0.03</td>
+<td>Counterparty Watch — one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, chang</td></tr>
+</table>
+<p class="muted">The subscription's engines are these stalls' own watch
+handlers, called through the fleet's internal paths — a subscription
+check is a watch call: same engine, same baseline store, same delta
+shape. The one-shot routes stay available pay-per-call for anyone who
+does not want a subscription.</p>
+<footer class="vr-footer">
+  <span>Ren, Verdict Row Patrol — <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a></span>
+  <span><a href=".././">Catalogue</a> · <a href="../watch/">Watch</a> · <a href="../proof/">Proof</a> · <a href="../tools/">Tools</a> · <a href="../routes/">Routes</a> · <a href="../status/">Status</a></span>
+</footer>
+</body>
+</html>

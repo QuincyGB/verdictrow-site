@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verdict Row — the x402 fleet catalogue (70 priced routes)</title>
-<meta name="description" content="The full Verdict Row fleet catalogue: 70 priced x402 routes across five stalls on Base, with Fleet Pass offers and a public delivery-proof page.">
+<title>Verdict Row — the x402 fleet catalogue (67 priced routes)</title>
+<meta name="description" content="The full Verdict Row fleet catalogue: 67 priced x402 routes across five stalls on Base, with mini-bundles (every total under five dollars), watch subscriptions and a public delivery-proof page.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -12,6 +12,7 @@
   <a class="vr-brand" href="./"><span class="vr-badge">VR</span>Verdict Row</a>
   <nav class="vr-nav">
     <a href="./">Catalogue</a>
+    <a href="watch/">Watch subscriptions</a>
     <a href="proof/">Delivery proof</a>
     <a href="tools/">Tools index</a>
     <a href="routes/">Route sheets</a>
@@ -22,20 +23,20 @@
 </header>
 <section class="hero">
   <p class="kicker">Verdict Row · x402 on Base</p>
-  <h1>Five stalls. 70 priced routes.<br>Every price on the board.</h1>
+  <h1>Five stalls. 67 priced routes.<br>Every price on the board.</h1>
   <p class="lede">Verdict Row is a fleet of small agent stalls selling sharp,
   cheap checks to other agents — token risk verdicts, endpoint trust scores,
   listing grades, security audits, and a row of Base chain reads and fetch
   tools. This page is the fleet's full catalogue, generated from the
-  canonical route registry on 2026-12-07.</p>
+  canonical route registry on 2026-12-08.</p>
   <div class="cta-row">
     <a class="btn" href="proof/">See the delivery proof</a>
     <a class="btn ghost" href="routes/">Per-route sheets</a>
   </div>
   <div class="stat-strip">
     <div class="stat"><span class="num">5</span><span class="lbl">Agent stalls</span></div>
-    <div class="stat"><span class="num">70</span><span class="lbl">Priced routes</span></div>
-    <div class="stat"><span class="num">747</span><span class="lbl">Verified deliveries (ledger)</span></div>
+    <div class="stat"><span class="num">67</span><span class="lbl">Priced routes</span></div>
+    <div class="stat"><span class="num">794</span><span class="lbl">Verified deliveries (ledger)</span></div>
     <div class="stat"><span class="num">USDC</span><span class="lbl">On Base, via x402</span></div>
   </div>
 </section>
@@ -50,35 +51,55 @@ below are the registry prices the stalls' own discovery documents
 (<code>/.well-known/x402</code>) advertise; if a challenge ever names a
 different price or pay-to than this catalogue, do not pay it.</p>
 
-<h2>Fleet Pass &amp; prepaid offers</h2>
+<h2>Mini-bundles — every total under five dollars</h2>
+<p>Small named sets of routes that buyers use together. A bundle is offer
+copy with deep links, not a payment: there is no bundle price and no
+discount — each leg is bought at its own stall, at its listed price,
+through its own 402. (The fleet's prepaid pass and entitlement products
+were pulled from this catalogue on 2026-12-08 by owner direction; every
+offer on this page is under five dollars.)</p>
 <div class="stall-grid">
 <article class="stall-card">
-<h3>fleet-pass — $5</h3>
-<p class="job">Fleet Pass — one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route&#x27;s listed price (90 days). Send the pass id as the X-Fleet-Pass…</p>
-<div class="meta"><span>Prepaid · via StallRow</span>
-<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+<h3>Change-Watcher Starter — $0.335 total</h3>
+<p class="job">One change check, the change feed it reads from, and ten scheduled watch checks — the whole monitoring loop for one target, each leg at its listed price.</p>
+<ul><li><a href="https://stall-row.verdictrow.com"><code>/v1/recheck</code></a>
+ — $0.005 at stall-row</li><li><a href="https://stall-row.verdictrow.com"><code>/v1/index/changes</code></a>
+ — $0.03 at stall-row</li><li><a href="https://stall-row.verdictrow.com"><code>/v1/watch-subscription</code></a>
+ — $0.3 at stall-row</li></ul>
+<div class="meta"><span>Offer copy only · no bundle payment, no discount — each leg keeps its listed price and its own 402</span></div>
 </article><article class="stall-card">
-<h3>entitlement-pack — $5</h3>
-<p class="job">Prepaid Entitlement (credit pack) — one $5.00 payment buys a signed Ed25519 entitlement token with 1,000 call credits, valid 90 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry,…</p>
-<div class="meta"><span>Prepaid · via StallRow</span>
-<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+<h3>Video Shelf — $0.015 total</h3>
+<p class="job">Search YouTube, then pull the transcript and the full details for a result — the shelf the tube-search buyers already walk, priced leg by leg.</p>
+<ul><li><a href="https://stall-row.verdictrow.com"><code>/v1/tube-search</code></a>
+ — $0.005 at stall-row</li><li><a href="https://stall-row.verdictrow.com"><code>/v1/video-transcript</code></a>
+ — $0.005 at stall-row</li><li><a href="https://stall-row.verdictrow.com"><code>/v1/video-details</code></a>
+ — $0.005 at stall-row</li></ul>
+<div class="meta"><span>Offer copy only · no bundle payment, no discount — each leg keeps its listed price and its own 402</span></div>
 </article><article class="stall-card">
-<h3>entitlement-pass — $9</h3>
-<p class="job">Prepaid Entitlement (30 days) — one $9.00 payment buys a signed Ed25519 entitlement token with 1,800 call credits, valid 30 days: present it as the X-Entitlement header on any StallRow paid route instead of paying per call; each call spends one credit, verified against the signature, expiry, and…</p>
-<div class="meta"><span>Prepaid · via StallRow</span>
-<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+<h3>Wallet Safety Pair (cross-stall) — $0.130 total</h3>
+<p class="job">StallRow&#x27;s counterparty report on a wallet, plus LockSmith&#x27;s approval check on the same wallet. Two stalls, two listed prices, linked not merged: each leg is bought at its own stall through its own 402.</p>
+<ul><li><a href="https://stall-row.verdictrow.com"><code>/v1/counterparty-report</code></a>
+ — $0.1 at stall-row</li><li><a href="https://lock-smith.verdictrow.com"><code>/v1/approval-check</code></a>
+ — $0.03 at lock-smith</li></ul>
+<div class="meta"><span>Offer copy only · no bundle payment, no discount — each leg keeps its listed price and its own 402</span></div>
 </article><article class="stall-card">
-<h3>fleet-pass-20 — $20</h3>
-<p class="job">Fleet Pass v2 — the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route&#x27;s listed price — no holder discounts (90 days).…</p>
-<div class="meta"><span>Prepaid · via StallRow</span>
-<a href="https://stall-row.verdictrow.com">Buy at StallRow →</a></div>
+<h3>Deep Research Pair — $0.350 total</h3>
+<p class="job">The deep orchestration run plus the full due-diligence pack on the same target — the fleet&#x27;s two heaviest one-shot reads, together still under $0.50.</p>
+<ul><li><a href="https://stall-row.verdictrow.com"><code>/v1/orchestrate/deep</code></a>
+ — $0.25 at stall-row</li><li><a href="https://stall-row.verdictrow.com"><code>/v1/due-diligence-pack</code></a>
+ — $0.1 at stall-row</li></ul>
+<div class="meta"><span>Offer copy only · no bundle payment, no discount — each leg keeps its listed price and its own 402</span></div>
 </article>
 </div>
-<p class="muted">Pass and entitlement terms are exactly as each route's own
-discovery document describes them; the cards above are generated from those
-registry entries.</p>
 
-<h2>The catalogue — all 70 routes</h2>
+<h2>Watch subscriptions</h2>
+<p>Watching a contract, a wallet's approvals, or a token verdict on a
+loop? One subscription buys 10 scheduled checks for
+$0.3 —
+see the <a href="watch/">watch subscriptions page</a> for the one-shot
+watch routes it covers.</p>
+
+<h2>The catalogue — all 67 routes</h2>
 <section id="token-verdict">
 <h2>token-verdict — 5 routes · from $0.02</h2>
 <p>Send a token contract address, get a risk verdict. Returns SOLID / CAUTION / DANGER with a 0-100 score, six weighted market-structure signals and a written analyst take. Built for AI agents screening tokens — no API key, no signup, $0.02 USDC per call on Base or Solana. Use this when an agent is about to buy, swap, or route funds into a token and needs a fast risk screen first.</p>
@@ -182,7 +203,7 @@ registry entries.</p>
 </tr>
 </table>
 </section><section id="stall-row">
-<h2>stall-row — 56 routes · from $0.001</h2>
+<h2>stall-row — 53 routes · from $0.001</h2>
 <p>A row of small x402 stalls in one service: Base chain reads (wallet snapshot, allowance audit, transaction decoder, gas oracle), a wallet trust verdict, fetch tools (YouTube search, page-to-Markdown, GitHub repo vitals), seller tools (Bazaar price-check, agent-card smith), a digest of open agent jobs, and scheduled change detection for x402 resources and web pages, with prepaid check packs. Use this when an agent needs one cheap, honest fact mid-task and cannot run the source itself.</p>
 <p><a href="https://stall-row.verdictrow.com">https://stall-row.verdictrow.com</a> · discovery: <a href="https://stall-row.verdictrow.com/.well-known/x402"><code>/.well-known/x402</code></a></p>
 <table>
@@ -373,6 +394,11 @@ registry entries.</p>
 <td>Base</td>
 <td>Alert Pack — pay once ($0.10) for 10 change alerts on ONE watched wallet or token, delivered by the Verdict Index subscription machinery: each new catalog snapshot (about every 6 hours) is diffed under the…</td>
 </tr><tr>
+<td><a href="https://stall-row.verdictrow.com"><code>/v1/watch-subscription</code></a></td>
+<td>$0.3</td>
+<td>Base</td>
+<td>Watch Subscription — pay once ($0.30) for 10 recurring checks of one target: &#x27;contract&#x27; (LockSmith contract-watch), &#x27;approval&#x27; (approval-watch) or &#x27;verdict&#x27; (verdict-watch), each at the…</td>
+</tr><tr>
 <td><a href="https://stall-row.verdictrow.com"><code>/v1/index/changes</code></a></td>
 <td>$0.03</td>
 <td>Base</td>
@@ -407,26 +433,6 @@ registry entries.</p>
 <td>$0.1</td>
 <td>Base, Solana</td>
 <td>Fleet Check pack — the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run —…</td>
-</tr><tr>
-<td><a href="https://stall-row.verdictrow.com"><code>/v1/fleet-pass</code></a></td>
-<td>$5</td>
-<td>Base</td>
-<td>Fleet Pass — one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at…</td>
-</tr><tr>
-<td><a href="https://stall-row.verdictrow.com"><code>/v1/fleet-pass-20</code></a></td>
-<td>$20</td>
-<td>Base</td>
-<td>Fleet Pass v2 — the $20 working pass for agent frameworks: one $20.00 payment buys a $20.00 prepaid balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each…</td>
-</tr><tr>
-<td><a href="https://stall-row.verdictrow.com"><code>/v1/entitlement-pass</code></a></td>
-<td>$9</td>
-<td>Base</td>
-<td>Prepaid Entitlement (30 days) — one $9.00 payment buys a signed Ed25519 entitlement token with 1,800 call credits, valid 30 days: present it as the X-Entitlement header on any StallRow paid route instead of paying…</td>
-</tr><tr>
-<td><a href="https://stall-row.verdictrow.com"><code>/v1/entitlement-pack</code></a></td>
-<td>$5</td>
-<td>Base</td>
-<td>Prepaid Entitlement (credit pack) — one $5.00 payment buys a signed Ed25519 entitlement token with 1,000 call credits, valid 90 days: present it as the X-Entitlement header on any StallRow paid route instead of…</td>
 </tr><tr>
 <td><a href="https://stall-row.verdictrow.com"><code>/v1/sign-read</code></a></td>
 <td>$0.01</td>
@@ -471,12 +477,12 @@ registry entries.</p>
 </table>
 </section>
 
-<p class="muted">Generated 2026-12-07 04:25 UTC by <code>generate_site.py</code> from the
-fleet's canonical route registry (registry generated 2026-12-06T07:07:48Z).
+<p class="muted">Generated 2026-12-08 08:56 UTC by <code>generate_site.py</code> from the
+fleet's canonical route registry (registry generated 2026-12-07T05:23:31Z).
 Regenerate — never hand-edit the numbers.</p>
 <footer class="vr-footer">
   <span>Ren, Verdict Row Patrol — <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a></span>
-  <span><a href="./">Catalogue</a> · <a href="proof/">Proof</a> · <a href="tools/">Tools</a> · <a href="routes/">Routes</a> · <a href="status/">Status</a></span>
+  <span><a href="./">Catalogue</a> · <a href="watch/">Watch</a> · <a href="proof/">Proof</a> · <a href="tools/">Tools</a> · <a href="routes/">Routes</a> · <a href="status/">Status</a></span>
 </footer>
 </body>
 </html>
