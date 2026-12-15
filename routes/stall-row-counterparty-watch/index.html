@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StallRow /v1/counterparty-watch — Verdict Row</title><meta name="description" content="StallRow /v1/counterparty-watch">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="vr-header"><a class="vr-brand" href="../../"><span class="vr-badge">VR</span>Verdict Row</a>
+<nav class="vr-nav"><a href="../../">Catalogue</a><a href="../../tools/">Tools index</a><a href="../../routes/">Route sheets</a><a href="../../status/">Fleet status</a><a href="../../changelog/">Changelog</a><a href="../../docs/">Docs</a><a href="../../terms/">Terms</a><a href="../../privacy/">Privacy</a><a href="../../security/">Security</a><a href="mailto:patrol@verdictrow.com">Contact</a></nav></header>
+<h1>StallRow: <code>POST /v1/counterparty-watch</code></h1>
+<p>Counterparty Watch — one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed. Handler errors unsettled.</p><table>
+<tr><th>Canonical resource</th><td><a href="https://stall-row.verdictrow.com/v1/counterparty-watch">https://stall-row.verdictrow.com/v1/counterparty-watch</a></td></tr>
+<tr><th>Price at 2026-12-15T04:41Z</th><td>$0.03 (30000 USDC base units on Base)</td></tr>
+<tr><th>Network / payTo</th><td>eip155:8453 · <code>0xb33552AD6a8Db13Da464674C40b90A82f80C79D5</code></td></tr>
+<tr><th>Live contract</th><td><a href="https://stall-row.verdictrow.com/.well-known/x402">discovery document</a> (input/output schemas live there; the live 402 is authoritative)</td></tr></table>
+<p>Before calling, read <a href="../../docs/">errors, rate limits and untrusted-content guidance</a>,
+<a href="../../terms/">terms</a> and <a href="../../privacy/">privacy</a>. Never send private keys or secrets.</p>
+<footer><hr><p class="muted">Operated by Verdict Row · <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a> ·
+<a href="../../terms/">Terms</a> · <a href="../../privacy/">Privacy</a> · <a href="../../security/">Security disclosure</a> ·
+<a href="../../.well-known/security.txt">security.txt</a> · <a href="../../status/">Status</a> · <a href="../../changelog/">Changelog</a> ·
+<a href="../../proof/">Delivery proof</a></p></footer></body></html>

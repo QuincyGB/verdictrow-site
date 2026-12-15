@@ -1,62 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://verdictrow.com/</loc></url>
-  <url><loc>https://verdictrow.com/watch/</loc></url>
-  <url><loc>https://verdictrow.com/proof/</loc></url>
   <url><loc>https://verdictrow.com/tools/</loc></url>
+  <url><loc>https://verdictrow.com/routes/</loc></url>
   <url><loc>https://verdictrow.com/status/</loc></url>
   <url><loc>https://verdictrow.com/changelog/</loc></url>
-  <url><loc>https://verdictrow.com/routes/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/</loc></url>
+  <url><loc>https://verdictrow.com/docs/</loc></url>
+  <url><loc>https://verdictrow.com/terms/</loc></url>
+  <url><loc>https://verdictrow.com/privacy/</loc></url>
+  <url><loc>https://verdictrow.com/security/</loc></url>
+  <url><loc>https://verdictrow.com/proof/</loc></url>
+  <url><loc>https://verdictrow.com/watch/</loc></url>
   <url><loc>https://verdictrow.com/function-tools/</loc></url>
-  <url><loc>https://verdictrow.com/routes/list-smith-fix/</loc></url>
-  <url><loc>https://verdictrow.com/routes/list-smith-grade/</loc></url>
-  <url><loc>https://verdictrow.com/routes/lock-smith-audit/</loc></url>
+  <url><loc>https://verdictrow.com/sellers/</loc></url>
+  <url><loc>https://verdictrow.com/routes/token-verdict-verdict/</loc></url>
+  <url><loc>https://verdictrow.com/routes/token-verdict-pre-trade/</loc></url>
+  <url><loc>https://verdictrow.com/routes/token-verdict-batch-verdict/</loc></url>
+  <url><loc>https://verdictrow.com/routes/token-verdict-verdict-watch/</loc></url>
   <url><loc>https://verdictrow.com/routes/route-verdict-check/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-agent-card-verify/</loc></url>
+  <url><loc>https://verdictrow.com/routes/list-smith-grade/</loc></url>
+  <url><loc>https://verdictrow.com/routes/list-smith-fix/</loc></url>
+  <url><loc>https://verdictrow.com/routes/lock-smith-audit/</loc></url>
+  <url><loc>https://verdictrow.com/routes/lock-smith-approval-check/</loc></url>
+  <url><loc>https://verdictrow.com/routes/lock-smith-contract-check/</loc></url>
+  <url><loc>https://verdictrow.com/routes/lock-smith-contract-watch/</loc></url>
+  <url><loc>https://verdictrow.com/routes/lock-smith-approval-watch/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-wallet-snapshot/</loc></url>
   <url><loc>https://verdictrow.com/routes/stall-row-allowance-audit/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-card-smith/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-tx-decoder/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-gas-oracle/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-wallet-verdict/</loc></url>
   <url><loc>https://verdictrow.com/routes/stall-row-counterparty-report/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-flagged-paytos/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-counterparty-watch/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-sanctions-check/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-wallet-ping/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-liquidity-check/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-pre-trade-pack/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-due-diligence-pack/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-receipt-verify/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-tube-search/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-page-to-markdown/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-video-details/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-video-transcript/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-repo-vitals/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-price-check/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-card-smith/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-recheck/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-index-history/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-orchestrate/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-recheck-pack/</loc></url>
   <url><loc>https://verdictrow.com/routes/stall-row-fleet-check/</loc></url>
   <url><loc>https://verdictrow.com/routes/stall-row-fleet-check-pack/</loc></url>
   <url><loc>https://verdictrow.com/routes/stall-row-fleet-pass/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-fleet-pass-20/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-gas-oracle/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-grade-my-stall/</loc></url>
   <url><loc>https://verdictrow.com/routes/stall-row-guard/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-index-changes/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-job-scout/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-ledger-dataset/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-ledger-dataset-full/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-orchestrate/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-page-to-markdown/</loc></url>
   <url><loc>https://verdictrow.com/routes/stall-row-payto-pin-verify/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-physical/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-pre-trade-guard/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-price-check/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-receipt-verify/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-recheck/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-recheck-pack/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-repo-vitals/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-score-book/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-sign-read/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-toolkit-pack/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-tube-search/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-tx-decoder/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-wallet-snapshot/</loc></url>
-  <url><loc>https://verdictrow.com/routes/stall-row-wallet-verdict/</loc></url>
-  <url><loc>https://verdictrow.com/routes/token-verdict-batch-verdict/</loc></url>
-  <url><loc>https://verdictrow.com/routes/token-verdict-pre-trade/</loc></url>
-  <url><loc>https://verdictrow.com/routes/token-verdict-verdict/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/2-28-111-166-sslip-io/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/agent402-tools/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/api-ai-open-models-com/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/ax1-vc/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/lumierepaycheck-org/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/modelmarket-dev/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/sentinel-rootstuff-io/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/settled-tools/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/x402-agentindex-world/</loc></url>
-  <url><loc>https://verdictrow.com/sellers/x402-trust-com/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-ledger-dataset-full/</loc></url>
+  <url><loc>https://verdictrow.com/routes/stall-row-company-lookup/</loc></url>
 </urlset>

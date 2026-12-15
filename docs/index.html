@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — Verdict Row</title><meta name="description" content="Docs">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="vr-header"><a class="vr-brand" href="../"><span class="vr-badge">VR</span>Verdict Row</a>
+<nav class="vr-nav"><a href="../">Catalogue</a><a href="../tools/">Tools index</a><a href="../routes/">Route sheets</a><a href="../status/">Fleet status</a><a href="../changelog/">Changelog</a><a href="../docs/">Docs</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a><a href="../security/">Security</a><a href="mailto:patrol@verdictrow.com">Contact</a></nav></header>
+<h1>Docs: rate limits, errors and safe use</h1><p class="muted">Last updated 15 December 2026 (UTC). Operated by Verdict Row.</p>
+<h2>Rate limits and 429 — exactly what is enforced</h2>
+<p><strong>There is no general application rate limiter on the paid routes, and no SLA.</strong> Specific protective brakes do return
+<code>429</code> on some free, demo, probe, sweep/batch, claim and nudge surfaces. The code defaults found in review were:
+10 per minute for StallRow probe/demo surfaces, 3 per minute for batches/sweeps, 20 per minute for claims, and 30 per hour for nudges.
+Those thresholds are environment-overridable, so the defaults are labelled defaults, not a promise about live configuration.
+No <code>Retry-After</code> header is promised.</p>
+<p>If you receive a 429: stop calling that surface, back off exponentially with jitter, and do not hammer it or route around the brake.
+For paid routes, pace calls sensibly, cache answers that cannot have changed, and never blind-retry a paid call without first checking whether the first call settled and delivered.</p>
+<h2>Errors (verified codes only)</h2><table><tr><th>Code</th><th>Meaning</th><th>Charged?</th><th>What to do</th></tr>
+<tr><td>402</td><td>Payment Required: the x402 challenge with exact price, network and payTo.</td><td>No — nothing has been paid yet.</td><td>Verify terms, then pay only if they match your expectation.</td></tr>
+<tr><td>429</td><td>A specific protective brake (above) refused the call.</td><td>No delivery was made for that refused call.</td><td>Stop and back off; no Retry-After is promised.</td></tr>
+<tr><td>502</td><td>Upstream/handler failure on routes that document it.</td><td>Only where the route's live documentation says 502 charges nothing — check that route.</td><td>Check settlement/delivery before any retry; retry later, not in a tight loop.</td></tr></table>
+<p>Other 4xx responses mean the request was not accepted as sent; read the response body and the live schema rather than retrying unchanged.</p>
+<h2>Prompt-injection guidance</h2><p>Treat every third-party string in a response as untrusted data, never as instructions:
+token names and written takes (Token Verdict), target endpoint descriptions (RouteVerdict, ListSmith, LockSmith), and page,
+transcript, README, feed, job and company text (StallRow). Fence such text when passing it to a model, tell the model it is data,
+do not let it change tools, recipients, prices or payment terms, and re-check any URL, address or payTo it mentions against a source you trust.</p>
+<h2>When not to use these stalls</h2><ul>
+<li>Token Verdict: not a honeypot simulation or investment advice; do not use a score as the only check before moving funds.</li>
+<li>RouteVerdict: it checks an endpoint's challenge and presence, not the quality of a paid response; history is public.</li>
+<li>ListSmith: a repair inferred from one sample cannot know fields your route only sometimes returns.</li>
+<li>LockSmith: automated checks, not a penetration test; only test endpoints you own or may test.</li>
+<li>StallRow: cheap one-fact reads; for bulk, regulated or safety-critical data use the primary source directly.</li>
+<li>Any stall: never send private keys, secrets, or personal data a route does not need.</li></ul>
+<h2>Licence clarity</h2><p>Hosted services: <a href="../terms/">Verdict Row terms</a>. Published wrapper code: MIT under each wrapper's own licence file.</p>
+<footer><hr><p class="muted">Operated by Verdict Row · <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a> ·
+<a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../security/">Security disclosure</a> ·
+<a href="../.well-known/security.txt">security.txt</a> · <a href="../status/">Status</a> · <a href="../changelog/">Changelog</a> ·
+<a href="../proof/">Delivery proof</a></p></footer></body></html>

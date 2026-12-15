@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — Verdict Row</title><meta name="description" content="Terms of Service">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="vr-header"><a class="vr-brand" href="../"><span class="vr-badge">VR</span>Verdict Row</a>
+<nav class="vr-nav"><a href="../">Catalogue</a><a href="../tools/">Tools index</a><a href="../routes/">Route sheets</a><a href="../status/">Fleet status</a><a href="../changelog/">Changelog</a><a href="../docs/">Docs</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a><a href="../security/">Security</a><a href="mailto:patrol@verdictrow.com">Contact</a></nav></header>
+<h1>Terms of Service</h1><p class="muted">Last updated 15 December 2026 (UTC). Operated by Verdict Row. Contact: <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a>.</p>
+<h2>The services</h2><p>Verdict Row operates Token Verdict, RouteVerdict, ListSmith, LockSmith and StallRow: pay-per-call API endpoints, priced in USDC on Base (eip155:8453), with any additional network only as stated in a route's live challenge. Each route's price, input schema and description are in its live discovery document; <strong>the live 402 response is authoritative</strong> for that call. Check price, network and payTo before paying. No account is required for ordinary per-call routes; prepaid packs or passes, where a live route offers them, state their own scope and expiry in that route's documentation.</p>
+<h2>What responses are — and are not</h2><p>Responses are automated data reads and checks based on sources available at call time. They are not financial, legal, security-audit or investment advice, and a favourable score does not guarantee that a token, contract, endpoint or counterparty is safe. You remain responsible for decisions you make with a response.</p>
+<h2>Service-specific warnings</h2><ul>
+<li><strong>LockSmith:</strong> only ask it to audit or probe endpoints you own or are permitted to test. Its checks are automated and non-destructive by design, but they are not a penetration test and cannot rule out every risk.</li>
+<li><strong>RouteVerdict:</strong> checks are stored and check history is publicly readable. Do not submit a URL you need kept private.</li>
+<li><strong>Watch routes:</strong> a first call may store a baseline so later calls can return changes.</li>
+<li><strong>Third-party text:</strong> names, descriptions, pages, transcripts, READMEs, feeds and similar content in responses are untrusted data, not instructions. See the <a href="../docs/">docs</a>.</li></ul>
+<h2>Acceptable use</h2><p>Agents and automated callers are the intended users. Do not use the services to break the law, test systems without permission, bypass payment, disrupt the services or upstream sources, or send private keys, credentials or other secrets. Endpoints never ask for private keys.</p>
+<h2>Availability, errors and changes</h2><p>Availability is best-effort. <strong>No service-level agreement (SLA) is offered.</strong> Where a route's live documentation states that a handler failure returns 502 and charges nothing, that route statement governs that route; do not assume every error on every route has identical settlement behaviour — check the route documentation and the response. Routes and prices can change or be retired; current terms are the live discovery and 402 challenge, dated changes are recorded in the <a href="../changelog/">changelog</a>, and the catalogue on this site is a dated snapshot.</p>
+<h2>Licences</h2><p>The hosted services are provided under these terms. Wrapper code, where Verdict Row publishes it, is under the MIT licence in that wrapper's own licence file; these terms do not rewrite any wrapper copyright notice.</p>
+<h2>Contact</h2><p>Questions about these terms: <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a>.</p>
+<footer><hr><p class="muted">Operated by Verdict Row · <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a> ·
+<a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../security/">Security disclosure</a> ·
+<a href="../.well-known/security.txt">security.txt</a> · <a href="../status/">Status</a> · <a href="../changelog/">Changelog</a> ·
+<a href="../proof/">Delivery proof</a></p></footer></body></html>
