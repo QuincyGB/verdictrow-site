@@ -360,9 +360,13 @@ fleet in index form.</p>
 
 
 def render_sitemap(slugs: list[str]) -> str:
-    urls = [f"{BASE_URL}/", f"{BASE_URL}/tools/", f"{BASE_URL}/status/",
-            f"{BASE_URL}/changelog/", f"{BASE_URL}/routes/",
-            f"{BASE_URL}/function-tools/"]
+    urls = [f"{BASE_URL}/", f"{BASE_URL}/tools/", f"{BASE_URL}/routes/",
+            f"{BASE_URL}/recipes/", f"{BASE_URL}/trust/",
+            f"{BASE_URL}/status/", f"{BASE_URL}/changelog/",
+            f"{BASE_URL}/docs/", f"{BASE_URL}/terms/",
+            f"{BASE_URL}/privacy/", f"{BASE_URL}/security/",
+            f"{BASE_URL}/proof/", f"{BASE_URL}/watch/",
+            f"{BASE_URL}/function-tools/", f"{BASE_URL}/sellers/"]
     urls += [f"{BASE_URL}/routes/{s}/" for s in slugs]
     items = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

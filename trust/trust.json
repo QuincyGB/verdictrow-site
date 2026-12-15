@@ -1,0 +1,66 @@
+{
+  "operator": "Verdict Row",
+  "read_at_utc": "2026-12-15T18:15:00.386995+00:00",
+  "note": "Dated third-party snapshots; not current availability, verification, or endorsement beyond what is stated. Re-read sources and live 402 terms before paying.",
+  "usetested": {
+    "scope": "StallRow only",
+    "endpoint": "https://stall-row.verdictrow.com/v1/wallet-ping",
+    "verdict": "BUY",
+    "alive_status": "ALIVE",
+    "alive_checked_at": "2026-12-15T00:33:28Z",
+    "calls_tested": 20,
+    "error_rate": 0,
+    "updated_at": "2026-12-15 00:45:23",
+    "source": "https://usetested.com/v1/review?service=stall-row.verdictrow.com"
+  },
+  "market402": {
+    "grade": "A",
+    "score_median": 100.0,
+    "endpoints": 42,
+    "hosts": 5,
+    "verified_endpoints": 0,
+    "badge": "none",
+    "operator_emblem": false,
+    "generated": "2026-12-15T03:14:27.920457+00:00",
+    "sources": [
+      "https://market402.com/operators.json",
+      "https://market402.com/badge/verdictrow.com"
+    ]
+  },
+  "x402_doctor": {
+    "scope": "five flagship routes only, not all 43",
+    "updated": "2026-12-15T05:01:47.454Z",
+    "routes": [
+      {
+        "url": "https://stall-row.verdictrow.com/v1/gas-oracle",
+        "verdict": "go",
+        "days_payable": 6,
+        "days_checked": 6
+      },
+      {
+        "url": "https://token-verdict.verdictrow.com/v1/verdict",
+        "verdict": "go",
+        "days_payable": 6,
+        "days_checked": 6
+      },
+      {
+        "url": "https://route-verdict.verdictrow.com/v1/check",
+        "verdict": "go",
+        "days_payable": 6,
+        "days_checked": 6
+      },
+      {
+        "url": "https://list-smith.verdictrow.com/v1/grade",
+        "verdict": "go",
+        "days_payable": 6,
+        "days_checked": 6
+      },
+      {
+        "url": "https://lock-smith.verdictrow.com/v1/approval-check",
+        "verdict": "go",
+        "days_payable": 6,
+        "days_checked": 6
+      }
+    ]
+  }
+}

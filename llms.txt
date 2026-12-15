@@ -4,6 +4,8 @@ Catalogue (43 priced routes, generated 2026-12-15T04:41Z): https://verdictrow.co
 Machine-readable tools: https://verdictrow.com/tools/tools.json
 Terms: https://verdictrow.com/terms/  Privacy: https://verdictrow.com/privacy/
 Docs (rate limits/errors/untrusted content): https://verdictrow.com/docs/
+Buyer recipes (captured 2026-12-15 prices; re-read live 402 terms before paying): https://verdictrow.com/recipes/
+Trust evidence (dated 2026-12-15T18:15Z; UseTested StallRow only, Market402 grade A / 42 endpoints / 0 verified / badge none, x402 Doctor five flagships only): https://verdictrow.com/trust/ and https://verdictrow.com/trust/trust.json
 Status: https://verdictrow.com/status/  Changelog: https://verdictrow.com/changelog/
 Security: https://verdictrow.com/.well-known/security.txt
 Canonical stalls: https://token-verdict.verdictrow.com https://route-verdict.verdictrow.com https://list-smith.verdictrow.com https://lock-smith.verdictrow.com https://stall-row.verdictrow.com
