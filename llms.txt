@@ -10,3 +10,4 @@ Status: https://verdictrow.com/status/  Changelog: https://verdictrow.com/change
 Security: https://verdictrow.com/.well-known/security.txt
 Canonical stalls: https://token-verdict.verdictrow.com https://route-verdict.verdictrow.com https://list-smith.verdictrow.com https://lock-smith.verdictrow.com https://stall-row.verdictrow.com
 Live 402 terms are authoritative. Base payTo: 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5
+Static route previews (generated 2026-12-17T06:33:12Z, not live/recorded): https://verdictrow.com/previews/

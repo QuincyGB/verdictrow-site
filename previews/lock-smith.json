@@ -1,0 +1,1133 @@
+{
+  "kind": "verdict-row-static-preview/v1",
+  "generated_at": "2026-12-17T06:33:12Z",
+  "stall": "lock-smith",
+  "static": true,
+  "live": false,
+  "recorded": false,
+  "note": "Static preview generated from the live discovery manifest at generated_at. Examples omitted. Re-read live 402 terms before paying.",
+  "routes": [
+    {
+      "resource": "https://lock-smith.verdictrow.com/v1/audit",
+      "method": "POST",
+      "price": "$0.10",
+      "description": "Security-audit one x402 endpoint: eight automated, non-destructive, unpaid checks (paywall, challenge sanity, garbage/forged payment rejection, exposure surface, error hygiene, body cap, discovery consistency) with a SECURE / FINDINGS / EXPOSED verdict and a fix note per finding. Automated security checks, not a penetration test. Handler errors unsettled.",
+      "tags": [
+        "x402-security-audit",
+        "security-audit",
+        "endpoint-verification",
+        "paywall",
+        "preflight"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "endpoint_url"
+        ],
+        "properties": {
+          "endpoint_url": {
+            "type": "string",
+            "description": "Full URL of the x402 endpoint (paid route) to audit"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ],
+            "default": "full",
+            "description": "Response mode. 'full' (default) returns every check's full detail prose. 'compact' returns the same audit with headline summaries for passing checks (findings keep full detail) \u2014 for buyers who republish or forward the response; some indexers drop samples over ~1.5 KB."
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "service",
+          "audit_version",
+          "target",
+          "verdict",
+          "summary",
+          "terms_observed",
+          "checks",
+          "probes_used",
+          "scope_note"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "service": {
+            "type": "string"
+          },
+          "audit_version": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "SECURE",
+              "FINDINGS",
+              "EXPOSED"
+            ]
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "passed": {
+                "type": "integer"
+              },
+              "findings": {
+                "type": "integer"
+              },
+              "not_tested": {
+                "type": "integer"
+              },
+              "worst_severity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "terms_observed": {
+            "type": "object",
+            "properties": {
+              "price": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "amount_units": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "network": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "asset": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pay_to": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "status",
+                "detail"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "finding",
+                    "not_tested"
+                  ]
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "fix": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "probes_used": {
+            "type": "integer"
+          },
+          "scope_note": {
+            "type": "string"
+          },
+          "next_check": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "price_usd": {
+                "type": "number"
+              },
+              "service": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "settlement_tx": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "input_hash": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://lock-smith.verdictrow.com/v1/approval-check",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Read one Base wallet's risky ERC-20 token approvals: Approval events scanned over a stated recent block window, current allowances read on-chain, unlimited allowances and allowances to EOAs or unverified spender contracts flagged, with a plain risk summary and the coverage limits stated in every response. Handler errors unsettled.",
+      "tags": [
+        "token-approval-check",
+        "erc20-allowance",
+        "wallet-security",
+        "base"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "wallet_address"
+        ],
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to check, e.g. 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "service",
+          "check_version",
+          "wallet",
+          "network",
+          "verdict",
+          "summary",
+          "coverage",
+          "approvals",
+          "counts"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "service": {
+            "type": "string"
+          },
+          "check_version": {
+            "type": "string"
+          },
+          "wallet": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "HIGH_RISK",
+              "FINDINGS",
+              "LOW_RISK",
+              "NO_LIVE_APPROVALS_FOUND"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "window_blocks": {
+                "type": "integer"
+              },
+              "from_block": {
+                "type": "integer"
+              },
+              "to_block": {
+                "type": "integer"
+              },
+              "scan_mode": {
+                "type": "string",
+                "enum": [
+                  "all_tokens",
+                  "major_tokens"
+                ]
+              },
+              "tokens_scanned": {
+                "type": [
+                  "string",
+                  "array"
+                ]
+              },
+              "log_chunks_scanned": {
+                "type": "integer"
+              },
+              "pairs_found": {
+                "type": "integer"
+              },
+              "pairs_checked": {
+                "type": "integer"
+              },
+              "pairs_truncated": {
+                "type": "boolean"
+              },
+              "limitations": {
+                "type": "string"
+              }
+            }
+          },
+          "approvals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string"
+                },
+                "token_symbol": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "token_decimals": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "spender": {
+                  "type": "string"
+                },
+                "spender_is_contract": {
+                  "type": "boolean"
+                },
+                "spender_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "spender_source_verified": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "allowance_raw": {
+                  "type": "string"
+                },
+                "unlimited": {
+                  "type": "boolean"
+                },
+                "risk_flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "risk_level": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ]
+                }
+              }
+            }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "live": {
+                "type": "integer"
+              },
+              "unlimited": {
+                "type": "integer"
+              },
+              "high": {
+                "type": "integer"
+              },
+              "medium": {
+                "type": "integer"
+              },
+              "low": {
+                "type": "integer"
+              }
+            }
+          },
+          "next_check": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "price_usd": {
+                "type": "number"
+              },
+              "service": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "settlement_tx": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "input_hash": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://lock-smith.verdictrow.com/v1/contract-check",
+      "method": "POST",
+      "price": "$0.10",
+      "description": "Structural risk report for one Base contract: EIP-1967 proxy implementation/admin/beacon slots, owner presence, Blockscout source-verification status, and contract age, with a plain risk summary. Reports only signals actually read on-chain or from the explorer; it does not simulate trades or audit contract logic. Handler errors unsettled.",
+      "tags": [
+        "smart-contract-risk",
+        "proxy-check",
+        "contract-audit",
+        "base"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "contract_address"
+        ],
+        "properties": {
+          "contract_address": {
+            "type": "string",
+            "description": "Base contract address (0x-prefixed, 20 bytes) to assess, e.g. 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "service",
+          "check_version",
+          "contract",
+          "network",
+          "is_contract",
+          "verdict",
+          "summary",
+          "signals"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "service": {
+            "type": "string"
+          },
+          "check_version": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "is_contract": {
+            "type": "boolean"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "HIGH_RISK",
+              "FINDINGS",
+              "LOW_RISK",
+              "NOT_A_CONTRACT"
+            ]
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "signals": {
+            "type": "object",
+            "properties": {
+              "proxy": {
+                "type": "object",
+                "properties": {
+                  "detected": {
+                    "type": "boolean"
+                  },
+                  "implementation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "admin": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "beacon": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "explorer_proxy_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "ownership": {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "admin": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "has_privileged_role": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "verified": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "explorer": {
+                    "type": "string"
+                  }
+                }
+              },
+              "age": {
+                "type": "object",
+                "properties": {
+                  "created_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "age_days": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "creation_transaction": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": "object"
+          },
+          "next_check": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "price_usd": {
+                "type": "number"
+              },
+              "service": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "settlement_tx": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "input_hash": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://lock-smith.verdictrow.com/v1/contract-watch",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Watch one Base contract's mutable risk fields: EIP-1967 proxy implementation/admin/beacon, owner(), and Blockscout source-verification status \u2014 the signals /v1/contract-check reads. First call stores the baseline snapshot and says so; later calls return only the deltas (implementation / admin / beacon / owner / verification changes) against it. Handler errors unsettled.",
+      "tags": [
+        "contract-monitoring",
+        "proxy-change",
+        "change-detection",
+        "base"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "contract_address"
+        ],
+        "properties": {
+          "contract_address": {
+            "type": "string",
+            "description": "Base contract address (0x-prefixed, 20 bytes) to watch, e.g. 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "service",
+          "watch_version",
+          "contract",
+          "network",
+          "status",
+          "current",
+          "delta"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "service": {
+            "type": "string"
+          },
+          "watch_version": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "baseline_established",
+              "delta"
+            ]
+          },
+          "baseline_at": {
+            "type": "string"
+          },
+          "current": {
+            "type": "object",
+            "properties": {
+              "is_contract": {
+                "type": "boolean"
+              },
+              "verdict": {
+                "type": "string"
+              },
+              "risk_level": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "signals": {
+                "type": "object"
+              }
+            }
+          },
+          "delta": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "changed": {
+                "type": "boolean"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "previous": {},
+                    "current": {}
+                  }
+                }
+              },
+              "implementation_changed": {
+                "type": "boolean"
+              },
+              "admin_changed": {
+                "type": "boolean"
+              },
+              "beacon_changed": {
+                "type": "boolean"
+              },
+              "owner_changed": {
+                "type": "boolean"
+              },
+              "source_verification_changed": {
+                "type": "boolean"
+              },
+              "verdict_changed": {
+                "type": "boolean"
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "next_check": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "price_usd": {
+                "type": "number"
+              },
+              "service": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "settlement_tx": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "input_hash": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://lock-smith.verdictrow.com/v1/approval-watch",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Watch one Base wallet's ERC-20 token approvals: the /v1/approval-check scan (Approval events over a stated recent block window + current allowance reads) with a stored baseline. First call stores the baseline and says so; later calls return only NEW or CHANGED approvals since it, plus approvals that no longer appear in the scan. Handler errors unsettled.",
+      "tags": [
+        "approval-monitoring",
+        "erc20-allowance",
+        "change-detection",
+        "base"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "wallet_address"
+        ],
+        "properties": {
+          "wallet_address": {
+            "type": "string",
+            "description": "Base wallet address (0x-prefixed, 20 bytes) whose ERC-20 token approvals to watch, e.g. 0xb33552AD6a8Db13Da464674C40b90A82f80C79D5"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "ok",
+          "service",
+          "watch_version",
+          "wallet",
+          "network",
+          "status",
+          "current",
+          "delta"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "service": {
+            "type": "string"
+          },
+          "watch_version": {
+            "type": "string"
+          },
+          "wallet": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "baseline_established",
+              "delta"
+            ]
+          },
+          "baseline_at": {
+            "type": "string"
+          },
+          "current": {
+            "type": "object",
+            "properties": {
+              "verdict": {
+                "type": "string"
+              },
+              "counts": {
+                "type": "object"
+              },
+              "live_approvals": {
+                "type": "integer"
+              }
+            }
+          },
+          "coverage": {
+            "type": "object"
+          },
+          "delta": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "changed": {
+                "type": "boolean"
+              },
+              "verdict": {
+                "type": "object",
+                "properties": {
+                  "previous": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "current": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "new_approvals": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "token_symbol": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "spender": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "spender_is_contract": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "spender_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "spender_source_verified": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "allowance_raw": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "unlimited": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "risk_flags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "risk_level": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "changed_approvals": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "approvals_no_longer_in_scan": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "counts": {
+                "type": "object"
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "next_check": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "price_usd": {
+                "type": "number"
+              },
+              "service": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "settlement_tx": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "input_hash": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

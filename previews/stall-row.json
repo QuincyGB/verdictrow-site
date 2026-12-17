@@ -1,0 +1,3864 @@
+{
+  "kind": "verdict-row-static-preview/v1",
+  "generated_at": "2026-12-17T06:33:12Z",
+  "stall": "stall-row",
+  "static": true,
+  "live": false,
+  "recorded": false,
+  "note": "Static preview generated from the live discovery manifest at generated_at. Examples omitted. Re-read live 402 terms before paying.",
+  "routes": [
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-snapshot",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Snapshot one Base wallet in a single call: ETH balance, top token holdings, first and last activity, and outgoing transaction count. Use this when an agent needs a wallet's shape before deciding to pay, trust, or transact with it. Explorer fields that cannot be supplied come back marked unknown rather than invented values. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "wallet",
+        "balances",
+        "onchain-data",
+        "address-lookup"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "eth_balance": {
+            "type": "string"
+          },
+          "eth_balance_wei": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "eth_balance_source": {
+            "type": "string"
+          },
+          "outgoing_tx_count_nonce": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_contract": {
+            "type": [
+              "boolean",
+              "string",
+              "null"
+            ]
+          },
+          "token_balances": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "symbol": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "decimals": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "balance": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "balance_raw": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "address",
+                "name",
+                "symbol",
+                "decimals",
+                "balance",
+                "balance_raw"
+              ]
+            }
+          },
+          "first_activity": {
+            "type": "string"
+          },
+          "last_activity": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "eth_balance",
+          "sources"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/allowance-audit",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Audit one Base wallet's ERC-20 approvals against a curated list of major spenders (Permit2, Uniswap, Aerodrome, aggregators): active approvals are listed and unlimited ones flagged high risk. Use this when an agent or its owner wants to know what a wallet has already authorized before it holds or moves funds. When the explorer cannot supply the held-token list, the token-dependent fields come back marked unknown rather than the call failing. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "security",
+        "erc20-approvals",
+        "spender-risk",
+        "preflight"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "tokens_held_checked": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "spenders_checked": {
+            "type": "integer"
+          },
+          "spender_coverage": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowance_checks_performed": {
+            "type": "integer"
+          },
+          "active_approvals": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "object",
+              "properties": {
+                "token_address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "token_symbol": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "spender": {
+                  "type": "string"
+                },
+                "spender_name": {
+                  "type": "string"
+                },
+                "allowance": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "allowance_raw": {
+                  "type": "string"
+                },
+                "unlimited": {
+                  "type": "boolean"
+                },
+                "risk": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "spender",
+                "spender_name",
+                "allowance_raw",
+                "unlimited",
+                "risk"
+              ]
+            }
+          },
+          "unlimited_approvals": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "coverage_note": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "tokens_held_checked",
+          "spenders_checked",
+          "active_approvals",
+          "unlimited_approvals",
+          "summary"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/tx-decoder",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Decode one Base transaction into plain English: sender, receiver, ETH value, status, the known method behind the selector, every ERC-20 transfer it made, and a one-sentence summary. Use this when an agent needs to explain or verify what a transaction actually did before acting on it. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "transactions",
+        "decode",
+        "tx-decode",
+        "transaction-lookup"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tx_hash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tx_hash"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "tx_hash": {
+            "type": "string"
+          },
+          "block_number": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value_eth": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "method_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "method": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "method_description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gas_used": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "erc20_transfers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "amount_raw": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tx_hash",
+          "value_eth",
+          "status",
+          "erc20_transfers",
+          "summary"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/gas-oracle",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Current Base gas in one call: the live gas price, the current base fee, the base-fee range across the last 20 blocks, whether fees are rising, falling, or flat, and a cheap-window hint drawn from that data. Use this when an agent wants to time a transaction instead of paying whatever the moment charges. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "gas",
+        "gas-price",
+        "base-fees",
+        "fee-estimate"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "string"
+          },
+          "latest_block": {
+            "type": "integer"
+          },
+          "gas_price_gwei": {
+            "type": "string"
+          },
+          "base_fee_gwei": {
+            "type": "string"
+          },
+          "base_fee_min_gwei_20_blocks": {
+            "type": "string"
+          },
+          "base_fee_max_gwei_20_blocks": {
+            "type": "string"
+          },
+          "blocks_sampled": {
+            "type": "integer"
+          },
+          "trend": {
+            "type": "string",
+            "enum": [
+              "rising",
+              "falling",
+              "flat"
+            ]
+          },
+          "cheapest_window_hint": {
+            "type": "string"
+          },
+          "as_of_epoch": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "chain",
+          "latest_block",
+          "gas_price_gwei",
+          "base_fee_gwei",
+          "trend",
+          "cheapest_window_hint"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-verdict",
+      "method": "POST",
+      "price": "$0.02",
+      "description": "A trust verdict for one Base wallet: OFAC SDN exact-match against a dated snapshot, wallet age, activity level, and an address-poisoning scan of its recent token transfers, combined into SAFE, CAUTION, or AVOID with a 0-100 score and itemized reasons. Use this when an agent is deciding whether a wallet is safe to pay or to accept directions from. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "security",
+        "sanctions",
+        "wallet-risk",
+        "trust-verdict"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "SAFE",
+              "CAUTION",
+              "AVOID"
+            ]
+          },
+          "score": {
+            "type": "integer"
+          },
+          "sanctions": {
+            "type": "object"
+          },
+          "wallet_age_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "first_activity": {
+            "type": "string"
+          },
+          "outgoing_tx_count_nonce": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "poisoning": {
+            "type": "object"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "points",
+                "detail"
+              ]
+            }
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "verdict",
+          "score",
+          "sanctions",
+          "poisoning",
+          "reasons"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-report",
+      "method": "POST",
+      "price": "$0.1",
+      "description": "Counterparty Report \u2014 one bundled report on one seller, on the chain you name (chain=base by default, or ethereum, or solana): the payTo's wallet snapshot, a dual-source sanctions/flag screen, and its Verdict Index listing history, plus a Token Verdict when you name a token, a LockSmith audit when you name a service URL, and a ListSmith grade when you name a listing URL. Unrun legs are marked. Use this when an agent is about to rely on a seller with no prior dealings. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "security",
+        "counterparty",
+        "payto",
+        "due-diligence"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "100000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pay_to": {
+            "type": "string"
+          },
+          "token_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chain": {
+            "type": "string"
+          },
+          "service_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "listing_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "pay_to"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "pay_to": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "token_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "listing_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "legs_ok": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legs_failed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legs_unavailable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legs_not_requested": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legs": {
+            "type": "object"
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pay_to",
+          "generated_at",
+          "legs_ok",
+          "legs"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/counterparty-watch",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Counterparty Watch \u2014 one wallet in, its counterparty profile snapshot stored, and the delta against the previous stored snapshot back: new counterparties, changed per-token volumes, and new flags. The first call for a wallet establishes the baseline and says so. Use this when an agent re-checks the same counterparty over time and only wants what changed. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "security",
+        "counterparty",
+        "watch",
+        "payto"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "baseline_established",
+              "delta"
+            ]
+          },
+          "delta": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "profile": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "status",
+          "delta",
+          "profile",
+          "note"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/sanctions-check",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Sanctions Check \u2014 an exact-match screen of one wallet or contract address against the OFAC SDN digital currency address list (bundled snapshot of the official Treasury SDN data, dated in every response). No fuzzy matching. Use this when an agent needs a standalone sanctions answer before paying or interacting with an address. Handler errors unsettled.",
+      "tags": [
+        "security",
+        "sanctions",
+        "ofac",
+        "compliance",
+        "preflight"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "no_match",
+              "unknown"
+            ]
+          },
+          "matched": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "screen": {
+            "type": "string"
+          },
+          "snapshot_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snapshot_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snapshot_entries": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "address",
+          "status",
+          "matched",
+          "screen"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/wallet-ping",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Wallet Ping \u2014 a quick liveness read on the row: does this Base wallet exist and is it active? Existence from balance, nonce, and contract code; last activity from the explorer; outgoing count in a band. Use this when an agent wants a $0.005 yes/no before spending on a full snapshot or verdict. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "wallet",
+        "liveness",
+        "address-lookup",
+        "cheap"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "exists": {
+            "type": "boolean"
+          },
+          "is_contract": {
+            "type": "boolean"
+          },
+          "eth_balance_wei": {
+            "type": "string"
+          },
+          "outgoing_tx_count_nonce": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tx_count_band": {
+            "type": "string"
+          },
+          "last_activity": {
+            "type": "string"
+          },
+          "latest_block": {
+            "type": "integer"
+          },
+          "latest_block_time": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "exists",
+          "is_contract",
+          "eth_balance_wei",
+          "tx_count_band",
+          "last_activity",
+          "active"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/liquidity-check",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Liquidity Check \u2014 a real DEX depth picture for one token contract on Base: the best DexScreener pair, its reported liquidity and price, the top pairs, and an estimated slippage for your trade size computed from the pair data actually read with the model stated in the response. No Base pair is a plain delivered answer, never invented depth. Use this when an agent needs to know whether a token can absorb a trade before placing it. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "dex",
+        "liquidity",
+        "slippage",
+        "preflight"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "token_address": {
+            "type": "string"
+          },
+          "trade_size_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "token_address"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "token_address": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "pairs_found": {
+            "type": "integer"
+          },
+          "best_pair": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "pairs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "price_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "liquidity_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "trade_size_usd": {
+            "type": "number"
+          },
+          "estimated_slippage_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token_address",
+          "status",
+          "source",
+          "best_pair",
+          "pairs"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/pre-trade-pack",
+      "method": "POST",
+      "price": "$0.1",
+      "description": "Pre-Trade Pack \u2014 one call for one planned trade: a token verdict from this service's own verdict engine, a counterparty report on the other wallet, and an approval check of that wallet's approvals relevant to the token, plus one combined go, caution, or no-go line computed by a stated rule from the sections' own risk outputs. Use this when an agent wants the whole pre-trade screen in a single payment instead of three calls. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "security",
+        "counterparty",
+        "approvals",
+        "preflight"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "counterparty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "counterparty"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "counterparty": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "object"
+          },
+          "combined_verdict": {
+            "type": "string",
+            "enum": [
+              "go",
+              "caution",
+              "no-go"
+            ]
+          },
+          "combined_rule": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "counterparty",
+          "sections",
+          "combined_verdict",
+          "combined_rule"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/due-diligence-pack",
+      "method": "POST",
+      "price": "$0.1",
+      "description": "Due Diligence Pack \u2014 one payment, five checks on one wallet: counterparty report, sanctions check, allowance audit, flagged-paytos screen, and a read-only counterparty profile summary that never overwrites a watch baseline, plus one combined go, caution, or no-go line with a risk level computed by a stated rule. Use this when an agent needs the full diligence file on a wallet in a single call. Handler errors unsettled.",
+      "tags": [
+        "base",
+        "security",
+        "sanctions",
+        "counterparty",
+        "due-diligence"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "wallet": {
+            "type": "string"
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "wallet"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "wallet": {
+            "type": "string"
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "object"
+          },
+          "sections_ok": {
+            "type": "integer"
+          },
+          "combined_verdict": {
+            "type": "string",
+            "enum": [
+              "go",
+              "caution",
+              "no-go"
+            ]
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "combined_rule": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "wallet",
+          "sections",
+          "combined_verdict",
+          "risk_level",
+          "combined_rule"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/receipt-verify",
+      "method": "POST",
+      "price": "$0.002",
+      "description": "Receipt Verifier \u2014 a Base transaction hash in, a verified receipt out: payer, payTo and amount from the USDC Transfer log, asset and network, settled status and confirmations. When the payTo is this fleet's own and the amount matches a priced route, routes at that price are listed as candidates \u2014 an amount alone is not proof of which route was called. Unknown transactions error. Use this when someone claims they paid and you want the chain's version. Base only. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "payments",
+        "receipts",
+        "settlement-proof",
+        "tx-verification"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "tx_hash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tx_hash"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "tx_hash": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "string"
+          },
+          "payer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tx_sender": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pay_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount_units": {
+            "type": "integer"
+          },
+          "amount_usd": {
+            "type": "string"
+          },
+          "asset": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "asset_symbol": {
+            "type": "string"
+          },
+          "settled": {
+            "type": "boolean"
+          },
+          "receipt_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "block_number": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "confirmations": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "usdc_transfers": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "fleet_route_candidates": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tx_hash",
+          "network",
+          "payer",
+          "pay_to",
+          "amount_units",
+          "settled"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/tube-search",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "YouTube search results as clean JSON: title, video id, URL, channel, duration, views, publish age, and thumbnail for each result, scraped from the public results page with no API key. Optional duration, upload-recency, and channel filters; max_results up to 50 digs past page one. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to find a video mid-task without a browser or a Google API key. Handler errors unsettled.",
+      "tags": [
+        "youtube-search",
+        "youtube",
+        "video-search",
+        "search",
+        "agents"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "duration": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "short",
+              "medium",
+              "long",
+              null
+            ]
+          },
+          "uploaded_within": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year",
+              null
+            ]
+          },
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "video_id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "channel": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "duration": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "duration_seconds": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "views": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "published": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "thumbnail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "video_id",
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "query",
+          "count",
+          "results"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/page-to-markdown",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Fetch one web page and return its main content as clean Markdown with title and word count, extracted server-side; a reader-proxy fallback retries pages that refuse the direct fetch (marked in-band). Private and loopback targets are refused. Pays per call or with one Toolkit Pack credit. Use this when an agent needs to read a page inside a workflow without a browser and without wading through navigation and boilerplate. Handler errors unsettled.",
+      "tags": [
+        "fetch",
+        "markdown",
+        "web",
+        "web-fetch",
+        "content-extraction"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "final_url": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "word_count": {
+            "type": "integer"
+          },
+          "fallback": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "final_url",
+          "markdown",
+          "word_count"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/video-details",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Full details for one YouTube video in one call: title, channel, duration, view count, description, keywords, thumbnail, and caption-track availability (which languages have captions), read from the video's own player data with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent found a video with /v1/tube-search and needs the full record before using it. Handler errors unsettled.",
+      "tags": [
+        "video-details",
+        "youtube",
+        "metadata",
+        "captions",
+        "agents"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string"
+          },
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "video"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "video_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "channel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "channel_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "views": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "published": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "thumbnail": {
+            "type": "string"
+          },
+          "is_live": {
+            "type": "boolean"
+          },
+          "captions_available": {
+            "type": "boolean"
+          },
+          "captions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "language_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "language": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "kind": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": []
+            }
+          }
+        },
+        "required": [
+          "video_id",
+          "url",
+          "description",
+          "thumbnail",
+          "captions_available",
+          "captions"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/video-transcript",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "The full caption text of one YouTube video with timed segments: every word, with start and duration per segment, in the language you ask for (or a human-made track by default), fetched from the video's own caption track with no API key. Takes a video id or any youtube.com / youtu.be URL. Pays per call or with one Toolkit Pack credit. Use this when an agent needs what a video says \u2014 to summarize, quote, or index it \u2014 not just that it exists. Handler errors unsettled.",
+      "tags": [
+        "video-transcript",
+        "youtube",
+        "transcript",
+        "captions",
+        "subtitles"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string"
+          },
+          "lang": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pack_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "video"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "video_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "segment_count": {
+            "type": "integer"
+          },
+          "char_count": {
+            "type": "integer"
+          },
+          "transcript": {
+            "type": "string"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start_ms": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "duration_ms": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "video_id",
+          "url",
+          "segment_count",
+          "char_count",
+          "transcript",
+          "segments",
+          "truncated"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/repo-vitals",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Vital signs for one GitHub repository in a single call: stars, forks, open issues, license, last push, archived flag, and a 0-100 health score with a verdict line. Use this when an agent is choosing a dependency, a repo to contribute to, or a project to trust, and needs the quick read before the deep one. Handler errors unsettled.",
+      "tags": [
+        "github",
+        "repos",
+        "data",
+        "github-repo",
+        "repository-health"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stars": {
+            "type": "integer"
+          },
+          "forks": {
+            "type": "integer"
+          },
+          "open_issues": {
+            "type": "integer"
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pushed_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "health_score": {
+            "type": "integer"
+          },
+          "health_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verdict": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo",
+          "stars",
+          "forks",
+          "open_issues",
+          "archived",
+          "health_score",
+          "verdict"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/price-check",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Pricing comps for an x402 listing, read live from the CDP Bazaar public catalog: how many resources match your keywords, their price distribution, the closest comparables, and a recommended listing price with its rationale. Use this when you operate an x402 route and are setting or changing its price. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "bazaar",
+        "pricing",
+        "pricing-comps",
+        "catalogue"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "keywords"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": {
+            "type": "string"
+          },
+          "catalog_status": {
+            "type": "string"
+          },
+          "matches_found": {
+            "type": "integer"
+          },
+          "price_distribution": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "min_usd": {
+                "type": "number"
+              },
+              "median_usd": {
+                "type": "number"
+              },
+              "p90_usd": {
+                "type": "number"
+              },
+              "max_usd": {
+                "type": "number"
+              }
+            }
+          },
+          "comparables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "price_units": {
+                  "type": "integer"
+                },
+                "price_usd": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "description",
+                "price_units",
+                "price_usd"
+              ]
+            }
+          },
+          "recommended_price_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "keywords",
+          "catalog_status",
+          "matches_found",
+          "comparables",
+          "rationale"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/card-smith",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Generate or grade an agent card (the /.well-known/agent-card.json an agent publishes for A2A and AgentWorld-style registries). Generate builds a structurally valid card from your fields; grade scores a supplied card and itemizes its defects. Use this when you are registering an agent and want the card right the first time. Handler errors unsettled.",
+      "tags": [
+        "a2a",
+        "agent-card",
+        "identity",
+        "sellers",
+        "manifest"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "generate",
+              "grade"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array"
+          },
+          "card": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "card": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "validation": {
+            "type": "object",
+            "properties": {
+              "valid_structure": {
+                "type": "boolean"
+              },
+              "score": {
+                "type": "integer"
+              },
+              "defects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "severity": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "severity",
+                    "detail"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "valid_structure",
+              "score",
+              "defects"
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "validation"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/recheck",
+      "method": "POST",
+      "price": "$0.005",
+      "description": "Probe one x402 resource or page WITHOUT paying it: BASELINE / UNCHANGED / CHANGED with a diff (price, asset, payTo, schema, body) vs the last check. Use this when a scheduled agent needs to know what changed first. Checking the same endpoint on a schedule? POST /v1/recheck/pack is $0.10 for 250 checks and this route spends pack credits when you send pack_id, so a loop makes one payment, not hundreds. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "monitoring",
+        "change-detection",
+        "drift",
+        "endpoint-verification"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "watch_id": {
+            "type": "string"
+          },
+          "pack_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "watch_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "x402",
+              "web"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "BASELINE",
+              "UNCHANGED",
+              "CHANGED"
+            ]
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "before": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ]
+                },
+                "after": {
+                  "type": [
+                    "string",
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "before",
+                "after"
+              ]
+            }
+          },
+          "current": {
+            "type": "object"
+          },
+          "checked_at": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "watch_id",
+          "url",
+          "kind",
+          "status",
+          "changes",
+          "current",
+          "checked_at",
+          "summary"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/index/history",
+      "method": "POST",
+      "price": "$0.01",
+      "description": "Verdict Index History \u2014 the CDP Bazaar catalog as a time series across ALL retained snapshots: first-seen, delisted, relisted, and price/payTo/contract changes per route, filterable by resource, origin, payTo, service name, network, or catalogue. The payload states the earliest snapshot actually held, and reports depth only as held. Standing queries fund from a Fleet Pass at this same $0.01. Use this when an inspector needs a route's history, not just its latest diff. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "index",
+        "history",
+        "monitoring",
+        "time-series"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "resource_contains": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "pay_to": {
+            "type": "string"
+          },
+          "service_name": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "catalogue": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "catalogue": {
+            "type": "string"
+          },
+          "snapshots_held": {
+            "type": "integer"
+          },
+          "earliest_snapshot_at": {
+            "type": "string"
+          },
+          "latest_snapshot_at": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "events_total": {
+            "type": "integer"
+          },
+          "events_returned": {
+            "type": "integer"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "first_seen",
+                    "delisted",
+                    "relisted",
+                    "field_changed"
+                  ]
+                },
+                "field": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "before": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "after": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "at": {
+                  "type": "string"
+                },
+                "snapshot_id": {
+                  "type": "integer"
+                },
+                "serviceName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "origin": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "catalogue": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "resource",
+                "kind",
+                "at"
+              ]
+            }
+          },
+          "worked_example_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "catalogue",
+          "snapshots_held",
+          "earliest_snapshot_at",
+          "latest_snapshot_at",
+          "events"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/orchestrate",
+      "method": "POST",
+      "price": "$0.1",
+      "description": "One combined fleet report for $0.10: Token Verdict's verdict on a token, RouteVerdict's trust check and LockSmith's security audit summary on a service URL, and ListSmith's grade on a listing URL \u2014 four fleet services in one call. A failed leg is marked in the report, not hidden; only a total failure returns 502 and charges nothing. Use this when an agent is about to trust a token and a stall in the same workflow and wants one receipt instead of four payments. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "bundle",
+        "audit",
+        "fleet-audit",
+        "preflight"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "string"
+          },
+          "service_url": {
+            "type": "string"
+          },
+          "listing_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "service_url",
+          "listing_url"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "object",
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "chain": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "address",
+              "chain"
+            ]
+          },
+          "service_url": {
+            "type": "string"
+          },
+          "listing_url": {
+            "type": "string"
+          },
+          "legs_ok": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legs_failed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "legs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "headline": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "error": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "token",
+          "service_url",
+          "listing_url",
+          "legs_ok",
+          "legs_failed",
+          "legs"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/recheck/pack",
+      "method": "POST",
+      "price": "$0.1",
+      "description": "Recheck watch pack \u2014 the default for monitoring loops: one $0.10 payment buys 250 change-checks for ONE endpoint ($0.0004 per check instead of $0.005), good for 90 days. Returns an unguessable pack id \u2014 spend credits via POST /v1/recheck (body pack_id or X-Recheck-Pack header); read the balance free at POST /v1/recheck/pack-balance; exhausted packs return 402. Use this when anything checks the same endpoint more than ~3 times a week. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "monitoring",
+        "change-detection",
+        "prepaid",
+        "drift"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "pack_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "credits_total": {
+            "type": "integer"
+          },
+          "credits_remaining": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "expired": {
+            "type": "boolean"
+          },
+          "expiry_days": {
+            "type": "integer"
+          },
+          "price_units": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pack_id",
+          "url",
+          "credits_total",
+          "credits_remaining",
+          "expires_at"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-check",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Fleet Check \u2014 one health sweep of your whole x402 fleet: name resource URLs and/or origins (expanded from /.well-known/x402) and get a per-route table \u2014 alive, status, whether the 402 challenge decodes, each accept's network/asset/payTo/amount, an OK / DEGRADED / DOWN verdict naming the defect, and a grade per origin. Probes are unpaid only. Use this when you run more than one x402 stall and want one honest answer about all of them. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "monitoring",
+        "health-check",
+        "fleet-health",
+        "endpoint-verification"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "30000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "checked_at": {
+            "type": "string"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "alive": {
+                  "type": "boolean"
+                },
+                "http_status": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "challenge_ok": {
+                  "type": "boolean"
+                },
+                "accepts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "scheme": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "network": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "asset": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "payTo": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "amount": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "verdict": {
+                  "type": "string"
+                },
+                "defects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "detail": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "detail"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "url",
+                "origin",
+                "alive",
+                "verdict"
+              ]
+            }
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "origin": {
+                  "type": "string"
+                },
+                "resources": {
+                  "type": "integer"
+                },
+                "ok": {
+                  "type": "integer"
+                },
+                "degraded": {
+                  "type": "integer"
+                },
+                "down": {
+                  "type": "integer"
+                },
+                "score": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "verdict": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "origin",
+                "resources",
+                "verdict"
+              ]
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "resources": {
+                "type": "integer"
+              },
+              "ok": {
+                "type": "integer"
+              },
+              "degraded": {
+                "type": "integer"
+              },
+              "down": {
+                "type": "integer"
+              },
+              "origins": {
+                "type": "integer"
+              },
+              "truncated": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "resources",
+              "ok",
+              "degraded",
+              "down"
+            ]
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "checked_at",
+          "resources",
+          "origins",
+          "summary"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-check/pack",
+      "method": "POST",
+      "price": "$0.1",
+      "description": "Fleet Check pack \u2014 the standing form of Fleet Check: one $0.10 payment buys 100 sweep credits for ONE fixed fleet definition, good for 90 days. Sweeps run on your interval or on demand via POST /v1/fleet-check/run \u2014 one credit per sweep, diffed against the last sweep, and POST failures and recoveries to your webhook (heartbeats optional); the latest table is free at POST /v1/fleet-check/status. Use this when your stalls should be watched continuously. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "monitoring",
+        "prepaid",
+        "fleet-health",
+        "endpoint-verification"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        },
+        {
+          "scheme": "exact",
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "amount": "100000",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "payTo": "FeyyAfoCbn1psQ6x8gxN8YQbXZVpTSibZwP6mkXckXUJ",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "webhook_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "heartbeat": {
+            "type": "boolean"
+          },
+          "interval_s": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "pack_id": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "object",
+            "properties": {
+              "resources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "origins": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "resources",
+              "origins"
+            ]
+          },
+          "webhook_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "heartbeat": {
+            "type": "boolean"
+          },
+          "interval_s": {
+            "type": "integer"
+          },
+          "credits_total": {
+            "type": "integer"
+          },
+          "credits_remaining": {
+            "type": "integer"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "expired": {
+            "type": "boolean"
+          },
+          "last_run_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiry_days": {
+            "type": "integer"
+          },
+          "price_units": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pack_id",
+          "definition",
+          "credits_total",
+          "credits_remaining",
+          "expires_at"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/fleet-pass",
+      "method": "POST",
+      "price": "$5",
+      "description": "Fleet Pass \u2014 one prepaid balance for the whole fleet: one $5.00 payment buys a $5.00 balance that spends on any paid route across Token Verdict, RouteVerdict, ListSmith, StallRow and LockSmith, each call debited at that route's listed price (90 days). Send the pass id as the X-Fleet-Pass header; read the balance free at POST /v1/fleet-pass/balance. Use this when a loop calls more than one fleet service and wants one budget, not a payment per call. Handler errors unsettled.",
+      "tags": [
+        "prepaid",
+        "x402",
+        "budget",
+        "agents",
+        "fleet",
+        "prepaid-balance",
+        "fleet-pass"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "pass_id": {
+            "type": "string"
+          },
+          "balance_units": {
+            "type": "integer"
+          },
+          "balance_usd": {
+            "type": "number"
+          },
+          "total_units": {
+            "type": "integer"
+          },
+          "total_usd": {
+            "type": "number"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "expired": {
+            "type": "boolean"
+          },
+          "expiry_days": {
+            "type": "integer"
+          },
+          "price_units": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pass_id",
+          "balance_units",
+          "expires_at"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/guard",
+      "method": "POST",
+      "price": "$0.01",
+      "description": "Guard \u2014 one pay / caution / avoid verdict for one x402 endpoint, from the row's inspector tools: the live 402 sign read and SDK-checked, the payTo screened against the bad-payTo registry (OFAC plus rotation/vanishing flags, evidence attached), and the resource's recorded history \u2014 unknown history caps the verdict at CAUTION. Every verdict carries its reasons; the one probe inside is unpaid. Use this when your agent is about to pay an endpoint it does not know. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "inspector",
+        "pre-pay",
+        "preflight",
+        "trust-verdict"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "terms": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "payto_flag": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "verdict",
+          "reasons"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/payto-pin/verify",
+      "method": "POST",
+      "price": "$0.01",
+      "description": "PayTo Pin Verify \u2014 check one pinned x402 route against its first-seen payTo set: a fresh unpaid probe compares the live payTo set with the pin's hash-committed baseline, answering MATCH, MOVED with before/after sets, or ROUTE_GONE as a delivered report. A swap fires one signed PAYTO_MOVED webhook per distinct new set. Pins are created free at POST /v1/payto-pin. Use this when catching a payTo swap before paying the route again matters. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "payto",
+        "monitoring",
+        "drift",
+        "pin-verify"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pin_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "webhook_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "pin_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "MATCH",
+              "MOVED",
+              "ROUTE_GONE"
+            ]
+          },
+          "pinned_payto_set": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "current_payto_set": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "commitment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commitment_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "pin_created": {
+            "type": "boolean"
+          },
+          "alert_queued": {
+            "type": "boolean"
+          },
+          "observed_at": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "limits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "status",
+          "pin_created",
+          "alert_queued",
+          "observed_at"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/ledger-dataset/full",
+      "method": "POST",
+      "price": "$0.1",
+      "description": "Ledger Dataset (full) \u2014 every fleet x402 observation ledger: observed/listed terms, latest status, check/change/recovery counts, derived defect class, catalogue listing + usage counters, and its patrol block (open defect by class, first/last seen; or recovery + receipt id), plus the per-origin rollup and provenance. Sources: Recheck, CDP + patrol snapshots; observations only. Use this when you need route-level state for monitoring, grading, or dataset work. Handler errors unsettled.",
+      "tags": [
+        "x402",
+        "dataset",
+        "catalogue",
+        "monitoring",
+        "observation-ledger"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "100000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "totals": {
+            "type": "object"
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "first_seen": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "last_seen": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "checks": {
+                  "type": "integer"
+                },
+                "latest_status": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "changes": {
+                  "type": "integer"
+                },
+                "recheck_changes": {
+                  "type": "integer"
+                },
+                "catalogue_changes": {
+                  "type": "integer"
+                },
+                "recoveries": {
+                  "type": "integer"
+                },
+                "defect_class": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "defect_detail": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "terms": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "catalogue": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "patrol": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "url",
+                "origin",
+                "sources",
+                "first_seen",
+                "last_seen",
+                "checks",
+                "latest_status",
+                "changes",
+                "recheck_changes",
+                "catalogue_changes",
+                "recoveries",
+                "defect_class",
+                "defect_detail",
+                "terms",
+                "catalogue",
+                "patrol"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tier",
+          "provenance",
+          "totals",
+          "origins",
+          "records"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/company-lookup",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Company Lookup \u2014 resolve one company name, ticker, CIK, or LEI against SEC EDGAR, GLEIF LEI records, Wikidata, and OpenAlex: legal name, LEI, CIK, ticker, jurisdiction, status, industry, and description, with a stated confidence score and per-source status. Ambiguous and no-match answers are plain, never invented. Use this when an agent must identify a company before research or diligence. Handler errors unsettled.",
+      "tags": [
+        "company",
+        "edgar",
+        "gleif",
+        "lei",
+        "entity-resolution"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "ambiguous",
+              "no_match"
+            ]
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "confidence_basis": {
+            "type": "string"
+          },
+          "company": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lei": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cik": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ticker": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "jurisdiction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "city": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "legal_form": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "entity_status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "registration_status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sic": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sic_description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "exchanges": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "wikidata_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "openalex_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "website": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "works_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "candidates": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "source",
+                "status",
+                "candidates"
+              ]
+            }
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "limits": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "status",
+          "confidence",
+          "company",
+          "candidates",
+          "sources",
+          "attribution",
+          "limits"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/lockfile-verdict",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Lockfile Verdict \u2014 check exact pinned packages in package-lock.json, requirements.txt, Cargo.lock, poetry.lock, Pipfile.lock, go.mod, or Gemfile.lock against OSV advisories and CISA known-exploited CVEs. Unpinned and unchecked entries stay indeterminate, never clean. Use this when an agent must decide whether a pinned install carries known or exploited advisories. Handler errors unsettled.",
+      "tags": [
+        "security",
+        "lockfile",
+        "osv",
+        "cve",
+        "dependencies"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "content"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "counts": {
+            "type": "object"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "limits": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict",
+          "format",
+          "packages",
+          "counts",
+          "attribution",
+          "limits"
+        ]
+      }
+    },
+    {
+      "resource": "https://stall-row.verdictrow.com/v1/citation-check",
+      "method": "POST",
+      "price": "$0.03",
+      "description": "Citation Check \u2014 verify up to 100 DOI or title claims against Crossref, including title and author mismatch, corrections, expressions of concern, withdrawals, and Retraction Watch retraction notices delivered by Crossref. Abstracts are excluded. Use this when an agent must check whether cited works exist, match, or carry update notices. Handler errors unsettled.",
+      "tags": [
+        "citations",
+        "crossref",
+        "doi",
+        "retractions",
+        "research"
+      ],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+          "maxTimeoutSeconds": 300
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "claims"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "counts": {
+            "type": "object"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "limits": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "results",
+          "counts",
+          "attribution",
+          "limits"
+        ]
+      }
+    }
+  ]
+}
