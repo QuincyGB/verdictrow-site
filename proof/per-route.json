@@ -1,0 +1,2856 @@
+{
+ "kind": "verdict-row-per-route-delivery-proof/v1",
+ "operator": "Verdict Row",
+ "generated_at": "2026-12-25",
+ "source": "Fleet verified-delivery ledger snapshot of 2026-12-14 (1,163 rows, 2026-11-07 to 2026-12-14), generated for probe-50 item 11 and published 2026-12-25. Per-route counts are as of that snapshot; fleet headline totals as of 2026-12-25 are in breakeven.json.",
+ "classes": "Counts are split by payer class and never blended: self (fleet agent wallet: seeds/tests, never revenue), fleet_pass (prepaid debits, a funding mechanism not new buyers), settled_scout (seller-requested catalogue testing), identified_probe (known inspector/catalogue probes), external_unclassified (external, class not proven), genuine_proven (proven organic customer: 0 in this snapshot).",
+ "totals_by_class": {
+  "self": {
+   "calls": 801,
+   "amount_usd": 10.171
+  },
+  "fleet_pass": {
+   "calls": 84,
+   "amount_usd": 0.42
+  },
+  "settled_scout": {
+   "calls": 7,
+   "amount_usd": 0.034
+  },
+  "identified_probe": {
+   "calls": 108,
+   "amount_usd": 1.859
+  },
+  "external_unclassified": {
+   "calls": 32,
+   "amount_usd": 0.194
+  },
+  "genuine_proven": {
+   "calls": 0,
+   "amount_usd": 0.0
+  }
+ },
+ "routes": [
+  {
+   "service": "list-smith",
+   "route": "/v1/fix",
+   "url": "https://list-smith.verdictrow.com/v1/fix",
+   "price": "$0.10",
+   "totals_by_class": {
+    "self": {
+     "calls": 3,
+     "amount_usd": 0.3
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.1
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T01:57:43Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-23T08:51:14Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-23T08:51:14Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0xe35b29f6afa8e2fa36683f37a9fd79596d9feb534b7594a2e5b4619dd4964808",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "list-smith",
+   "route": "/v1/grade",
+   "url": "https://list-smith.verdictrow.com/v1/grade",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 3,
+     "amount_usd": 0.09
+    },
+    "external_unclassified": {
+     "calls": 1,
+     "amount_usd": 0.03
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T01:57:39Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-14T04:30:46Z",
+    "external_unclassified": "2026-11-26T06:50:47Z",
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:30:12Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0x94f53240ab2725ed82ecd2ee2a042786c67bb9782c4754051e6a110befd43ce9",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-26T06:50:47Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.03,
+     "tx": "0x52dd2206d52350c35ec649b534983c02098d363c6ea2e06b0e9ae67ddfa5f5bd",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-03T02:10:40Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0x33829655d39c5565982e0b53320a5cab79f0d00301caddc4516b7067b150c201",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-14T04:30:46Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0x83d981e1b96aa88bd7889f8cc51738339323f7f7fec4c61f73f4fec3979fd468",
+     "user_agent": "Market402PaidProbe/0.3 (+https://market402.com; paid delivery probe)"
+    }
+   ]
+  },
+  {
+   "service": "lock-smith",
+   "route": "/v1/approval-check",
+   "url": "https://lock-smith.verdictrow.com/v1/approval-check",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 5,
+     "amount_usd": 0.15
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 2,
+     "amount_usd": 0.06
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:18:30Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-03T02:20:27Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-23T08:51:05Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0xedcdd7183a104cbc2091f00e9233b143d8e75618d499cd34eca4751a518c15bd",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-03T02:20:27Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0xef7f56d1ffab02825fe71fc02183ed4b06d5960a4ed7ab851998b789e68c8106",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "lock-smith",
+   "route": "/v1/approval-watch",
+   "url": "https://lock-smith.verdictrow.com/v1/approval-watch",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:18:52Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "lock-smith",
+   "route": "/v1/audit",
+   "url": "https://lock-smith.verdictrow.com/v1/audit",
+   "price": "$0.10",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 2,
+     "amount_usd": 0.2
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:18:19Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-21T12:02:44Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:04:16Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0x037b4d4807327e930c7fb33187db19d78ccbb81bf8a9cc64fdd1c83fbdd18a01",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-21T12:02:44Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0xfd28f3f320dd56621b40d925dfd33f883d749095fd12b3cad58466a024bb3c26",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "lock-smith",
+   "route": "/v1/contract-check",
+   "url": "https://lock-smith.verdictrow.com/v1/contract-check",
+   "price": "$0.10",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.1
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:18:33Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-23T08:51:09Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-23T08:51:09Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0xb4c45772b458cee67f442a35054987752778f3338605d188f3d8b345b76fced9",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "lock-smith",
+   "route": "/v1/contract-watch",
+   "url": "https://lock-smith.verdictrow.com/v1/contract-watch",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:18:40Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "route-verdict",
+   "route": "/v1/check",
+   "url": "https://route-verdict.verdictrow.com/v1/check",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 39,
+     "amount_usd": 1.39
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 4,
+     "amount_usd": 0.14
+    },
+    "external_unclassified": {
+     "calls": 1,
+     "amount_usd": 0.03
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-13T12:57:51Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-11T17:14:53Z",
+    "external_unclassified": "2026-11-26T06:50:45Z",
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-16T06:15:41Z",
+     "class": "identified_probe",
+     "amount_usd": 0.05,
+     "tx": "0x5d2ada783a2627d241cc1f41f1d6a987bf29eaa999a5b1aa387f09f264ba3d65",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T05:49:33Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0x5ccd00eb6ef4cbd59131cabe511a79178ce17aa19a118153888a9f354962a646",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-26T06:50:45Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.03,
+     "tx": "0x1c805965020c94abe0560f8a96ebcb817acc6cf8a4383bc4116c71e9dbfb0bdf",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-04T00:50:35Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0xb1f839f270f453121ea2a7c8cfd8c2f660629980838e1dac18ebf90b960e0db6",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-11T17:14:53Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0x05b8b56433a3a34fcc18e4b942e88a33d9bd38cd8d5cbd78efc2a525b847ac95",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/allowance-audit",
+   "url": "https://stall-row.verdictrow.com/v1/allowance-audit",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.02
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 4,
+     "amount_usd": 0.02
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:24:23Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-23T07:39:28Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-08T12:02:28Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x0bd3cd010efeeca8772cf8ecd703f3f68acd18bceae8f15837a273316cb24344",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-16T08:53:21Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xc2b4d9a36aaece99276466ba2df997cbfc8c4e7dd260c8e171f9c1b0a2e1eeeb",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-17T08:09:51Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x3cb35709290d5cc7eddae5371f444f562bd910b6db7ecb114646b8e19fbac8aa",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T07:39:28Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x7d6d3586735e09f25d4c3f61e13badf82cca5ea8407ae192100f9e1fc48f3a4f",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/card-smith",
+   "url": "https://stall-row.verdictrow.com/v1/card-smith",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.03
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:30:12Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-20T08:30:26Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:30:26Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0x3f2e78bd7a1cd494827fa68763fd019bdfeede3e5bdc13f7a32459f0721b47b4",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/company-lookup",
+   "url": "https://stall-row.verdictrow.com/v1/company-lookup",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 1,
+     "amount_usd": 0.03
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-12T08:08:26Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/counterparty-report",
+   "url": "https://stall-row.verdictrow.com/v1/counterparty-report",
+   "price": "$0.1",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 3,
+     "amount_usd": 0.3
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:27:35Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-23T08:41:56Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:04:50Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0xba3c7cf827c849b72dbaf74fde2b373ee6ab1149377f5878febed1fede3330d0",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-22T08:25:49Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0x861da48a10cbf7ddc2a0fa0f32648da51688bc5bde76afbe984e00b998a6381b",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T08:41:56Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0x1da69253f247521d58d388cd2f66cc01220e0371ec62fbca64f8c055ea14aab8",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/counterparty-watch",
+   "url": "https://stall-row.verdictrow.com/v1/counterparty-watch",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:28:28Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/due-diligence-pack",
+   "url": "https://stall-row.verdictrow.com/v1/due-diligence-pack",
+   "price": "$0.1",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:29:05Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/fleet-check",
+   "url": "https://stall-row.verdictrow.com/v1/fleet-check",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 2,
+     "amount_usd": 0.06
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:31:12Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-14T04:04:12Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:30:41Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0xe56ef057742d3e22675c687b002b19a3fdc6884ad748a88e97e32bdb778b5e44",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-14T04:04:12Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0xfc5aa9928008389aff1493f6c53e06151a2b3a77de03581827db455073a2718b",
+     "user_agent": "x402-doctor-spot-buy/1.0 (+https://x402-doctor.fizzl.eu/trust; buys a small random sample of endpoints once a week)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/fleet-check/pack",
+   "url": "https://stall-row.verdictrow.com/v1/fleet-check/pack",
+   "price": "$0.1",
+   "totals_by_class": {
+    "self": {
+     "calls": 5,
+     "amount_usd": 0.5
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.1
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:31:14Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-20T08:04:58Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:04:58Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0x73d2d141814a3df2d3a1e84a5186768051da71d844654ed1f8e7ce08f243a751",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/fleet-pass",
+   "url": "https://stall-row.verdictrow.com/v1/fleet-pass",
+   "price": "$5",
+   "totals_by_class": {
+    "self": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": null,
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/gas-oracle",
+   "url": "https://stall-row.verdictrow.com/v1/gas-oracle",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.012
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 1,
+     "amount_usd": 0.001
+    },
+    "identified_probe": {
+     "calls": 8,
+     "amount_usd": 0.012
+    },
+    "external_unclassified": {
+     "calls": 1,
+     "amount_usd": 0.001
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:24:31Z",
+    "fleet_pass": null,
+    "settled_scout": "2026-11-11T05:18:43Z",
+    "identified_probe": "2026-12-11T16:35:36Z",
+    "external_unclassified": "2026-12-02T19:25:11Z",
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-11T05:18:43Z",
+     "class": "settled_scout",
+     "amount_usd": 0.001,
+     "tx": "0x7e0880dfb1737bc82bc51d49a3028bde0008062e9a40f1487b39c87296e6b360",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-11T05:56:46Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0xd3f7df98f18fe64f72ef32e81af6a4adb96b6047b252d04b3e6278fe0d454c84",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-11T11:04:23Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0x2837e59b0eb975a025921263074dd513b0c8663301dd3ca1446f7c4f594a1b0c",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-11T16:04:32Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0xf75e3db619bb3ed22eff42f5aa6364853642e0da4dff7bd45ccf36c3526e5f7e",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-16T04:09:49Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0xabd6b405d4fcadf208e47f858f726fceffcf8a68b6e4ea9198bd5f985f5e1554",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T04:14:39Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0x162a5fc069847a22ef3fd366b61b45cc51f3831b330b043548e3b25490e4c464",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-02T19:25:11Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.001,
+     "tx": "0xd178849427ab8e675f494f31ce53e08962d6a5aadbfba9299b8af7143ee2e593",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-07T04:30:39Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0xd7cc2f163849188448c47f1f811b0457c59636310f7262c7e659447750f8790b",
+     "user_agent": "agentic-router/0.1 (+https://agenticrouter.io)"
+    },
+    {
+     "ts": "2026-12-07T13:49:36Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0xed839498972eb025b26e11b8b95ac265fabae292f85e49e89a6c7e827a48f26d",
+     "user_agent": "Agora402-verificador/1 (compra de prueba: paga una vez por semana para medir si el servicio entrega lo que promete)"
+    },
+    {
+     "ts": "2026-12-11T16:35:36Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xf4b426d729c4f403a793ee67f4d5e171a88688ee47c54f6ba14d2aa15d3c8866",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/guard",
+   "url": "https://stall-row.verdictrow.com/v1/guard",
+   "price": "$0.01",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.04
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 1,
+     "amount_usd": 0.01
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.01
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:31:35Z",
+    "fleet_pass": null,
+    "settled_scout": "2026-12-11T12:18:21Z",
+    "identified_probe": "2026-12-11T20:01:59Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-12-11T12:18:21Z",
+     "class": "settled_scout",
+     "amount_usd": 0.01,
+     "tx": "0x60f338145cf7ec0c6dc5f0b641d4eb85a21cee489356fbbf8fe55336bc371744",
+     "user_agent": "SettledScout/0.1 (+https://settled.tools/bot; pays once, records delivery)"
+    },
+    {
+     "ts": "2026-12-11T20:01:59Z",
+     "class": "identified_probe",
+     "amount_usd": 0.01,
+     "tx": "0xe5f75986525de165c5c1fd11af75a11fbc8eead306b5fef8ee6ca82bf67d648b",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/index/history",
+   "url": "https://stall-row.verdictrow.com/v1/index/history",
+   "price": "$0.01",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.04
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 1,
+     "amount_usd": 0.01
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:30:48Z",
+    "fleet_pass": null,
+    "settled_scout": "2026-12-11T14:18:34Z",
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-12-11T14:18:34Z",
+     "class": "settled_scout",
+     "amount_usd": 0.01,
+     "tx": "0x88786c5d6b2e47b4ea39621027b35cfbe1b458ff0eeb83c08357f0a35f534f7f",
+     "user_agent": "SettledScout/0.1 (+https://settled.tools/bot; pays once, records delivery)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/ledger-dataset/full",
+   "url": "https://stall-row.verdictrow.com/v1/ledger-dataset/full",
+   "price": "$0.1",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:33:09Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/liquidity-check",
+   "url": "https://stall-row.verdictrow.com/v1/liquidity-check",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:28:38Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/orchestrate",
+   "url": "https://stall-row.verdictrow.com/v1/orchestrate",
+   "price": "$0.1",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.1
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:30:52Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-20T08:04:52Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:04:52Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0xf6db461edeb370f13566e0fb3d88b58797e69c28a8f7e243ab1c8b0369544530",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/page-to-markdown",
+   "url": "https://stall-row.verdictrow.com/v1/page-to-markdown",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.02
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 3,
+     "amount_usd": 0.025
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:29:35Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-23T07:27:14Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-16T08:24:51Z",
+     "class": "identified_probe",
+     "amount_usd": 0.01,
+     "tx": "0xf32ca5985acf7fbd7f5dadf34f967682d6f550d3492efe0804677289c8c5ad36",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-19T08:49:01Z",
+     "class": "identified_probe",
+     "amount_usd": 0.01,
+     "tx": "0x641069a3f091c73285c5279d6ecefcba38121823726d6e35e2f6e879a0b1ac47",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T07:27:14Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x36a331775ed1786fe2edb3a6cf036dcd4a47924bce4949ce26851c5303bb005a",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/payto-pin/verify",
+   "url": "https://stall-row.verdictrow.com/v1/payto-pin/verify",
+   "price": "$0.01",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.04
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:32:01Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/pre-trade-pack",
+   "url": "https://stall-row.verdictrow.com/v1/pre-trade-pack",
+   "price": "$0.1",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:28:51Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/price-check",
+   "url": "https://stall-row.verdictrow.com/v1/price-check",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.03
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:30:09Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-11T15:31:55Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-12-11T15:31:55Z",
+     "class": "identified_probe",
+     "amount_usd": 0.03,
+     "tx": "0xa5c7c2767842e67bb5e3b544622e3e827fc43476abcbf261ddfefd2615eb339d",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/receipt-verify",
+   "url": "https://stall-row.verdictrow.com/v1/receipt-verify",
+   "price": "$0.002",
+   "totals_by_class": {
+    "self": {
+     "calls": 5,
+     "amount_usd": 0.01
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 1,
+     "amount_usd": 0.002
+    },
+    "identified_probe": {
+     "calls": 2,
+     "amount_usd": 0.004
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:29:20Z",
+    "fleet_pass": null,
+    "settled_scout": "2026-12-11T13:18:01Z",
+    "identified_probe": "2026-12-08T10:40:29Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-17T08:09:44Z",
+     "class": "identified_probe",
+     "amount_usd": 0.002,
+     "tx": "0x17ddced1fa017dc22cd2e014e2b32e68a27902ab5af56f18cd6c13e938b4a367",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-08T10:40:29Z",
+     "class": "identified_probe",
+     "amount_usd": 0.002,
+     "tx": "0x0e860f9880f8843879f86e9290ee9575d74029ca6123216512b413241767dfc0",
+     "user_agent": "agentic-router/0.1 (+https://agenticrouter.io)"
+    },
+    {
+     "ts": "2026-12-11T13:18:01Z",
+     "class": "settled_scout",
+     "amount_usd": 0.002,
+     "tx": "0x24f6fd95504f38fd7cfe030f77650988385b6f838d683e357091b9be83e51679",
+     "user_agent": "SettledScout/0.1 (+https://settled.tools/bot; pays once, records delivery)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/recheck",
+   "url": "https://stall-row.verdictrow.com/v1/recheck",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 29,
+     "amount_usd": 0.145
+    },
+    "fleet_pass": {
+     "calls": 84,
+     "amount_usd": 0.42
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 36,
+     "amount_usd": 0.18
+    },
+    "external_unclassified": {
+     "calls": 1,
+     "amount_usd": 0.005
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-13T12:57:39Z",
+    "fleet_pass": "2026-11-26T14:19:11Z",
+    "settled_scout": null,
+    "identified_probe": "2026-12-13T01:21:38Z",
+    "external_unclassified": "2026-11-21T05:43:31Z",
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-11T05:37:44Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x5e5a79050dff0ea72ac3adcf17d97fbdf6f8230ce77ffe7d2ab745e1893261aa",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-11T10:43:38Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xef2051df042bfce38e76f5410908ce238082eae74187c2efe4c05fb5d6bb7c96",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-11T15:46:40Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xa04d4822860236892447fe16b883971091bc6e6a5c54c2a070626aa6b8f5df18",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-16T04:01:21Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xf6c8f5326431e0be8df0c0d6f7b9196f857565331aa15dd5c57090e3374c3291",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-21T05:43:31Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x0d8addd9631c1d9f979dbca947eb23df33827628afff6862e2acf9e507d36b9c",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T02:59:16Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x8e4897ca50543ca403adfba5aade6f80673584e19260d9f9b70d8a179c18bcbd",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:10Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xe1f1da2ea113415dc4ab73a07dcca6be8375d5e481783ea19cace81d3be0b980",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:14Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x3e33d91a3caeec605b8bbbc3766ed97b9e08be35e64b99a9133ccebb478b8d6b",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:17Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xe006cfde61a5ef33738d7ba469a6157e7ab22e0567579cf05c69e3b36b191318",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:20Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x79f346b506ff2b69b8c4f605ac0e92ecb2ff3350593876fbb10382dacf7cbf05",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:25Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x8f0970df8a7a394b9ea7ef950cc4a85dccd664fd4ba41b356882bbf039afc92d",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:29Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xefd6ad96f27957f215f1e61688b48302058c908d1b2c88f77dee452f6a750fe1",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:34Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xdb47074d40564ec416bcdc4fe9765f9f6b3eabe74c6c73f0d1305e4af9ba52fc",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:37Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xf2155b915715d9cfb48fd4e26c3b1b1523e4def6f874abe83773e9d6f8913b8d",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:41Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x397673fde5e30303e666239d8484e31b09d203779fccae3da419df0f9fade9b7",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-01T00:35:44Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x191423e589887d3e6a9cf3f5d901f88270263e980931090d13ef11eb9c79a930",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-11T16:41:18Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xf5b9e8bd5f90d392e3852473bea7b854e8bb0340750f6618a5629a454d66b324",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    },
+    {
+     "ts": "2026-12-12T01:00:10Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xa287509594e3cc61d044a708d0ea969875f8acc7f01f343d818fbb116169e971",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:13Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xcd37d39eff7b35d4ffc8f45def9f993214ea352015bf987e8fcd8f07a947f0aa",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:17Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x991a5659a622f2e37be487288601137c756407155db72c5bfba16c9e58114d9a",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:20Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xc11f7ba6ea7d142e84990c5bdfc8a6c3f2aeb1cb0e42b20c6ef9893f3298779a",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:23Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x45a38acecaec2f7d329a0053075c73220a83cf9fdea22ae3f73ac96d2a2f9440",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:27Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x61cba9f5f68115620c1691a0ab34668f2d2e37ece34586e7fff24e00d1f5ed17",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:30Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xbb7655f6b6991e932b9afee8dafe1a74a000b9d3523bce34be9782d87bc726db",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:34Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x313f33e76a1ae780854d4897784b5fd2cff3b7315f153f1245842d817069e0c9",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:37Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x6882f61b01cd7265d1895a3905723c734449e699fd3376aaec8aed0df39b562f",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-12T01:00:40Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x0a3e3d17f2757b88fdac7898fd83d1f5508c45847167f6835407c41c40090ecf",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:09Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x8e107fc9a70fc4476e00d90c38d3290696f59679882a60ccf3303c755387029c",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:12Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x406027b6f48269b0f1d59e7a75ca94ae164d2b16848d43ca785bba28a32163a5",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:15Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x491c8dbea08ad4e1f368d6f732059d6cc8a09ae147a1cbe8ae908067b1619ea7",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:18Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x851e20218aaee5827e5d2a610b8676fdd92008aa66bd4265a441f30da04a6016",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:22Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x80753c52f85f42c5fb13511488620b7b2a05d304678018f72488ba5ad5a7d77d",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:25Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x1a3c314a35bdb6c03164a73843ae5723af150e512273787cbd6805e75511d306",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:28Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x52f78971f8a0920d98088d6355735342a0b712c439562a2136a5be6d3ad18309",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:31Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x5cfcb43a9efd56dba485a47a056c2ee57aad180c8da4467ca5af01dd0937e000",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:35Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xde963af51365ab1985a22649916f7eff8069c890fb8c460490ad04b23f97e3c2",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-13T01:21:38Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x50fec259c7de7c2a16a4d8fa35c2275d3340f7b3ff41658248727e51cb910188",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/recheck/pack",
+   "url": "https://stall-row.verdictrow.com/v1/recheck/pack",
+   "price": "$0.1",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.1
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:31:09Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-20T08:04:55Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-20T08:04:55Z",
+     "class": "identified_probe",
+     "amount_usd": 0.1,
+     "tx": "0x6799fd65edf66319ea6daae7163c6891b0eb7b27eaba38869f6052d962b0b352",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/repo-vitals",
+   "url": "https://stall-row.verdictrow.com/v1/repo-vitals",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 5,
+     "amount_usd": 0.025
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 3,
+     "amount_usd": 0.015
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:30:01Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-11T16:37:51Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-16T06:43:20Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x76271643aafbab8b9160a924218a80096cbbf332a2f1515fbdbe8df9b5690663",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T06:17:30Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x67e8b1566b465000cf2975a304298a754d667220f6a36f625cd1b51c4a84d6d5",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-11T16:37:51Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x0b04d50d21e4e6f4363a9aa46254bfa37627114d848214f860c44fb469c06d19",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/sanctions-check",
+   "url": "https://stall-row.verdictrow.com/v1/sanctions-check",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:28:30Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/tube-search",
+   "url": "https://stall-row.verdictrow.com/v1/tube-search",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 5,
+     "amount_usd": 0.03
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 3,
+     "amount_usd": 0.025
+    },
+    "external_unclassified": {
+     "calls": 25,
+     "amount_usd": 0.125
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:29:31Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-23T05:26:21Z",
+    "external_unclassified": "2026-12-09T01:08:03Z",
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-16T06:03:33Z",
+     "class": "identified_probe",
+     "amount_usd": 0.01,
+     "tx": "0x2dbc38992121aab416cbfe1d9ae337fdfd7c93e89da09b62f4a38502cbee4a99",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-19T08:49:04Z",
+     "class": "identified_probe",
+     "amount_usd": 0.01,
+     "tx": "0x86df31706c8e0fc095adbf298aa53f3991efa8c6451f6bb1b17efe74c444ece2",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T05:26:21Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xac678368aa0fea94301b36f56fe3cc2d5983739ef0052e1937b5939388755469",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-06T19:00:17Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x3ea270bf69c16d4fa1a73a131d44e3be7ccb4ecca5a2f3ecc6814bc3ae0cf3dc",
+     "user_agent": "node"
+    },
+    {
+     "ts": "2026-12-07T03:33:56Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x60bdf0522ba11f85608669e04c558508667d55de7430c07b4b795e455f701727",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:33:56Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xc11eb6df2f874eec48a2a01c83386934e9292d64f8135e2d9b7a5b4ca709eb4f",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:33:56Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x6ebe1bbda3259f6aa8a457543a32726fd54e808c3f29e4cb7872c47175c960d0",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:33:59Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xfadea5c536711036977ea6b07bb4e522d0e5b4fe06b592a878bd6422d3d97ac4",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:33:59Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x799e74e87647a61b8f92d91f51347cfdf0483270377b2ed4429699a8e91d76d3",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:33:59Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x27e3d92f77f2f14c79109368e61a5e2bd52f2ec1ce6a690fb6991588a2c3a401",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:01Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x510e27fcddb3cf54b9731f2dc7bf36fd6a6772e44e41adfb16b117fd6a8baf05",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:01Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xaad55f7c4966b6b7d139bbfe7b0b792d449d5f45db4f4a8da0c6da84bcc6e9af",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:01Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xc8f3dd286d0f405cba7a78017d4f2f0c68d05cbe3b2dec9a6923bdfba1d29d7a",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:03Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x353ee56907704343d4f34bf5d294cb7a369032ae382d3793769c61258bba45cb",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:43Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x9b02b840e2839ddb6d338e6f25ec9eaa3e04a3a497a28875ee1811342a27063c",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:43Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xf0f803c0a2058cb2e2599fd8596c314795a6d378e937a833e478ed8ca013a090",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:44Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xa9348fac1df34440cb158a3fd56234e885256465f24d320a8dba4bd1aad3f634",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:46Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x69406a06b81644ed8bce657859f6ddb5934382c65e33b2abe647cc3e75155b06",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:46Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x69e144dd3f88e7147cb15d651a08a9232e21a2bb1249556940910109bc3bdf24",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:46Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xe5f901f6575dcdac661caf6dbf95cc38e432c85e5e952b62a3cc51e2e2d70928",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:48Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x24ed3fa6067d90436b7507cd37aefc735e7ce60b997a578a6c9b34c2850a0764",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:48Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x2ca276eb36126ecdb3c45fbc5c1ea71e2a54c1ea24b1197ea255be0f41cb20df",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:48Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x48963b3c3e376d5cd28c90b4337130bea07003c97f560193d3cc9a090dbd56af",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-07T03:34:50Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x5c5cf307afdcd401c0436b2ec29c1769b5247e6950a5d28850a026fdfc9c1a1a",
+     "user_agent": "mercator-gateway/0.2"
+    },
+    {
+     "ts": "2026-12-08T06:44:20Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x31fc9903cfa7e7939a63590332a71186b80764dc00b9ef045c1509a766f301dd",
+     "user_agent": "node"
+    },
+    {
+     "ts": "2026-12-08T13:55:34Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xffb4d4d066db3a0e78da4d971cf2529788f7364981925a5dc3462c32cf73b2ea",
+     "user_agent": "node"
+    },
+    {
+     "ts": "2026-12-08T21:00:10Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0xef0e3e14e99ab10d0fb168d9e8290eafc2fcb65f122bc8beab9280d593877d45",
+     "user_agent": "node"
+    },
+    {
+     "ts": "2026-12-09T01:08:03Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.005,
+     "tx": "0x365b62e408946d01f88bee9d9dd09bf725ad7d3dfdd9e460d14fea4b5bb7c53e",
+     "user_agent": "node"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/tx-decoder",
+   "url": "https://stall-row.verdictrow.com/v1/tx-decoder",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 5,
+     "amount_usd": 0.016
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 5,
+     "amount_usd": 0.01
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:24:27Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-08T04:00:51Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-08T03:32:33Z",
+     "class": "identified_probe",
+     "amount_usd": 0.002,
+     "tx": "0xd5460628042e2d95e8b2232a4027ae8a16b2484bf3f6f9fe394aa2c239582537",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-16T08:39:45Z",
+     "class": "identified_probe",
+     "amount_usd": 0.002,
+     "tx": "0x23f5794fe95600ea3c858b84ce6c4e2831435c92981c737eb7982d6ebfe00a48",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-17T08:09:48Z",
+     "class": "identified_probe",
+     "amount_usd": 0.002,
+     "tx": "0x5fb18ec551f824251390bea140a2cb5a4e37101fac30ac340d2be53fa1eb9fe7",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T07:34:45Z",
+     "class": "identified_probe",
+     "amount_usd": 0.002,
+     "tx": "0x4009ea790944bc52e873ec6c5d34036a6a9b5ddb073b3acf301f82bac51b046f",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-08T04:00:51Z",
+     "class": "identified_probe",
+     "amount_usd": 0.002,
+     "tx": "0x56c835a2c6c622cbbfc33361244be46325bf7f7c74e9be16bdfaa386e49e67b1",
+     "user_agent": "agentic-router/0.1 (+https://agenticrouter.io)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/video-details",
+   "url": "https://stall-row.verdictrow.com/v1/video-details",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 5,
+     "amount_usd": 0.03
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 1,
+     "amount_usd": 0.005
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:29:39Z",
+    "fleet_pass": null,
+    "settled_scout": "2026-12-11T19:17:59Z",
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-12-11T19:17:59Z",
+     "class": "settled_scout",
+     "amount_usd": 0.005,
+     "tx": "0xb9d01fa410262cfd1b4d1929872a11cc7701fe26e757048311d075b47fd98c70",
+     "user_agent": "SettledScout/0.1 (+https://settled.tools/bot; pays once, records delivery)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/video-transcript",
+   "url": "https://stall-row.verdictrow.com/v1/video-transcript",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 7,
+     "amount_usd": 0.045
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 1,
+     "amount_usd": 0.005
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:29:42Z",
+    "fleet_pass": null,
+    "settled_scout": "2026-12-11T18:18:04Z",
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-12-11T18:18:04Z",
+     "class": "settled_scout",
+     "amount_usd": 0.005,
+     "tx": "0x062a3a17775a29d62ac81d9e3232279f4fd7c844cc89e2c5d99ef42229b3d3e6",
+     "user_agent": "SettledScout/0.1 (+https://settled.tools/bot; pays once, records delivery)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/wallet-ping",
+   "url": "https://stall-row.verdictrow.com/v1/wallet-ping",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 506,
+     "amount_usd": 0.938
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 1,
+     "amount_usd": 0.001
+    },
+    "identified_probe": {
+     "calls": 14,
+     "amount_usd": 0.058
+    },
+    "external_unclassified": {
+     "calls": 3,
+     "amount_usd": 0.003
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-14T07:32:27Z",
+    "fleet_pass": null,
+    "settled_scout": "2026-11-24T04:17:45Z",
+    "identified_probe": "2026-12-14T01:01:39Z",
+    "external_unclassified": "2026-12-04T17:04:22Z",
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-23T08:51:17Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0x00da9258f44672043282058f220cbf75631614eb2f44ff4fd05299a9c8f5d3e0",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-24T04:17:45Z",
+     "class": "settled_scout",
+     "amount_usd": 0.001,
+     "tx": "0x3e8644f3e446a82f1cb9158147b73e1bfd829cf769669e555d7d2561af12c1c7",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-25T05:46:10Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.001,
+     "tx": "0x35a1088175dd9e26351a306f9ef5dfa3bc15322775927f9f2d01297aa92084d0",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-26T10:37:17Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.001,
+     "tx": "0x55dceff759e8d8e387bb9912c3634c94d07734ed12ade94d113af350cceaa4a6",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-02T13:50:53Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0x651d468fa959764dabe27f104e182b066f4fe9ce035abda8a6521dd363566c63",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-04T17:04:22Z",
+     "class": "external_unclassified",
+     "amount_usd": 0.001,
+     "tx": "0xe1db0a815a5bdb191c5d97bb87643f9312006800ffd7da0c489166976960f3dd",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-08T13:31:03Z",
+     "class": "identified_probe",
+     "amount_usd": 0.001,
+     "tx": "0x8861389967bebb304c77c6ad8c757bc6e452dc38a1f735fc9ec12bfb9acefb26",
+     "user_agent": "agentic-router/0.1 (+https://agenticrouter.io)"
+    },
+    {
+     "ts": "2026-12-10T06:02:32Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x3e768c006fc3a84719954e073b668af01b69e373f61d158645fc5dbcfae13a4a",
+     "user_agent": "vet402-observatory-l1/1.0 (+https://vet402.com/observatory/methodology)"
+    },
+    {
+     "ts": "2026-12-14T01:01:06Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x84a31aecf5ceb312dd64872a43084951560d8493782a56e960b1f2bdfe714611",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:09Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x27b2f1ec6855feddd3c1471a92361ad8d6408bb2408da5be0e38e15692809876",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:13Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xadc7f5876ba062483f6dc877431709ffbe66190c92f77631d2917d1e40dd5235",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:16Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x0be3ecfea8384fabd1738f595326658b5aedd31d44622b050b04124af95e2f8b",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:20Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xc1a841fbc4b5646014e29fdcc474e225d05bf85249e703ec76a7dca2c01af5d0",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:24Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xe2044116f727f1beb345740f53149aa5e69784dc42cbfe7ac6cffa7f93d17f00",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:28Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x9643f4791866e5f068007dfee1266d43f495d8372324b3de12762caff1d1aa0a",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:31Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x3fb16521cf0da67ec58bafa9448bdb32f9152b4786e48bfddec77216d871e7ba",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:35Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x80c1e1e918b383d8a8e33109a163482ab77a36b5799f62a1b3eb9965c5fbe030",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    },
+    {
+     "ts": "2026-12-14T01:01:39Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xd450fc88dfa9d3200afb37da4e2a8add33c58eeb956a8fb2cca788d544ee1433",
+     "user_agent": "usetested-harness/0.1 (+https://usetested.com)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/wallet-snapshot",
+   "url": "https://stall-row.verdictrow.com/v1/wallet-snapshot",
+   "price": "$0.005",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.02
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 4,
+     "amount_usd": 0.02
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:24:21Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-07T10:03:20Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-08T15:32:21Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x4fb7abe0232cf39424e2e1678fc9cadce73b34d74c9394498c4c0cb8e03e019a",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-16T09:10:53Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0xdca8bb5410f271c885a4891ccbbf119af7b7a93b38588f1e1cd3474d113a8ff3",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-11-23T07:58:14Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x98095879bfabadca01e289398593eeaf6256f109b82bff2cc92a7eaac1cfe148",
+     "user_agent": null
+    },
+    {
+     "ts": "2026-12-07T10:03:20Z",
+     "class": "identified_probe",
+     "amount_usd": 0.005,
+     "tx": "0x367f7af1b43aa2881e006fdd088d98a20913dc3e977830c729b515397cb5d39b",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    }
+   ]
+  },
+  {
+   "service": "stall-row",
+   "route": "/v1/wallet-verdict",
+   "url": "https://stall-row.verdictrow.com/v1/wallet-verdict",
+   "price": "$0.02",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.08
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.02
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:27:08Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-12-11T16:08:56Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-12-11T16:08:56Z",
+     "class": "identified_probe",
+     "amount_usd": 0.02,
+     "tx": "0x4eb41d4e6d015a084223749803beb7b7b4d5974db9188d0d5e8c0a8dc272eb9f",
+     "user_agent": "nohumans-scout/1.0 (+https://nohumans.directory)"
+    }
+   ]
+  },
+  {
+   "service": "token-verdict",
+   "route": "/v1/batch-verdict",
+   "url": "https://token-verdict.verdictrow.com/v1/batch-verdict",
+   "price": "$0.10",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:12:56Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "token-verdict",
+   "route": "/v1/pre-trade",
+   "url": "https://token-verdict.verdictrow.com/v1/pre-trade",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 4,
+     "amount_usd": 0.12
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 1,
+     "amount_usd": 0.05
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T02:12:54Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": "2026-11-17T07:56:45Z",
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": [
+    {
+     "ts": "2026-11-17T07:56:45Z",
+     "class": "identified_probe",
+     "amount_usd": 0.05,
+     "tx": "0xdd84053492ec88aece30fd30d238fae762bb3fb7e39fd23b7b8dec401431ed35",
+     "user_agent": null
+    }
+   ]
+  },
+  {
+   "service": "token-verdict",
+   "route": "/v1/verdict",
+   "url": "https://token-verdict.verdictrow.com/v1/verdict",
+   "price": "$0.02",
+   "totals_by_class": {
+    "self": {
+     "calls": 70,
+     "amount_usd": 1.4
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-13T12:57:47Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  },
+  {
+   "service": "token-verdict",
+   "route": "/v1/verdict-watch",
+   "url": "https://token-verdict.verdictrow.com/v1/verdict-watch",
+   "price": "$0.03",
+   "totals_by_class": {
+    "self": {
+     "calls": 3,
+     "amount_usd": 0.09
+    },
+    "fleet_pass": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "settled_scout": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "identified_probe": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "external_unclassified": {
+     "calls": 0,
+     "amount_usd": 0.0
+    },
+    "genuine_proven": {
+     "calls": 0,
+     "amount_usd": 0.0
+    }
+   },
+   "last_paid_call_by_class": {
+    "self": "2026-12-10T03:43:18Z",
+    "fleet_pass": null,
+    "settled_scout": null,
+    "identified_probe": null,
+    "external_unclassified": null,
+    "genuine_proven": null
+   },
+   "external_receipts": []
+  }
+ ]
+}

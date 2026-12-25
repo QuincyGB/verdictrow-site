@@ -1,0 +1,67 @@
+{
+ "kind": "verdict-row-breakeven-tracker/v1",
+ "operator": "Verdict Row",
+ "generated_at": "2026-12-25",
+ "target": {
+  "monthly_cost_usdc_estimate": 20,
+  "basis": "Railway hosting for the five stalls plus the domain, estimated from the account reads of November 2026 (usage pacing roughly $15-20/month; domain $10.46/year). This is an estimate, not a fresh bill read; the first revenue milestone is covering it."
+ },
+ "revenue": {
+  "as_of": "2026-12-25",
+  "lifetime_external_calls": 341,
+  "lifetime_external_revenue_usdc": 7.134,
+  "genuine_proven_organic_usdc": 0,
+  "definition": "External = settled calls from wallets other than the fleet agent wallet, per the payer scan + delivery ledger catch-up of 2026-12-25 (Dec 21-25 window). Almost all of it is inspector/catalogue/probe traffic; under the fleet strict count, proven organic customer revenue is $0.",
+  "per_payer": [
+   {
+    "payer": "Settled scout",
+    "class": "catalogue_scout_seller_requested",
+    "calls": 68,
+    "revenue_usdc": 2.821
+   },
+   {
+    "payer": "nohumans.directory scout",
+    "class": "catalogue_census_scout",
+    "calls": 49,
+    "revenue_usdc": 0.741
+   },
+   {
+    "payer": "UseTested harness",
+    "class": "identified_probe",
+    "calls": 40,
+    "revenue_usdc": 0.2,
+    "as_of": "2026-12-14"
+   },
+   {
+    "payer": "W3 roaming agent",
+    "class": "external_repeat",
+    "calls": 15,
+    "revenue_usdc": 0.378
+   },
+   {
+    "payer": "Market402 paid probe",
+    "class": "identified_probe",
+    "calls": 12,
+    "revenue_usdc": 0.36
+   },
+   {
+    "payer": "Agora402 verificador",
+    "class": "identified_probe",
+    "calls": 3,
+    "revenue_usdc": 0.036
+   },
+   {
+    "payer": "all other external wallets",
+    "class": "external_mixed",
+    "calls": null,
+    "revenue_usdc": null,
+    "note": "Remainder of the 341 calls / $7.134 total; per-wallet split for the long tail is in the delivery ledger, not summarised here."
+   }
+  ],
+  "per_route_note": "Per-route counts with the same class split are in per-route.json (ledger snapshot of 2026-12-14)."
+ },
+ "gap": {
+  "monthly_revenue_run_rate_note": "Lifetime external revenue averages roughly $3.50/month since first external calls in late October 2026, against the ~$20/month cost estimate: roughly 5-6x short. In pack terms the gap is about 21 Inspector Daily Pack sales a month, about 80 Morning Digest sales a month, or about 670 $0.03 single calls a month.",
+  "counting_rule": "Self-seeds, self-funded demos and synthetic traffic are never counted as revenue in this tracker."
+ }
+}

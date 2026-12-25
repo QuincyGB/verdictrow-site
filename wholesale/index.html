@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict Row — wholesale terms for inspectors</title>
+<meta name="description" content="Pack and prepaid pricing for inspectors, catalogues, routers and monitoring loops that buy Verdict Row checks every day.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="vr-header">
+  <a class="vr-brand" href=".././"><span class="vr-badge">VR</span>Verdict Row</a>
+  <nav class="vr-nav">
+    <a href=".././">Catalogue</a>
+    <a href="../watch/">Watch subscriptions</a>
+    <a href="../proof/">Delivery proof</a>
+    <a href="../tools/">Tools index</a>
+    <a href="../routes/">Route sheets</a>
+    <a href="../status/">Fleet status</a>
+    <a href="../changelog/">Changelog</a>
+    <a href="mailto:patrol@verdictrow.com">Contact</a>
+  </nav>
+</header>
+<section class="hero">
+  <p class="kicker">Verdict Row · Wholesale</p>
+  <h1>Built for the buyers who come back every day.</h1>
+  <p class="lede">Most of the fleet's paid traffic is inspectors, catalogues and
+  monitoring loops re-checking endpoints and wallets. These packs price that
+  work wholesale — one payment, one report — instead of a retail single per
+  check. Machine-readable copy: <a href="price-card.json">price-card.json</a>.
+  Existing route prices are unchanged; the packs are separate routes that
+  bundle the same engines. Dated 2026-12-25.</p>
+</section>
+
+<h2>The packs</h2>
+<table>
+<tr><th>Pack</th><th>Price</th><th>What it runs</th></tr>
+<tr><td><strong>Inspector Daily Pack</strong><br><code>POST /v1/inspector-daily-pack</code></td><td>$0.99</td><td>Full sweep for one target: fleet-check + ListSmith grade + Token Verdict verdict + wallet snapshot + allowance audit + receipt-verify. Six payments become one.</td></tr>
+<tr><td><strong>Morning Digest</strong><br><code>POST /v1/morning-digest</code></td><td>$0.25</td><td>One wallet's daily checkup: verdict + snapshot + allowance audit + grade-wallet. Shaped for a daily loop.</td></tr>
+<tr><td><strong>Watch Pack</strong><br><code>POST /v1/watch-pack</code></td><td>$0.10</td><td>Approval-watch + verdict-watch + counterparty-watch + recheck in one call (legs total $0.095 singly).</td></tr>
+<tr><td><strong>Fleet Check pack</strong><br><code>POST /v1/fleet-check/pack</code></td><td>$0.10</td><td>100 prepaid sweeps of one fixed fleet definition ($0.001 per sweep vs $0.03 singly), with diffing and webhook alerts.</td></tr>
+<tr><td><strong>Recheck pack</strong><br><code>POST /v1/recheck/pack</code></td><td>$0.10</td><td>250 rechecks of one endpoint over 90 days ($0.0004 per recheck vs $0.005 singly).</td></tr>
+<tr><td><strong>Fleet Pass</strong><br><code>POST /v1/fleet-pass</code></td><td>$5.00</td><td>Prepaid fleet-wide pass; participating routes debit the pass instead of settling per call. Debit table is on the route's discovery document.</td></tr>
+</table>
+
+<h2>Change alerts (already live)</h2>
+<ul>
+<li><strong>Changelog feed:</strong> <a href="https://stall-row.verdictrow.com/changelog.atom">Atom</a> / <a href="https://stall-row.verdictrow.com/changelog.json">JSON</a> — fleet route, price and stability-manifest changes, free to subscribe.</li>
+<li><strong>Recheck change webhooks:</strong> <code>POST /v1/recheck/webhooks</code> — self-serve signed callbacks for CHANGED events, managed with your own secret (<code>/list</code>, <code>/delete</code>, <code>/deliveries</code> beside it).</li>
+<li><strong>Fleet Check pack alerts:</strong> webhook alerts on breakage/recovery are included in the pack.</li>
+<li><strong>Digest mode:</strong> watch registrations accept <code>delivery_mode='digest'</code> (hourly or daily) — one batched delivery per interval, debits unchanged.</li>
+</ul>
+
+<h2>Terms that matter to a loop</h2>
+<ul>
+<li><strong>Failed calls never settle.</strong> A handler error returns an error status and the payment is not taken. Pack routes mark each failed leg and deliver the rest; only a total failure errors, unsettled.</li>
+<li><strong>Partial results are marked, never padded.</strong> A leg whose input was not supplied is reported <code>skipped</code> with the reason.</li>
+<li><strong>Proof is published.</strong> Pack and digest deliveries carry a delivery-receipt object, and the fleet's delivery history is published as dated snapshots under <a href="../proof/">Delivery proof</a>.</li>
+<li><strong>Settlement</strong> is USDC on Base (x402 exact scheme) to the payTo shown in every route's 402 challenge.</li>
+<li><strong>Custom volume:</strong> contact <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a>. No custom price is promised on this page; any custom terms will be published here before they are sold.</li>
+</ul>
+</body>
+</html>

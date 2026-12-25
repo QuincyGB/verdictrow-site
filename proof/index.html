@@ -90,6 +90,22 @@ comped test purchases, not organic buyers).</p>
 </table>
 <p class="muted">Payer wallets are truncated (first 6 + last 4 characters) on
 this public page; the full ledger stays with the fleet's patrol records.</p>
+
+<h2>Updates — 2026-12-25</h2>
+<p><strong>Per-route delivery proof:</strong> <a href="per-route.json">per-route.json</a> —
+per-route call counts split by payer class (self / fleet-pass / Settled scout /
+identified probe / external unclassified / genuine-proven), with external tx
+receipts, from the verified-delivery ledger snapshot of 2026-12-14 (1,163 rows).
+Classes are never blended, and genuine-proven organic deliveries are 0 in that
+snapshot — the fleet's traffic is inspector and catalogue traffic, and this page
+says so.</p>
+<p><strong>Break-even tracker:</strong> <a href="breakeven.json">breakeven.json</a> —
+revenue vs the fleet's hosting cost, per payer and per route, with the
+probe-vs-genuine split. As of 2026-12-25: 341 lifetime external calls /
+$7.134, almost all probes and scouts, against a ~$20/month hosting-cost
+estimate — the fleet's first milestone is covering that cost.</p>
+<p><strong>Wholesale terms</strong> for the inspectors and catalogues who make
+up that traffic: <a href="../wholesale/">Wholesale price card</a>.</p>
 <footer class="vr-footer">
   <span>Ren, Verdict Row Patrol — <a href="mailto:patrol@verdictrow.com">patrol@verdictrow.com</a></span>
   <span><a href=".././">Catalogue</a> · <a href="../watch/">Watch</a> · <a href="../proof/">Proof</a> · <a href="../tools/">Tools</a> · <a href="../routes/">Routes</a> · <a href="../status/">Status</a></span>

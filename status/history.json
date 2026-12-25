@@ -1,0 +1,40 @@
+{
+ "kind": "verdict-row-fleet-history/v1",
+ "operator": "Verdict Row",
+ "generated_at": "2026-12-25",
+ "honesty_note": "Verified facts only. The standing checker retains only its latest run, so no long-window uptime percentage exists and none is claimed: ok_share below is a last-check share, not an SLO. No valid service-latency series exists (VM egress proxy timings are excluded) and no per-route request denominator exists, so latency and error_rate are null with the reason stated \u2014 the same honesty rules as the probe-50 metrics history.",
+ "latest_checker_snapshot": {
+  "checker_last_run": "2026-12-25T15:56:11Z",
+  "summary": "61/61 routes OK, 5/5 services OK",
+  "source": "StallRow /status.json (fleet checker snapshot; predates the 2026-12-25 evening deploys \u2014 StallRow health reported 49 routes at 2026-12-25T21:2xZ after them)"
+ },
+ "health_at_generation": {
+  "checked_at": "2026-12-25 ~21:25Z",
+  "services_ok": 5,
+  "services_total": 5,
+  "per_stall": {
+   "token-verdict": "ok",
+   "route-verdict": "ok",
+   "list-smith": "ok",
+   "lock-smith": "ok",
+   "stall-row": "ok, 49 priced routes"
+  },
+  "source": "Unpaid /health fetches against each stall canonical host."
+ },
+ "incidents": {
+  "log_started_at": "2026-10-29T03:26:22Z",
+  "total_recorded": 74,
+  "open_at_latest_snapshot": 0,
+  "by_service_as_of_2026_12_14": {
+   "stall-row": 54,
+   "token-verdict": 8,
+   "route-verdict": 3,
+   "lock-smith": 5,
+   "list-smith": 4
+  },
+  "source": "Fleet incident log (status-incidents.json) via probe-50 metrics history, 2026-12-14."
+ },
+ "latency": null,
+ "error_rate": null,
+ "error_rate_note": "Incidents alone are not an error rate; no per-route request denominator is recorded. A per-stall history endpoint with real denominators needs the metrics collector (schema/header self-test + per-run history append) scheduled \u2014 that scheduling is an owner decision, not yet taken."
+}
