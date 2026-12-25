@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Inspector Quickstart v2 — Verdict Row</title>
+<meta name="description" content="Integrate the Verdict Row inspector packs (Inspector Daily Pack $0.99, Morning Digest $0.25, Watch Pack $0.10, grade family $0.03) in one line: curl, Python, TypeScript.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1c2430}
+pre{background:#f2f5f8;padding:.8rem 1rem;border-radius:.5rem;overflow-x:auto}
+code{font-size:.92em}
+a{color:#0b5cad}
+.muted{color:#5a6a7a}
+</style></head><body>
+<h1>Inspector Quickstart v2</h1>
+<p class="muted">Dated 2026-12-25 · <a href="./">Wholesale price card</a></p>
+<p>Every Verdict Row route is a plain x402 POST: the first call returns a
+402 challenge; verify the challenge (amount for the route, payTo
+<code>0xb33552AD6a8Db13Da464674C40b90A82f80C79D5</code>, network
+<code>eip155:8453</code>, asset Base USDC) before paying, then resend with
+the payment header. Free samples, no payment:
+<a href="https://stall-row.verdictrow.com/sample/inspector-daily-pack">Inspector Daily Pack</a> ·
+<a href="https://stall-row.verdictrow.com/sample/morning-digest">Morning Digest</a>.</p>
+
+<h2>curl — see the challenge in one line</h2>
+<pre>curl -si -X POST https://stall-row.verdictrow.com/v1/morning-digest \
+  -H 'content-type: application/json' \
+  -d '{"wallet_address":"0xYourWallet"}' | head -20</pre>
+
+<h2>Python — one line with the SDK client</h2>
+<pre>digest = PackClient(transport=httpx.Client(), pay=my_pay).morning_digest("0xYourWallet")</pre>
+<p><code>my_pay(url, body, challenge)</code> is your own x402 payer; the
+client verifies the challenge terms fail-closed before it is ever called
+and never holds a key. Same shape for
+<code>inspector_daily_pack(endpoint_url=..., wallet_address=...)</code>,
+<code>watch_pack(wallet_address=...)</code>, <code>grade_wallet(address)</code>,
+<code>grade_repo("owner/name")</code> and <code>grade_contract(address)</code>.</p>
+
+<h2>TypeScript — one line with fetch</h2>
+<pre>const r = await fetch("https://stall-row.verdictrow.com/v1/morning-digest",
+  { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ wallet_address: "0xYourWallet" }) });
+// r.status === 402 -&gt; read r.headers.get("PAYMENT-REQUIRED"), verify
+// amount/payTo/network/asset, pay with your x402 client, resend with
+// the PAYMENT-SIGNATURE header.</pre>
+
+<h2>In a loop</h2>
+<ul>
+<li>Daily wallet checkup → Morning Digest on a schedule (GitHub Action v2 and an n8n template ship in the integration kit).</li>
+<li>Full target sweep → Inspector Daily Pack.</li>
+<li>Change alerts → the changelog feed and recheck webhooks indexed on the <a href="./">price card</a>.</li>
+<li>Proof you can resell → every pack response carries a <code>delivery_receipt</code> object; fleet delivery history is public at <a href="../proof/per-route.json">per-route.json</a>.</li>
+</ul>
+</body></html>
