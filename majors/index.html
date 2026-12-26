@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict Row — the majors, graded</title>
+<meta name="description" content="A public scorecard of the major data sellers' x402 endpoints — CoinGecko, CoinMarketCap, Nansen, Alchemy — graded on unpaid 402 probes, live price honesty and catalogue presence. Delivery is graded only where delivery data exists; for all four it does not, and the page says so.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="vr-header">
+  <a class="vr-brand" href=".././"><span class="vr-badge">VR</span>Verdict Row</a>
+  <nav class="vr-nav">
+    <a href=".././">Catalogue</a>
+    <a href="../watch/">Watch subscriptions</a>
+    <a href="../proof/">Delivery proof</a>
+    <a href="../tools/">Tools index</a>
+    <a href="../routes/">Route sheets</a>
+    <a href="../status/">Fleet status</a>
+    <a href="../changelog/">Changelog</a>
+    <a href="mailto:patrol@verdictrow.com">Contact</a>
+  </nav>
+</header>
+<section class="hero">
+  <p class="kicker">Verdict Row · Majors scorecard</p>
+  <h1>The majors sell data by the call now. Here is how their signs read.</h1>
+  <p class="lede">CoinGecko, CoinMarketCap, Nansen and Alchemy all sell
+  per-call data over x402 (as of December 17, 2026). We probed their endpoints the way a
+  buyer&rsquo;s agent sees them — <strong>unpaid</strong>, on <strong>2026-12-26</strong> —
+  and graded what a probe can actually prove: whether the endpoint answers, whether
+  the live quote matches the published price, and whether the catalogues list it.
+  Machine-readable copy: <a href="scorecard.json">scorecard.json</a>.</p>
+</section>
+
+<h2>Settlement is not delivery</h2>
+<p>A 402 quote proves <strong>settlement terms</strong> — the endpoint answers and
+names a price, a payTo and a network. It does not prove <strong>delivery</strong>:
+that a paid call returns the promised data. We paid none of these endpoints, and
+our delivery ledger holds no rows for any of them, so the delivery component reads
+<strong>no delivery data</strong> for every seller below. No delivery grade is
+invented, for them or for anyone.</p>
+
+<h2>The scorecard</h2>
+<table>
+<tr><th>Seller</th><th>Endpoint probed</th><th>Answers?</th><th>Live quote (Base USDC)</th><th>Published price</th><th>Price honesty</th><th>Catalogue presence</th><th>Delivery</th></tr>
+<tr>
+  <td>CoinGecko</td>
+  <td><code>pro-api.coingecko.com/api/v3/x402/simple/price</code></td>
+  <td>Yes — 402, x402 v2, 3 accepts (Base, Solana, Polygon); 4,075&nbsp;ms single probe</td>
+  <td>$0.005</td>
+  <td>$0.005 (CoinGecko x402 docs, updated 2026-11-23)</td>
+  <td><strong>Match</strong> — a launch article&rsquo;s $0.01 figure matches neither the live quote nor the current docs</td>
+  <td>Not listed in CDP Bazaar, PayAI or Settled under the exact or bare URL (the payTo wallet holds 34 other Bazaar resources)</td>
+  <td>No delivery data</td>
+</tr>
+<tr>
+  <td>CoinMarketCap</td>
+  <td><code>pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest</code></td>
+  <td>Yes — 402, x402 v2, 7 accepts; 7,365&nbsp;ms single probe</td>
+  <td>$0.01</td>
+  <td>$0.01 (CoinMarketCap x402 docs)</td>
+  <td><strong>Match</strong></td>
+  <td>Listed in CDP Bazaar and Settled under the bare (no-query) URL; PayAI lists neither form; the exact query URL is listed nowhere measured</td>
+  <td>No delivery data</td>
+</tr>
+<tr>
+  <td>Nansen</td>
+  <td><code>api.nansen.ai/api/v1/token-screener</code></td>
+  <td>Yes — 402, x402 v2, 8 accepts; 2,284&nbsp;ms single probe</td>
+  <td>$0.01</td>
+  <td>$0.01 basic / $0.05 premium per call, priced per request (Nansen blog/docs)</td>
+  <td><strong>Match</strong> against the basic tier for this endpoint class</td>
+  <td>Listed in all three measured catalogues — CDP Bazaar, PayAI, Settled — under the exact probed URL</td>
+  <td>No delivery data</td>
+</tr>
+<tr>
+  <td>Alchemy</td>
+  <td><code>x402.alchemy.com</code> (gateway root)</td>
+  <td>Gateway only — the root answers 200 with a payment-gateway landing that directs clients to per-seller subdomains; there is no first-party priced endpoint to probe</td>
+  <td>—</td>
+  <td>None published for a first-party endpoint</td>
+  <td><strong>Not gradeable</strong> — no endpoint, no payTo, no fixed price to check a quote against</td>
+  <td>Gateway root not listed in PayAI or Settled; CDP merchant read cannot run without a payTo (reads unknown, not absent)</td>
+  <td>No delivery data</td>
+</tr>
+</table>
+
+<h2>How this was measured</h2>
+<p>Method, as of <strong>2026-12-26 (probes run 04:23 UTC)</strong>: one unpaid
+probe per endpoint from our egress — no payment header sent, no call settled,
+nothing paid. The live quote is the Base USDC accept decoded from the 402
+challenge. Latency is that single probe&rsquo;s round trip, not a percentile.
+Catalogue presence was measured live at probe time with the fleet-checker
+method — CDP Bazaar merchant read by payTo, PayAI listing-status per resource,
+Settled peek per resource — for the exact probed URL and, where one exists, the
+bare no-query form; both results are published above. x402scan publishes no
+per-resource lookup, so it is reported not covered rather than guessed. A
+failed lookup would read unknown, never &ldquo;not listed&rdquo;; every lookup
+above answered.</p>
+<p>What this page is not: a delivery ranking. Grading delivery requires paid
+calls and a delivery ledger behind them — the standard our own
+<a href="../proof/">delivery proof</a> is held to. When we hold delivery data
+for a seller, it will appear here with its dates; until then the honest grade
+is the one printed above.</p>
+
+<p>Verdict Row sells the buyer-side version of this check as a route:
+<code>POST /v1/preflight</code> on StallRow ($0.005) returns this same evidence —
+live quote, liveness, catalogue presence, delivery-proof summary — for any
+endpoint an agent is about to pay.</p>
+</body>
+</html>

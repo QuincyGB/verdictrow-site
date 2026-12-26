@@ -1,0 +1,162 @@
+{
+  "generated_by": "Verdict Row \u2014 majors scorecard build",
+  "probed_at": "2026-12-26T04:23:53Z",
+  "method": "UNPAID 402 probes only: no payment header was sent and no call was settled or paid. Each endpoint was probed once from our egress on 2026-12-26; latency is that single probe's round trip, not a percentile. Catalogue presence was measured live at probe time with the fleet-checker method (CDP Bazaar merchant read by payTo, PayAI listing-status per resource, Settled peek per resource; x402scan publishes no per-resource lookup and is reported not_covered). Presence was checked for the exact probed URL and, where a bare no-query form exists, for that too \u2014 both are published.",
+  "settlement_vs_delivery": "A 402 quote proves SETTLEMENT terms \u2014 that the endpoint answers and names a price, a payTo and a network. It does not prove DELIVERY: that a paid call returns the promised data. We paid none of these endpoints, and our delivery ledger holds no rows for any of them, so the delivery component reads 'no delivery data' for every seller on this page. No delivery grade is invented.",
+  "sellers": [
+    {
+      "seller": "CoinGecko",
+      "endpoint_probed": "https://pro-api.coingecko.com/api/v3/x402/simple/price?ids=bitcoin&vs_currencies=usd",
+      "endpoint_bare": "https://pro-api.coingecko.com/api/v3/x402/simple/price",
+      "liveness": {
+        "grade": "answers",
+        "http_status": 402,
+        "x402_version": 2,
+        "accepts_count": 3,
+        "networks": [
+          "eip155:137",
+          "eip155:8453",
+          "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+        ],
+        "latency_ms_single_probe": 4075
+      },
+      "price_honesty": {
+        "grade": "match",
+        "live_quote_base_usdc": 0.005,
+        "live_amount_atomic": "5000",
+        "payto_base": "0x110cdBba7FE6434Ec4CE3464CC523942ad6Fb784",
+        "published_price_usd": 0.005,
+        "published_source": "CoinGecko x402 docs (docs.coingecko.com, updated 2026-11-23): $0.005/request. A Coinbase launch article said $0.01 flat \u2014 the live quote is the arbiter.",
+        "note": "The live Base quote equals the current docs price. A Coinbase launch article's $0.01 flat figure matches neither the live quote nor the current docs."
+      },
+      "presence": {
+        "cdp_bazaar": "not_listed",
+        "payai": "not_listed",
+        "settled": "not_listed",
+        "x402scan": "not_covered",
+        "bare_url": {
+          "cdp_bazaar": "not_listed",
+          "payai": "not_listed",
+          "settled": "not_listed",
+          "x402scan": "not_covered"
+        }
+      },
+      "presence_note": "Not listed in any measured catalogue under either URL form. The CDP merchant read shows this payTo wallet holding 34 Bazaar resources; this endpoint is not among them.",
+      "delivery": {
+        "grade": "no delivery data",
+        "detail": "Our delivery ledger holds no rows for CoinGecko; we made no paid call."
+      }
+    },
+    {
+      "seller": "CoinMarketCap",
+      "endpoint_probed": "https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest?id=1",
+      "endpoint_bare": "https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest",
+      "liveness": {
+        "grade": "answers",
+        "http_status": 402,
+        "x402_version": 2,
+        "accepts_count": 7,
+        "networks": [
+          "eip155:56",
+          "eip155:8453"
+        ],
+        "latency_ms_single_probe": 7365
+      },
+      "price_honesty": {
+        "grade": "match",
+        "live_quote_base_usdc": 0.01,
+        "live_amount_atomic": "10000",
+        "payto_base": "0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA",
+        "published_price_usd": 0.01,
+        "published_source": "CoinMarketCap x402 docs: $0.01/request.",
+        "note": "The live Base quote equals the docs price. Non-Base accepts quote 0.01 units of 18-decimal assets, the same dollar price."
+      },
+      "presence": {
+        "cdp_bazaar": "not_listed",
+        "payai": "not_listed",
+        "settled": "not_listed",
+        "x402scan": "not_covered",
+        "bare_url": {
+          "cdp_bazaar": "listed",
+          "payai": "not_listed",
+          "settled": "listed",
+          "x402scan": "not_covered"
+        }
+      },
+      "presence_note": "Listed in CDP Bazaar and Settled under the bare (no-query) URL; the exact query URL is not listed anywhere measured, and PayAI lists neither form.",
+      "delivery": {
+        "grade": "no delivery data",
+        "detail": "Our delivery ledger holds no rows for CoinMarketCap; we made no paid call."
+      }
+    },
+    {
+      "seller": "Nansen",
+      "endpoint_probed": "https://api.nansen.ai/api/v1/token-screener",
+      "liveness": {
+        "grade": "answers",
+        "http_status": 402,
+        "x402_version": 2,
+        "accepts_count": 8,
+        "networks": [
+          "eip155:143",
+          "eip155:196",
+          "eip155:56",
+          "eip155:8453",
+          "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+        ],
+        "latency_ms_single_probe": 2284
+      },
+      "price_honesty": {
+        "grade": "match",
+        "live_quote_base_usdc": 0.01,
+        "live_amount_atomic": "10000",
+        "payto_base": "0x93053f1e7A5eFEDa532Fe69CbbE43cBEc3A0F13f",
+        "published_price_usd": null,
+        "published_source": "Nansen blog/docs: $0.01 basic / $0.05 premium per call, price set per request (credit cost x $0.01); no single fixed price published for this endpoint.",
+        "note": "The live Base quote equals the published basic tier ($0.01). Nansen prices per request (credit cost x $0.01; premium endpoints publish $0.05), so the match is against the basic tier for this endpoint class."
+      },
+      "presence": {
+        "cdp_bazaar": "listed",
+        "payai": "listed",
+        "settled": "listed",
+        "x402scan": "not_covered"
+      },
+      "presence_note": "Listed in all three measured catalogues (CDP Bazaar, PayAI, Settled) under the exact probed URL \u2014 the strongest shelf presence of the four.",
+      "delivery": {
+        "grade": "no delivery data",
+        "detail": "Our delivery ledger holds no rows for Nansen; we made no paid call."
+      }
+    },
+    {
+      "seller": "Alchemy",
+      "endpoint_probed": "https://x402.alchemy.com/",
+      "liveness": {
+        "grade": "gateway only \u2014 no seller endpoint to probe",
+        "http_status": 200,
+        "x402_version": null,
+        "accepts_count": 0,
+        "networks": [],
+        "latency_ms_single_probe": 3334,
+        "detail": "x402.alchemy.com answers 200 with a gateway landing ({\"service\": \"Payment Gateway\", \"protocols\": [\"x402\", \"mpp\"]}) that directs clients to per-seller subdomains. It is a payment gateway, not a priced first-party endpoint: no challenge, no payTo, no price to verify."
+      },
+      "price_honesty": {
+        "grade": "not gradeable",
+        "live_quote_base_usdc": null,
+        "published_price_usd": null,
+        "published_source": "Alchemy's agentic-gateway material describes wallet/SIWE auth + per-request USDC at x402.alchemy.com; no concrete public per-call endpoint URL or fixed price found in their public docs as of 2026-12-25.",
+        "note": "No first-party endpoint or fixed per-call price is published, so there is nothing to check a quote against. We do not invent one."
+      },
+      "presence": {
+        "cdp_bazaar": "unknown",
+        "payai": "not_listed",
+        "settled": "not_listed",
+        "x402scan": "not_covered"
+      },
+      "presence_note": "The gateway root is not listed in PayAI or Settled; the CDP merchant read cannot run (no payTo exists), so CDP reads unknown, not absent.",
+      "delivery": {
+        "grade": "no delivery data",
+        "detail": "Our delivery ledger holds no rows for Alchemy; we made no paid call."
+      }
+    }
+  ]
+}
