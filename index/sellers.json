@@ -1,0 +1,3031 @@
+{
+ "kind": "verdict-row-seller-index/v1",
+ "operator": "Verdict Row",
+ "generated_at": "2026-12-26",
+ "generated_at_utc": "2026-12-26T04:24:39Z",
+ "edition": 1,
+ "independence": "The verdict is not for sale. No seller can pay for a better grade, for removal of an observation, or for preferential ranking. Paid monitoring (class b) is labelled wherever it exists and never feeds the independent grade. Any seller may request a factual correction free of charge at patrol@verdictrow.com; corrections and appeals are decided on evidence, and the underlying observations stay published.",
+ "evidence_classes": {
+  "a_independent_checks": "Independently scheduled Verdict Row checks: unpaid 402 probes and Test Purse paid purchases, funded and run by Verdict Row on its own schedule. The only class eligible for the independent public assessment.",
+  "b_seller_funded_monitoring": "Monitoring a seller pays for. Separately identified wherever it appears, published under transparent inclusion rules, and never an input to the independent grade. None in this edition.",
+  "c_customer_contributed": "Observations contributed by buyers, provenance-labelled and independently validated before use. None in this edition.",
+  "d_self_reported_listing": "Seller-reported information (catalogue listings, listed prices, descriptions). Used for discoverability and as the comparison baseline for price honesty; never treated as performance evidence.",
+  "self_measured_fleet_records": "Verdict Row's own stalls' delivery records. Same grading code as every other seller; labelled self-measured wherever used."
+ },
+ "methodology": {
+  "dimensions": {
+   "discoverability": "Can a buyer find and understand the route? (catalogue listing, listed price present)",
+   "protocol_compat": "Can a client negotiate payment? Share of probed endpoints answering HTTP 402 with a parseable payment quote.",
+   "price_honesty": "Does the quoted 402 price match the listed price? Share of probed endpoints where quote == CDP-listed price.",
+   "settlement": "Did payment complete? Kept separate from delivery on purpose: a settled payment that delivers nothing is a failure this index names.",
+   "transport_delivery": "Did a response arrive after payment?",
+   "schema_validity": "Was the response structurally usable (non-empty, captured in full)?",
+   "semantic_delivery": "Did the response plausibly fulfil the advertised request (checker verdict 'delivered')?",
+   "latency": "Median response time, labelled by source (paid calls vs unpaid probes are never blended).",
+   "freshness": "When the evidence was gathered: last evidence date and observations in the last 7 / 30 days.",
+   "confidence": "How much evidence supports this entry. Tiered by observation count, with the rule-of-three bound stated: even 30 clean observations are compatible with a true failure rate near 10%. Thin evidence says so."
+  },
+  "summary_grade": "A secondary composite for scanning only: delivery (semantic) 0.50 + protocol compatibility 0.25, renormalised over available components; A >= 0.90, B >= 0.75, C >= 0.60, D >= 0.40, F below. Requires a delivery score or at least two probed endpoints, else UNGRADED. Entries graded on probes alone are flagged summary_basis=probe_only_provisional: a clean 402 from two probes is a liveness result, not a delivery record, and the flag says so wherever the letter appears. The dimensions above are the product; the letter is a shortcut.",
+  "counting_rule": "A settlement is not a delivery. Delivery counts only where delivered content was verified. Self-funded and seller-requested traffic is excluded from delivery evidence wherever identifiable.",
+  "what_it_does_not_measure": "Output quality or accuracy of a seller's data, or value for money. Reliable delivery of bad data still grades well here \u2014 read the dimensions, not just the letter.",
+  "corrections": "Free factual correction / appeal: patrol@verdictrow.com. State the entry, the claim, and the evidence; corrections are published with the entry's history in the next edition."
+ },
+ "data_windows": {
+  "paid_delivery_evidence_reciprocity": "2026-10-30 to 2026-11-04 (Test Purse; small samples, per-seller counts published)",
+  "paid_delivery_evidence_fleet": "2026-11-07 to 2026-12-26 (fleet delivery ledger, 1624 verified deliveries)",
+  "fleet_presence_measure": "2026-12-26 (228 of 256 route-catalogue slots present)",
+  "discovery_snapshot": "2026-12-26T04:24:39Z",
+  "unpaid_probes": "2026-12-26T04:24:39Z"
+ },
+ "coverage": {
+  "sellers_in_cdp_discovery_sample": 751,
+  "endpoints_in_sample": 3000,
+  "endpoints_in_cdp_discovery_total": 55524,
+  "sample_note": "universe counts come from the first 3,000 endpoints of CDP Bazaar discovery at fetch time; majors were additionally located by targeted discovery search",
+  "sellers_graded_this_edition": 26,
+  "sellers_listed_ungraded": 6
+ },
+ "paid_detail_routes": [
+  {
+   "name": "ListSmith \u2014 Grade",
+   "url": "https://list-smith.verdictrow.com/v1/grade",
+   "price_usd": 0.03,
+   "what": "grade a list of routes before you pay any of them"
+  },
+  {
+   "name": "ListSmith \u2014 Grade Wallet",
+   "url": "https://list-smith.verdictrow.com/v1/grade-wallet",
+   "price_usd": 0.03,
+   "what": "deep grade of one wallet"
+  },
+  {
+   "name": "ListSmith \u2014 Grade Repo",
+   "url": "https://list-smith.verdictrow.com/v1/grade-repo",
+   "price_usd": 0.03,
+   "what": "deep grade of one repository"
+  },
+  {
+   "name": "ListSmith \u2014 Grade Contract",
+   "url": "https://list-smith.verdictrow.com/v1/grade-contract",
+   "price_usd": 0.03,
+   "what": "deep grade of one contract"
+  },
+  {
+   "name": "StallRow \u2014 Recheck",
+   "url": "https://stall-row.verdictrow.com/v1/recheck",
+   "price_usd": 0.005,
+   "what": "re-run the checks on one endpoint"
+  },
+  {
+   "name": "StallRow \u2014 Counterparty Report",
+   "url": "https://stall-row.verdictrow.com/v1/counterparty-report",
+   "price_usd": 0.1,
+   "what": "full counterparty report on one wallet or stall"
+  },
+  {
+   "name": "RouteVerdict \u2014 Check",
+   "url": "https://route-verdict.verdictrow.com/v1/check",
+   "price_usd": 0.03,
+   "what": "pre-trade verdict on a single route (the preflight)"
+  }
+ ],
+ "actions": {
+  "buyers": "Retrieve recent delivery evidence: https://verdictrow.com/proof/ and the per-route proof JSON",
+  "sellers": "Monitor your own endpoint privately: https://verdictrow.com/watch/ (paid monitoring is class b \u2014 labelled, and never feeds the independent grade)",
+  "developers": "Integrate the preflight: RouteVerdict /v1/check \u2014 https://verdictrow.com/routes/route-verdict-check/",
+  "catalogue_operators": "Machine-readable index: sellers.json on this page; fleet change feed: https://verdictrow.com/changelog/",
+  "disputes": "Request a factual correction, free: patrol@verdictrow.com",
+  "coming_not_live": "Per-seller change feeds and full paid history are not live yet and are not linked as if they were."
+ },
+ "sellers": [
+  {
+   "name": "Verdict Row \u2014 list-smith",
+   "origin": "https://list-smith.verdictrow.com",
+   "kind": "verdict_row_fleet",
+   "self_measured": true,
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing",
+    "self_measured_fleet_records"
+   ],
+   "endpoints_covered": 2,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "catalogue_presence": "15/20 route-catalogue slots (CDP, PayAI, x402scan, Settled), measured 2026-12-26",
+     "source": "fleet-checker presence measure"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 5,
+     "live_402": 5
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "settlement failures are not observable in our own stalls' records (a failed settlement leaves no delivery-ledger trace); not scored \u2014 stated, not hidden"
+    },
+    "transport_delivery": {
+     "score": 0.997,
+     "basis": "fleet-wide: verified deliveries / (verified + confirmed-not-delivered settlements); incidents are not stall-attributed, so all stalls share the fleet rate",
+     "verified_deliveries_fleet_wide": 1624,
+     "confirmed_not_delivered_fleet_wide": 5
+    },
+    "schema_validity": {
+     "score": 0.997,
+     "basis": "fleet verification checks delivered content before a row is written as verified; same fleet rate as transport"
+    },
+    "semantic_delivery": {
+     "score": 0.997,
+     "basis": "same fleet verification standard as the Test Purse 'delivered' verdict"
+    },
+    "latency": {
+     "median_ms": null,
+     "note": "paid-call latency is not recorded in the fleet delivery ledger; not scored"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-25",
+     "obs_last_7d": 16,
+     "obs_last_30d": 30
+    }
+   },
+   "confidence": {
+    "observations": 40,
+    "tier": "moderate",
+    "rule_of_three_note": "with 40 observations, zero observed failures would still be compatible with a true failure rate up to ~8% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 35,
+    "probes": 5,
+    "note": "paid_attempts here = this stall's verified delivery records"
+   },
+   "summary_grade": "A",
+   "summary_score": 0.998,
+   "paid_detail": "https://verdictrow.com/proof/",
+   "probe_results": [
+    {
+     "url": "https://list-smith.verdictrow.com/v1/fix",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "100000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3554,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://list-smith.verdictrow.com/v1/grade",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3459,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://list-smith.verdictrow.com/v1/grade-wallet",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2646,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://list-smith.verdictrow.com/v1/grade-repo",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 1892,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://list-smith.verdictrow.com/v1/grade-contract",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3266,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "Verdict Row \u2014 lock-smith",
+   "origin": "https://lock-smith.verdictrow.com",
+   "kind": "verdict_row_fleet",
+   "self_measured": true,
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing",
+    "self_measured_fleet_records"
+   ],
+   "endpoints_covered": 5,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "catalogue_presence": "20/20 route-catalogue slots (CDP, PayAI, x402scan, Settled), measured 2026-12-26",
+     "source": "fleet-checker presence measure"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "settlement failures are not observable in our own stalls' records (a failed settlement leaves no delivery-ledger trace); not scored \u2014 stated, not hidden"
+    },
+    "transport_delivery": {
+     "score": 0.997,
+     "basis": "fleet-wide: verified deliveries / (verified + confirmed-not-delivered settlements); incidents are not stall-attributed, so all stalls share the fleet rate",
+     "verified_deliveries_fleet_wide": 1624,
+     "confirmed_not_delivered_fleet_wide": 5
+    },
+    "schema_validity": {
+     "score": 0.997,
+     "basis": "fleet verification checks delivered content before a row is written as verified; same fleet rate as transport"
+    },
+    "semantic_delivery": {
+     "score": 0.997,
+     "basis": "same fleet verification standard as the Test Purse 'delivered' verdict"
+    },
+    "latency": {
+     "median_ms": null,
+     "note": "paid-call latency is not recorded in the fleet delivery ledger; not scored"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-25",
+     "obs_last_7d": 6,
+     "obs_last_30d": 31
+    }
+   },
+   "confidence": {
+    "observations": 39,
+    "tier": "moderate",
+    "rule_of_three_note": "with 39 observations, zero observed failures would still be compatible with a true failure rate up to ~8% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 37,
+    "probes": 2,
+    "note": "paid_attempts here = this stall's verified delivery records"
+   },
+   "summary_grade": "A",
+   "summary_score": 0.998,
+   "paid_detail": "https://verdictrow.com/proof/",
+   "probe_results": [
+    {
+     "url": "https://lock-smith.verdictrow.com/v1/approval-check",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3354,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://lock-smith.verdictrow.com/v1/approval-watch",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3311,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "Verdict Row \u2014 route-verdict",
+   "origin": "https://route-verdict.verdictrow.com",
+   "kind": "verdict_row_fleet",
+   "self_measured": true,
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing",
+    "self_measured_fleet_records"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "catalogue_presence": "4/4 route-catalogue slots (CDP, PayAI, x402scan, Settled), measured 2026-12-26",
+     "source": "fleet-checker presence measure"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 1,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "settlement failures are not observable in our own stalls' records (a failed settlement leaves no delivery-ledger trace); not scored \u2014 stated, not hidden"
+    },
+    "transport_delivery": {
+     "score": 0.997,
+     "basis": "fleet-wide: verified deliveries / (verified + confirmed-not-delivered settlements); incidents are not stall-attributed, so all stalls share the fleet rate",
+     "verified_deliveries_fleet_wide": 1624,
+     "confirmed_not_delivered_fleet_wide": 5
+    },
+    "schema_validity": {
+     "score": 0.997,
+     "basis": "fleet verification checks delivered content before a row is written as verified; same fleet rate as transport"
+    },
+    "semantic_delivery": {
+     "score": 0.997,
+     "basis": "same fleet verification standard as the Test Purse 'delivered' verdict"
+    },
+    "latency": {
+     "median_ms": null,
+     "note": "paid-call latency is not recorded in the fleet delivery ledger; not scored"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-25",
+     "obs_last_7d": 9,
+     "obs_last_30d": 40
+    }
+   },
+   "confidence": {
+    "observations": 61,
+    "tier": "moderate",
+    "rule_of_three_note": "with 61 observations, zero observed failures would still be compatible with a true failure rate up to ~5% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 60,
+    "probes": 1,
+    "note": "paid_attempts here = this stall's verified delivery records"
+   },
+   "summary_grade": "A",
+   "summary_score": 0.998,
+   "paid_detail": "https://verdictrow.com/proof/",
+   "probe_results": [
+    {
+     "url": "https://route-verdict.verdictrow.com/v1/check",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3524,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "Verdict Row \u2014 stall-row",
+   "origin": "https://stall-row.verdictrow.com",
+   "kind": "verdict_row_fleet",
+   "self_measured": true,
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing",
+    "self_measured_fleet_records"
+   ],
+   "endpoints_covered": 31,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "catalogue_presence": "173/196 route-catalogue slots (CDP, PayAI, x402scan, Settled), measured 2026-12-26",
+     "source": "fleet-checker presence measure"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "settlement failures are not observable in our own stalls' records (a failed settlement leaves no delivery-ledger trace); not scored \u2014 stated, not hidden"
+    },
+    "transport_delivery": {
+     "score": 0.997,
+     "basis": "fleet-wide: verified deliveries / (verified + confirmed-not-delivered settlements); incidents are not stall-attributed, so all stalls share the fleet rate",
+     "verified_deliveries_fleet_wide": 1624,
+     "confirmed_not_delivered_fleet_wide": 5
+    },
+    "schema_validity": {
+     "score": 0.997,
+     "basis": "fleet verification checks delivered content before a row is written as verified; same fleet rate as transport"
+    },
+    "semantic_delivery": {
+     "score": 0.997,
+     "basis": "same fleet verification standard as the Test Purse 'delivered' verdict"
+    },
+    "latency": {
+     "median_ms": null,
+     "note": "paid-call latency is not recorded in the fleet delivery ledger; not scored"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 236,
+     "obs_last_30d": 1130
+    }
+   },
+   "confidence": {
+    "observations": 1381,
+    "tier": "substantial",
+    "rule_of_three_note": "with 1381 observations, zero observed failures would still be compatible with a true failure rate up to ~0% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 1379,
+    "probes": 2,
+    "note": "paid_attempts here = this stall's verified delivery records"
+   },
+   "summary_grade": "A",
+   "summary_score": 0.998,
+   "paid_detail": "https://verdictrow.com/proof/",
+   "probe_results": [
+    {
+     "url": "https://stall-row.verdictrow.com/v1/allowance-audit",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2643,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://stall-row.verdictrow.com/v1/card-smith",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "30000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2349,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "Verdict Row \u2014 token-verdict",
+   "origin": "https://token-verdict.verdictrow.com",
+   "kind": "verdict_row_fleet",
+   "self_measured": true,
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing",
+    "self_measured_fleet_records"
+   ],
+   "endpoints_covered": 4,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "catalogue_presence": "16/16 route-catalogue slots (CDP, PayAI, x402scan, Settled), measured 2026-12-26",
+     "source": "fleet-checker presence measure"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "settlement failures are not observable in our own stalls' records (a failed settlement leaves no delivery-ledger trace); not scored \u2014 stated, not hidden"
+    },
+    "transport_delivery": {
+     "score": 0.997,
+     "basis": "fleet-wide: verified deliveries / (verified + confirmed-not-delivered settlements); incidents are not stall-attributed, so all stalls share the fleet rate",
+     "verified_deliveries_fleet_wide": 1624,
+     "confirmed_not_delivered_fleet_wide": 5
+    },
+    "schema_validity": {
+     "score": 0.997,
+     "basis": "fleet verification checks delivered content before a row is written as verified; same fleet rate as transport"
+    },
+    "semantic_delivery": {
+     "score": 0.997,
+     "basis": "same fleet verification standard as the Test Purse 'delivered' verdict"
+    },
+    "latency": {
+     "median_ms": null,
+     "note": "paid-call latency is not recorded in the fleet delivery ledger; not scored"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-25",
+     "obs_last_7d": 17,
+     "obs_last_30d": 79
+    }
+   },
+   "confidence": {
+    "observations": 115,
+    "tier": "substantial",
+    "rule_of_three_note": "with 115 observations, zero observed failures would still be compatible with a true failure rate up to ~3% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 113,
+    "probes": 2,
+    "note": "paid_attempts here = this stall's verified delivery records"
+   },
+   "summary_grade": "B",
+   "summary_score": 0.831,
+   "paid_detail": "https://verdictrow.com/proof/",
+   "probe_results": [
+    {
+     "url": "https://token-verdict.verdictrow.com/v1/batch-verdict",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "100000",
+     "quoted_payto": "0xb33552AD6a8Db13Da464674C40b90A82f80C79D5",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2666,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://token-verdict.verdictrow.com/v1/pre-trade",
+     "method": "POST",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 1817,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "agent402.tools",
+   "origin": "https://agent402.tools",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 2,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 0.5,
+     "settled_attempts": 2,
+     "payment_attempts": 4,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 0.5,
+     "responses_captured": 2,
+     "payment_attempts": 4
+    },
+    "schema_validity": {
+     "score": 0.5,
+     "usable_responses": 2,
+     "payment_attempts": 4
+    },
+    "semantic_delivery": {
+     "score": 0.5,
+     "verified_deliveries": 2,
+     "payment_attempts": 4,
+     "basis": "2 verified deliveries of 4 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": 1458,
+     "source": "paid Test Purse calls",
+     "n": 2
+    },
+    "freshness": {
+     "last_evidence": "2026-11-04",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 6,
+    "tier": "very low",
+    "rule_of_three_note": "with 6 observations, zero observed failures would still be compatible with a true failure rate up to ~50% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 4,
+    "probes": 2
+   },
+   "summary_grade": "C",
+   "summary_score": 0.667,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://agent402.tools/api/add-time",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "1000",
+     "quoted_payto": "0xaBF4FAbd7c416fB67202E5f9002389Fc75e2a9D0",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2742,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://agent402.tools/api/age",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "1000",
+     "quoted_payto": "0xaBF4FAbd7c416fB67202E5f9002389Fc75e2a9D0",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2671,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "sentinel.rootstuff.io",
+   "origin": "https://sentinel.rootstuff.io",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 2,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 1.0,
+     "settled_attempts": 2,
+     "payment_attempts": 2,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 1.0,
+     "responses_captured": 2,
+     "payment_attempts": 2
+    },
+    "schema_validity": {
+     "score": 1.0,
+     "usable_responses": 2,
+     "payment_attempts": 2
+    },
+    "semantic_delivery": {
+     "score": 1.0,
+     "verified_deliveries": 2,
+     "payment_attempts": 2,
+     "basis": "2 verified deliveries of 2 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": 10127,
+     "source": "paid Test Purse calls",
+     "n": 2
+    },
+    "freshness": {
+     "last_evidence": "2026-11-04",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 4,
+    "tier": "very low",
+    "rule_of_three_note": "with 4 observations, zero observed failures would still be compatible with a true failure rate up to ~75% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 2,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://sentinel.rootstuff.io/x402/dns",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "10000",
+     "quoted_payto": "0x38287535a4f47f53360940cfad8bf9ac5bc04a69",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2860,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://sentinel.rootstuff.io/x402/domain",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 4921,
+     "live_402": false,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "x402.agentindex.world",
+   "origin": "https://x402.agentindex.world",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 2,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 1.0,
+     "settled_attempts": 2,
+     "payment_attempts": 2,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 1.0,
+     "responses_captured": 2,
+     "payment_attempts": 2
+    },
+    "schema_validity": {
+     "score": 1.0,
+     "usable_responses": 2,
+     "payment_attempts": 2
+    },
+    "semantic_delivery": {
+     "score": 1.0,
+     "verified_deliveries": 2,
+     "payment_attempts": 2,
+     "basis": "2 verified deliveries of 2 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": 4349,
+     "source": "paid Test Purse calls",
+     "n": 2
+    },
+    "freshness": {
+     "last_evidence": "2026-11-04",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 4,
+    "tier": "very low",
+    "rule_of_three_note": "with 4 observations, zero observed failures would still be compatible with a true failure rate up to ~75% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 2,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://x402.agentindex.world/agent-health",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 5592,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+     "url": "https://x402.agentindex.world/base/block-number",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "1000",
+     "quoted_payto": "0xb3F32bdfe8D07825BC0D7387295aB1D7559BA69d",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3753,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "lumierepaycheck.org",
+   "origin": "https://lumierepaycheck.org",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 1,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 0.333,
+     "settled_attempts": 1,
+     "payment_attempts": 3,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 0.333,
+     "responses_captured": 1,
+     "payment_attempts": 3
+    },
+    "schema_validity": {
+     "score": 0.333,
+     "usable_responses": 1,
+     "payment_attempts": 3
+    },
+    "semantic_delivery": {
+     "score": 0.333,
+     "verified_deliveries": 1,
+     "payment_attempts": 3,
+     "basis": "1 verified deliveries of 3 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": 1273,
+     "source": "paid Test Purse calls",
+     "n": 1
+    },
+    "freshness": {
+     "last_evidence": "2026-11-03",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 4,
+    "tier": "very low",
+    "rule_of_three_note": "with 4 observations, zero observed failures would still be compatible with a true failure rate up to ~75% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 3,
+    "probes": 1
+   },
+   "summary_grade": "F",
+   "summary_score": 0.222,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://lumierepaycheck.org/v1/score/batch",
+     "method": "GET",
+     "http_status": 405,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 2272,
+     "live_402": false,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "2-28-111-166.sslip.io",
+   "origin": "https://2-28-111-166.sslip.io",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 1,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 1.0,
+     "settled_attempts": 1,
+     "payment_attempts": 1,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 1.0,
+     "responses_captured": 1,
+     "payment_attempts": 1
+    },
+    "schema_validity": {
+     "score": 1.0,
+     "usable_responses": 1,
+     "payment_attempts": 1
+    },
+    "semantic_delivery": {
+     "score": 1.0,
+     "verified_deliveries": 1,
+     "payment_attempts": 1,
+     "basis": "1 verified deliveries of 1 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": 1824,
+     "source": "paid Test Purse calls",
+     "n": 1
+    },
+    "freshness": {
+     "last_evidence": "2026-10-30",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 1,
+    "probes": 1
+   },
+   "summary_grade": "UNGRADED",
+   "summary_score": null,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://2-28-111-166.sslip.io/v1/extract",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 10018,
+     "live_402": false,
+     "body_preview": "ERROR: URLError: <urlopen error timed out>"
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "api.ai-open-models.com",
+   "origin": "https://api.ai-open-models.com",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 1,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 1.0,
+     "settled_attempts": 1,
+     "payment_attempts": 1,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 0.0,
+     "responses_captured": 0,
+     "payment_attempts": 1
+    },
+    "schema_validity": {
+     "score": 0.0,
+     "usable_responses": 0,
+     "payment_attempts": 1
+    },
+    "semantic_delivery": {
+     "score": 0.0,
+     "verified_deliveries": 0,
+     "payment_attempts": 1,
+     "basis": "0 verified deliveries of 1 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": null,
+     "source": "paid Test Purse calls",
+     "n": 0
+    },
+    "freshness": {
+     "last_evidence": "2026-10-30",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 1,
+    "probes": 1
+   },
+   "summary_grade": "UNGRADED",
+   "summary_score": null,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://api.ai-open-models.com/v1/exa/search",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 10011,
+     "live_402": false,
+     "body_preview": "ERROR: URLError: <urlopen error timed out>"
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "ax1.vc",
+   "origin": "https://www.ax1.vc",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": false,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 1,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 0.5,
+     "settled_attempts": 1,
+     "payment_attempts": 2,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 0.5,
+     "responses_captured": 1,
+     "payment_attempts": 2
+    },
+    "schema_validity": {
+     "score": 0.5,
+     "usable_responses": 1,
+     "payment_attempts": 2
+    },
+    "semantic_delivery": {
+     "score": 0.5,
+     "verified_deliveries": 1,
+     "payment_attempts": 2,
+     "basis": "1 verified deliveries of 2 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": 7728,
+     "source": "paid Test Purse calls",
+     "n": 1
+    },
+    "freshness": {
+     "last_evidence": "2026-11-03",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 3,
+    "tier": "very low",
+    "rule_of_three_note": "with 3 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 2,
+    "probes": 1
+   },
+   "summary_grade": "UNGRADED",
+   "summary_score": null,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://www.ax1.vc/api/dashboard/q-verdict/resource",
+     "method": "GET",
+     "http_status": 307,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3848,
+     "live_402": false,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "modelmarket.dev",
+   "origin": "https://modelmarket.dev",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 1,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 0.0,
+     "settled_attempts": 0,
+     "payment_attempts": 2,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 0.0,
+     "responses_captured": 0,
+     "payment_attempts": 2
+    },
+    "schema_validity": {
+     "score": 0.0,
+     "usable_responses": 0,
+     "payment_attempts": 2
+    },
+    "semantic_delivery": {
+     "score": 0.0,
+     "verified_deliveries": 0,
+     "payment_attempts": 2,
+     "basis": "0 verified deliveries of 2 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": null,
+     "source": "paid Test Purse calls",
+     "n": 0
+    },
+    "freshness": {
+     "last_evidence": "2026-11-04",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 3,
+    "tier": "very low",
+    "rule_of_three_note": "with 3 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 2,
+    "probes": 1
+   },
+   "summary_grade": "UNGRADED",
+   "summary_score": null,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://modelmarket.dev/x402/air-quality-now",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3678,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "x402-trust.com",
+   "origin": "https://x402-trust.com",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 1,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": 1.0,
+     "settled_attempts": 1,
+     "payment_attempts": 1,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": 1.0,
+     "responses_captured": 1,
+     "payment_attempts": 1
+    },
+    "schema_validity": {
+     "score": 1.0,
+     "usable_responses": 1,
+     "payment_attempts": 1
+    },
+    "semantic_delivery": {
+     "score": 1.0,
+     "verified_deliveries": 1,
+     "payment_attempts": 1,
+     "basis": "1 verified deliveries of 1 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": 1547,
+     "source": "paid Test Purse calls",
+     "n": 1
+    },
+    "freshness": {
+     "last_evidence": "2026-11-04",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 1,
+    "probes": 1
+   },
+   "summary_grade": "UNGRADED",
+   "summary_score": null,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://x402-trust.com/v1/similar",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0xbBECBE90F28632a9d52ed67b33b43767b8c89285",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2964,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "paid_delivery+probe"
+  },
+  {
+   "name": "CoinMarketCap",
+   "origin": "https://pro-api.coinmarketcap.com",
+   "kind": "major",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 2,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 2,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 2,
+     "matched": 2
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 8665,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "A",
+   "summary_score": 1.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://pro-api.coinmarketcap.com/x402/v1/dex/search",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "10000",
+     "quoted_payto": "0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 8665,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://pro-api.coinmarketcap.com/x402/v3/cryptocurrency/quotes/latest",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "10000000000000000",
+     "quoted_payto": "0x3C5f3a6cE224BB89D72f5EB4232ecC27F67B3eeA",
+     "quoted_network": "eip155:56",
+     "latency_ms": 7610,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "api.kadec0.xyz",
+   "origin": "https://api.kadec0.xyz",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 50,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 50,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 2,
+     "matched": 2
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 3772,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "A",
+   "summary_score": 1.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://api.kadec0.xyz/v1/weather",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "10000",
+     "quoted_payto": "0x4df66B6c140778fe0717880A7c6dDE5Ea53AcDeA",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3772,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://api.kadec0.xyz/v1/usgs-quakes",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "10000",
+     "quoted_payto": "0x4df66B6c140778fe0717880A7c6dDE5Ea53AcDeA",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3354,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "blockrun.ai",
+   "origin": "https://blockrun.ai",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 24,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 24,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 2,
+     "matched": 2
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 2774,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "A",
+   "summary_score": 1.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://blockrun.ai/api/v1/chat/completions",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "2000",
+     "quoted_payto": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2774,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://blockrun.ai/api/v1/defillama/prices/coingecko:bitcoin",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "2000",
+     "quoted_payto": "0xe9030014F5DAe217d0A152f02A043567b16c1aBf",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 2623,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "www.blockchainiq.co",
+   "origin": "https://www.blockchainiq.co",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 37,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 37,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 2,
+     "matched": 2
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 6792,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "A",
+   "summary_score": 1.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "10000",
+     "quoted_payto": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 6745,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://www.blockchainiq.co/api/x402/v1/stablecoins",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "20000",
+     "quoted_payto": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 6792,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "x402.asterpay.io",
+   "origin": "https://x402.asterpay.io",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 30,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 30,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 2,
+     "matched": 2
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 4924,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "A",
+   "summary_score": 1.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://x402.asterpay.io/v1/data/fx/ecb",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "3000",
+     "quoted_payto": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 4108,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://x402.asterpay.io/v2/x402/agent/trust-score/:address",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0xd5f8481D8F25d3966d2010DBf9B47fFbdf745A9E",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 4924,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "x402.tbs-digital.com",
+   "origin": "https://x402.tbs-digital.com",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 23,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 23,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 2,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 2,
+     "matched": 2
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 4156,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "A",
+   "summary_score": 1.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://x402.tbs-digital.com/weather/current",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "2000",
+     "quoted_payto": "0xd6fCE15298Fc9D60f867d9455D497177Da9BFB0a",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 4156,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://x402.tbs-digital.com/weather/now",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "2000",
+     "quoted_payto": "0xd6fCE15298Fc9D60f867d9455D497177Da9BFB0a",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3770,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "CoinGecko (coingecko.use.x402atlas.com)",
+   "origin": "https://coingecko.use.x402atlas.com",
+   "kind": "major",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 4,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 4,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 4,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 10142,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 4,
+     "obs_last_30d": 4,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 4,
+    "tier": "very low",
+    "rule_of_three_note": "with 4 observations, zero observed failures would still be compatible with a true failure rate up to ~75% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 4
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0x110cdBba7FE6434Ec4CE3464CC523942ad6Fb784",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 11233,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0x110cdBba7FE6434Ec4CE3464CC523942ad6Fb784",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 10142,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://coingecko.use.x402atlas.com/price",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 4127,
+     "live_402": false,
+     "body_preview": ""
+    },
+    {
+     "url": "https://coingecko.use.x402atlas.com/coin",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3690,
+     "live_402": false,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "CoinGecko (pro-api.coingecko.com)",
+   "origin": "https://pro-api.coingecko.com",
+   "kind": "major",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 2,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 2,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 4,
+     "live_402": 2
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 10142,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 4,
+     "obs_last_30d": 4,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 4,
+    "tier": "very low",
+    "rule_of_three_note": "with 4 observations, zero observed failures would still be compatible with a true failure rate up to ~75% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 4
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/search/pools",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0x110cdBba7FE6434Ec4CE3464CC523942ad6Fb784",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 11233,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://pro-api.coingecko.com/api/v3/x402/onchain/simple/networks/:network/token_price/:addresses",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0x110cdBba7FE6434Ec4CE3464CC523942ad6Fb784",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 10142,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://coingecko.use.x402atlas.com/price",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 4127,
+     "live_402": false,
+     "body_preview": ""
+    },
+    {
+     "url": "https://coingecko.use.x402atlas.com/coin",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3690,
+     "live_402": false,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "Nansen",
+   "origin": "https://api.nansen.ai",
+   "kind": "major",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 15,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 15,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 1,
+     "matched": 1
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 8666,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://api.nansen.ai/api/v1/token-screener",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 7477,
+     "live_402": false,
+     "body_preview": ""
+    },
+    {
+     "url": "https://api.nansen.ai/api/v1/profiler/address/current-balance",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "10000",
+     "quoted_payto": "0x93053f1e7A5eFEDa532Fe69CbbE43cBEc3A0F13f",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 8666,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "agent.pocket.network",
+   "origin": "https://agent.pocket.network",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 43,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 43,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 1,
+     "matched": 1
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 9387,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://agent.pocket.network/v1/agentsearch-web-search-v1",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "5000",
+     "quoted_payto": "0xF732ea490c5766071785a2310523f7fA2CEbB829",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 9387,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://agent.pocket.network/v1/package-advisories",
+     "method": "POST",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 5865,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "api.findmydirectdoctor.com",
+   "origin": "https://api.findmydirectdoctor.com",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 23,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 23,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 1,
+     "matched": 1
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 4758,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://api.findmydirectdoctor.com/v1/specialties/list",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 2563,
+     "live_402": false,
+     "body_preview": ""
+    },
+    {
+     "url": "https://api.findmydirectdoctor.com/v1/coverage",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "10000",
+     "quoted_payto": "0xdF0102F7E02be8e80212698C38180ADAE3e01365",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 4758,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "api.mekler.ai",
+   "origin": "https://api.mekler.ai",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 34,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 34,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 1,
+     "matched": 1
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 6128,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://api.mekler.ai/v1/compute/inference/generate-completions",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": "2796",
+     "quoted_payto": "9mMDrHabSf73MPn1ANdANSmsNw2wKiqE7JZ7eD6EUSRc",
+     "quoted_network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+     "latency_ms": 6128,
+     "live_402": true,
+     "body_preview": ""
+    },
+    {
+     "url": "https://api.mekler.ai/v1/email/domains/check-mail-configuration",
+     "method": "POST",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3687,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "chainhilt.ai",
+   "origin": "https://chainhilt.ai",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 33,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 33,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 1,
+     "matched": 1
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 6586,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://chainhilt.ai/api/v1/bridge/status",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 6586,
+     "live_402": false,
+     "body_preview": ""
+    },
+    {
+     "url": "https://chainhilt.ai/api/v1/predict/polymarket/markets/search",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "1000",
+     "quoted_payto": "0xdECE8E839414E4a99213C658ABbD2294d5BD42B0",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 4283,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "x402.ottoai.services",
+   "origin": "https://x402.ottoai.services",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 21,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 21,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.5,
+     "probed": 2,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": 1.0,
+     "compared": 1,
+     "matched": 1
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 3730,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "D",
+   "summary_score": 0.5,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://x402.ottoai.services/crypto-news",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 2693,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+     "url": "https://x402.ottoai.services/token-price",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "1000",
+     "quoted_payto": "0x0E84dDEdAaE6A779c462C22a59F301EC31B6b808",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 3730,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "OneSource",
+   "origin": "https://api.onesource.io",
+   "kind": "major",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 50,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 50,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 2,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 10840,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "F",
+   "summary_score": 0.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://api.onesource.io/api/chain/block-number",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 10840,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+     "url": "https://api.onesource.io/api/chain/network-info",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 4845,
+     "live_402": false,
+     "body_preview": "ERROR: RemoteDisconnected: Remote end closed connection without response"
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "api.boscolabs.dev",
+   "origin": "https://api.boscolabs.dev",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 30,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 30,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 2,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 4034,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "F",
+   "summary_score": 0.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://api.boscolabs.dev/v1/product-recalls",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3513,
+     "live_402": false,
+     "body_preview": ""
+    },
+    {
+     "url": "https://api.boscolabs.dev/v1/eu-law-lookup",
+     "method": "POST",
+     "http_status": 402,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 4034,
+     "live_402": false,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "rubric-protocol.com",
+   "origin": "https://rubric-protocol.com",
+   "kind": "discovery_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 20,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "cdp_listed_endpoints": 20,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 0.0,
+     "probed": 2,
+     "live_402": 0
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "transport_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "schema_validity": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "semantic_delivery": {
+     "score": null,
+     "note": "no paid evidence held for this seller"
+    },
+    "latency": {
+     "median_ms": 3055,
+     "source": "unpaid probe response time (not paid-call latency)"
+    },
+    "freshness": {
+     "last_evidence": "2026-12-26",
+     "obs_last_7d": 2,
+     "obs_last_30d": 2,
+     "note": "unpaid probes only"
+    }
+   },
+   "confidence": {
+    "observations": 2,
+    "tier": "very low",
+    "rule_of_three_note": "with 2 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 2
+   },
+   "summary_grade": "F",
+   "summary_score": 0.0,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://rubric-protocol.com/v1/x402/hedera-facts/exchange-rate",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3055,
+     "live_402": false,
+     "body_preview": "ERROR: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>"
+    },
+    {
+     "url": "https://rubric-protocol.com/v1/x402/hedera-facts/supply",
+     "method": "GET",
+     "http_status": null,
+     "quoted_amount_units": null,
+     "quoted_payto": null,
+     "quoted_network": null,
+     "latency_ms": 3054,
+     "live_402": false,
+     "body_preview": "ERROR: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>"
+    }
+   ],
+   "summary_basis": "probe_only_provisional"
+  },
+  {
+   "name": "settled.tools",
+   "origin": "https://settled.tools",
+   "kind": "independent_seller",
+   "evidence_classes": [
+    "a_independent_checks",
+    "d_self_reported_listing"
+   ],
+   "endpoints_covered": 1,
+   "dimensions": {
+    "discoverability": {
+     "listed_in_cdp_bazaar": true,
+     "source": "CDP Bazaar discovery snapshot 2026-12-26T04:24:39Z"
+    },
+    "protocol_compat": {
+     "score": 1.0,
+     "probed": 1,
+     "live_402": 1
+    },
+    "price_honesty": {
+     "score": null,
+     "note": "no listed price on file to compare against"
+    },
+    "settlement": {
+     "score": null,
+     "settled_attempts": 0,
+     "payment_attempts": 0,
+     "basis": "attempts with an on-chain transaction recorded / payment attempts"
+    },
+    "transport_delivery": {
+     "score": null,
+     "responses_captured": 0,
+     "payment_attempts": 0
+    },
+    "schema_validity": {
+     "score": null,
+     "usable_responses": 0,
+     "payment_attempts": 0
+    },
+    "semantic_delivery": {
+     "score": null,
+     "verified_deliveries": 0,
+     "payment_attempts": 0,
+     "basis": "0 verified deliveries of 0 payment attempts (paid_verified / payment attempts)"
+    },
+    "latency": {
+     "median_ms": null,
+     "source": "paid Test Purse calls",
+     "n": 0
+    },
+    "freshness": {
+     "last_evidence": "2026-11-01",
+     "obs_last_7d": 0,
+     "obs_last_30d": 0,
+     "note": "paid evidence window 2026-10-30 to 2026-11-04; probes refreshed 2026-12-26"
+    }
+   },
+   "confidence": {
+    "observations": 1,
+    "tier": "very low",
+    "rule_of_three_note": "with 1 observations, zero observed failures would still be compatible with a true failure rate up to ~100% (3/n bound)"
+   },
+   "observations": {
+    "paid_attempts": 0,
+    "probes": 1
+   },
+   "summary_grade": "UNGRADED",
+   "summary_score": null,
+   "paid_detail": null,
+   "probe_results": [
+    {
+     "url": "https://settled.tools/v1/check",
+     "method": "GET",
+     "http_status": 402,
+     "quoted_amount_units": "2000",
+     "quoted_payto": "0xb92bb76e3c5575160a2a561913047727d33af9a6",
+     "quoted_network": "eip155:8453",
+     "latency_ms": 1848,
+     "live_402": true,
+     "body_preview": ""
+    }
+   ],
+   "summary_basis": "insufficient_data"
+  }
+ ]
+}

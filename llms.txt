@@ -9,6 +9,7 @@ Wholesale price card for inspectors/catalogues/routers (packs: Inspector Daily P
 Inspector Quickstart v2 (curl/Python/TypeScript one-line integration for the packs and grade family; dated 2026-12-25): https://verdictrow.com/wholesale/quickstart.html
 Break-even tracker (revenue vs hosting cost, per payer/route, probe-vs-genuine split; dated 2026-12-25): https://verdictrow.com/proof/breakeven.json
 Per-route delivery proof (ledger snapshot 2026-12-14, class-split counts + external tx receipts): https://verdictrow.com/proof/per-route.json
+Verdict Row Index (x402 sellers graded by dimension — settlement separate from delivery; edition 1, dated 2026-12-25): https://verdictrow.com/index/ and https://verdictrow.com/index/sellers.json
 Trust evidence (dated 2026-12-15T18:15Z; UseTested StallRow only, Market402 grade A / 42 endpoints / 0 verified / badge none, x402 Doctor five flagships only): https://verdictrow.com/trust/ and https://verdictrow.com/trust/trust.json
 Status: https://verdictrow.com/status/  Changelog: https://verdictrow.com/changelog/
 Security: https://verdictrow.com/.well-known/security.txt
