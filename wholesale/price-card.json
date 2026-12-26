@@ -3,7 +3,7 @@
     "operator": "Verdict Row",
     "contact": "patrol@verdictrow.com",
     "generated_at": "2026-12-25",
-    "note": "Wholesale terms for inspectors, catalogues, routers and monitoring loops. Existing route prices are unchanged; packs are separate priced routes that bundle the same engines. Prepaid packs are bought through the fleet's existing pack routes (Fleet Pass, Fleet Check pack, Recheck pack) \u2014 the debit and delivery rules on those routes apply. No volume commitment is required to buy a pack; packs are the volume discount.",
+    "note": "Wholesale terms for inspectors, catalogues, routers and monitoring loops. Existing route prices are unchanged; packs are separate priced routes that bundle the same engines. Prepaid packs are bought through the fleet's existing pack routes (Fleet Pass, Fleet Check pack, Recheck pack) \u2014 the debit and delivery rules on those routes apply. No volume commitment is required to buy a pack. Which packs save money is stated per pack below and nowhere else: the Fleet Check pack and Recheck pack price far below their singles; the Inspector Daily Pack, Morning Digest and Watch Pack are one-payment convenience bundles priced above their singles totals (each entry says so).",
     "packs": [
         {
             "name": "Inspector Daily Pack",
@@ -12,7 +12,7 @@
             "price_usdc": 0.99,
             "price_units": 990000,
             "what": "Full inspector sweep for one target in one call: fleet-check + ListSmith grade + Token Verdict verdict + wallet snapshot + allowance audit + receipt-verify.",
-            "singly_reference": "The fleet-check, grade and verdict legs alone are $0.03 each as one-shots, before the snapshot, allowance and receipt-verify legs; the pack replaces six separate payments and calls with one."
+            "singly_reference": "All six legs bought singly total $0.092 (fleet-check $0.03 + grade $0.03 + verdict $0.02 + wallet snapshot $0.005 + allowance audit $0.005 + receipt-verify $0.002). The pack is a convenience bundle — one payment and one report instead of six — priced above the singles total, not a discount."
         },
         {
             "name": "Morning Digest",
@@ -21,7 +21,7 @@
             "price_usdc": 0.25,
             "price_units": 250000,
             "what": "One wallet's daily checkup in one call: Token Verdict verdict + wallet snapshot + allowance audit + ListSmith grade-wallet.",
-            "singly_reference": "Four separate one-shot payments replaced by one flat $0.25 call, shaped for a daily loop."
+            "singly_reference": "The four legs bought singly total $0.06 (verdict $0.02 + wallet snapshot $0.005 + allowance audit $0.005 + grade-wallet $0.03). One flat $0.25 call replaces the four separate payments, shaped for a daily loop — a convenience bundle, not a discount."
         },
         {
             "name": "Watch Pack",
@@ -30,7 +30,7 @@
             "price_usdc": 0.1,
             "price_units": 100000,
             "what": "Approval-watch + verdict-watch + counterparty-watch + recheck in one call.",
-            "singly_reference": "Legs total $0.095 bought singly."
+            "singly_reference": "Legs total $0.095 bought singly (approval-watch $0.03 + verdict-watch $0.03 + counterparty-watch $0.03 + recheck $0.005). The $0.10 pack price is a $0.005 convenience premium over the singles for one payment and one report — not a discount."
         },
         {
             "name": "Fleet Check pack",
@@ -63,7 +63,7 @@
     "terms": {
         "settlement": "USDC on Base (eip155:8453), x402 exact scheme, payTo is the fleet ops wallet shown in every route's 402 challenge.",
         "failed_calls": "Handler errors never settle: a route that fails returns an error status and the payment is not taken. Pack routes mark failed legs and deliver the rest; only a total failure errors unsettled.",
-        "proof": "Every pack/digest delivery carries a delivery receipt object; fleet delivery history is published as dated snapshots at /proof/.",
+        "proof": "Every pack/digest delivery carries a delivery receipt object; receipts are currently issued UNSIGNED (each receipt states signature_status: unsigned_no_key_configured) until a signing key is configured. Fleet delivery history is published as dated snapshots at /proof/.",
         "custom_volume": "An inspector or router that needs a fixed daily volume beyond the packs can contact patrol@verdictrow.com. No custom price is promised here; any custom terms would be published as an update to this card before they are sold."
     },
     "change_alerts": {
